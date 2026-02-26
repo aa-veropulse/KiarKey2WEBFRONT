@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloomFi - The Yield-Bearing Stablecoin of the Future</title>
+    <meta name="description" content="A programmable, utility-driven stable token designed for native value accrual and seamless integration into DeFi.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f0c29',      /* Deepest Navy for backgrounds */
+                            navyLight: '#2b2743', /* Lighter Navy for cards */
+                            purple: '#6152d9',    /* Primary Action Color */
+                            purpleSoft: '#8b7ef8',/* Secondary/Accents */
+                            lavender: '#e8e6fb',  /* Background Light */
+                            lavenderDark: '#d1cbf4', 
+                            grayText: '#646473',  /* Body text */
+                            surface: '#fcfcfd',   /* Page BG */
+                            border: 'rgba(43, 39, 67, 0.08)'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(15, 12, 41, 0.05)',
+                        'hover': '0 30px 60px -15px rgba(15, 12, 41, 0.1)',
+                        'glow': '0 0 40px -10px rgba(97, 82, 217, 0.3)',
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --blur: 20px;
+        }
+
+        body {
+            background-color: theme('colors.brand.surface');
+            color: theme('colors.brand.grayText');
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden; /* Prevent horizontal scroll from mesh gradients */
+        }
+
+        /* YOUR SIGNATURE "STICKY BLUR" HEADER 
+           I know you love this. I've tuned the saturation and blur 
+           to match the premium feel of 0web.site.
+        */
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(252, 252, 253, 0.85);
+            backdrop-filter: blur(24px) saturate(1.2);
+            -webkit-backdrop-filter: blur(24px) saturate(1.2);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+
+        .glass-header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        /* THE HERO MESH
+           A pure CSS recreation of the 3D lavender field.
+           No images, just math and gradients.
+        */
+        .hero-mesh {
+            background-color: #e8e6fb;
+            background-image: 
+                radial-gradient(at 80% 100%, #8b7ef8 0px, transparent 50%),
+                radial-gradient(at 20% 100%, #6152d9 0px, transparent 50%),
+                radial-gradient(at 50% 120%, #2b2743 0px, transparent 50%),
+                radial-gradient(at 0% 50%, #d1cbf4 0px, transparent 50%),
+                radial-gradient(at 100% 50%, #d1cbf4 0px, transparent 50%);
+            position: relative;
+        }
+
+        /* CSS Coins */
+        .hero-coin {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffffff 0%, #b8b2e5 50%, #6152d9 100%);
+            box-shadow: 
+                inset -5px -5px 15px rgba(0,0,0,0.2), 
+                inset 5px 5px 15px rgba(255,255,255,0.8),
+                0 20px 40px rgba(43, 39, 67, 0.4);
+        }
+
+        /* The "Frosted" foreground overlay */
+        .hero-foreground {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 40%;
+            background: linear-gradient(to top, #fcfcfd, rgba(252, 252, 253, 0.8) 50%, transparent);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* SCROLL REVEAL UTILITIES 
+           Using your IntersectionObserver logic for that smooth "fade-up".
+        */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-100 { transition-delay: 100ms; }
+        .reveal-delay-200 { transition-delay: 200ms; }
+        .reveal-delay-300 { transition-delay: 300ms; }
+
+        /* INTERACTIVE CARDS
+           Neumorphic touches with hover states.
+        */
+        .nm-card {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nm-card:hover {
+            transform: translateY(-8px);
+            box-shadow: theme('boxShadow.hover');
+        }
+
+        .feature-icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        .nm-card:hover .feature-icon-box {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* BUTTONS */
+        .pill-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .pill-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .pill-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(97, 82, 217, 0.4);
+        }
+        .pill-btn:hover::after { opacity: 1; }
+
+        /* CODE BLOCK STYLING */
+        .code-window {
+            background: #1e1e2e;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #a9b1d6;
+            overflow: hidden;
+        }
+        .code-header {
+            display: flex;
+            gap: 6px;
+            padding: 12px 16px;
+            background: #252535;
+            border-bottom: 1px solid #303040;
+        }
+        .window-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1cbf4; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b7ef8; }
+
+        /* ACCORDION */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+        }
+        .accordion-open .accordion-content {
+            max-height: 200px; /* Approximate max height */
+            transition: max-height 0.4s cubic-bezier(1, 0, 1, 0);
+        }
+        .accordion-icon { transition: transform 0.3s ease; }
+        .accordion-open .accordion-icon { transform: rotate(45deg); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="main-header" class="glass-header w-full">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+            
+            <a href="#" class="flex items-center gap-2 group relative z-50">
+                <div class="text-brand-navy group-hover:rotate-90 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold text-brand-navy tracking-tight group-hover:text-brand-purple transition-colors">BloomFi</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-10">
+                <div class="group relative">
+                    <a href="#product" class="text-sm font-medium text-brand-navy hover:text-brand-purple transition-colors py-2 block">Product</a>
+                    <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-purple transition-all duration-300 group-hover:w-full"></div>
+                </div>
+                <div class="group relative">
+                    <a href="#yield" class="text-sm font-medium text-brand-grayText hover:text-brand-navy transition-colors py-2 block">Yield</a>
+                    <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-purple transition-all duration-300 group-hover:w-full"></div>
+                </div>
+                <div class="group relative">
+                    <a href="#developers" class="text-sm font-medium text-brand-grayText hover:text-brand-navy transition-colors py-2 block">Developers</a>
+                    <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-purple transition-all duration-300 group-hover:w-full"></div>
+                </div>
+                <div class="group relative">
+                    <a href="#governance" class="text-sm font-medium text-brand-grayText hover:text-brand-navy transition-colors py-2 block">Governance</a>
+                    <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-purple transition-all duration-300 group-hover:w-full"></div>
+                </div>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="#" class="hidden md:inline-flex text-sm font-medium text-brand-navy hover:text-brand-purple transition-colors">Log In</a>
+                <a href="#" class="hidden md:inline-flex pill-btn bg-brand-navy text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-brand-navy/20">
+                    Launch App
+                </a>
+                
+                <button id="mobile-btn" class="lg:hidden text-brand-navy p-2 hover:bg-brand-lavender/50 rounded-lg transition-colors">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-white/95 backdrop-blur-xl z-[90] transform translate-y-[-100%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden flex items-center justify-center">
+        <nav class="flex flex-col items-center gap-8 text-center">
+            <a href="#product" class="mobile-link text-2xl font-medium text-brand-navy">Product</a>
+            <a href="#yield" class="mobile-link text-2xl font-medium text-brand-grayText">Yield</a>
+            <a href="#developers" class="mobile-link text-2xl font-medium text-brand-grayText">Developers</a>
+            <a href="#governance" class="mobile-link text-2xl font-medium text-brand-grayText">Governance</a>
+            <a href="#" class="mt-4 pill-btn bg-brand-navy text-white text-lg font-semibold px-10 py-4 rounded-full">Launch App</a>
+            
+            <button id="close-mobile-btn" class="absolute top-8 right-8 text-brand-navy p-2">
+                <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </nav>
+    </div>
+
+    <main class="w-full mx-auto">
+
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 pt-4">
+            <div class="hero-mesh w-full rounded-[2rem] md:rounded-[3rem] relative overflow-hidden min-h-[700px] lg:min-h-[850px] flex flex-col items-center pt-24 lg:pt-32 pb-0 fade-up">
+                
+                <div class="hero-coin w-[200px] h-[200px] md:w-[280px] md:h-[280px] bottom-[-40px] left-[5%] md:left-[12%] z-10 animate-float"></div>
+                <div class="hero-coin w-[260px] h-[260px] md:w-[360px] md:h-[360px] bottom-[-80px] right-[-20px] md:right-[8%] z-10 animate-float-delayed transform rotate-12"></div>
+                
+                <div class="absolute top-20 left-20 w-64 h-64 bg-brand-purpleSoft/20 rounded-full blur-[80px] animate-pulse-slow"></div>
+                <div class="absolute bottom-40 right-1/3 w-96 h-96 bg-brand-lavender/40 rounded-full blur-[100px]"></div>
+
+                <div class="relative z-20 flex flex-col items-center text-center px-4 max-w-4xl mx-auto">
+                    
+                    <div class="inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm border border-brand-navy/5 rounded-full px-4 py-1.5 mb-8 shadow-sm hover:scale-105 transition-transform cursor-default">
+                        <span class="w-2 h-2 rounded-full bg-brand-purple animate-pulse"></span>
+                        <span class="text-xs font-bold text-brand-navy tracking-wide uppercase">V2.0 is Live on Mainnet</span>
+                    </div>
+
+                    <div class="text-brand-navy mb-8 animate-bounce" style="animation-duration: 3s;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z"/></svg>
+                    </div>
+                    
+                    <h1 class="text-6xl md:text-7xl lg:text-8xl font-medium text-brand-navy tracking-tight leading-[1] mb-8">
+                        Where Money <br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-navy via-brand-purple to-brand-navy bg-300% animate-gradient">Grows</span>
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-brand-navy/70 max-w-[560px] leading-relaxed mb-10 font-medium">
+                        A programmable, utility-driven stable token designed for native value accrual and seamless integration into DeFi.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                        <a href="#" class="pill-btn bg-brand-navy text-white text-base font-semibold px-10 py-4 rounded-full w-full sm:w-auto shadow-xl shadow-brand-navy/30">
+                            Start Earning Yield
+                        </a>
+                        <a href="#" class="pill-btn bg-white text-brand-navy text-base font-semibold px-10 py-4 rounded-full w-full sm:w-auto border border-brand-navy/10 hover:bg-gray-50 transition-colors">
+                            Read the Whitepaper
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-foreground"></div>
+            </div>
+        </section>
+
+        <section class="max-w-[1440px] mx-auto px-6 md:px-12 -mt-16 md:-mt-24 relative z-30 fade-up reveal-delay-200">
+            <div class="bg-white rounded-2xl shadow-xl shadow-brand-navy/5 border border-brand-border p-6 md:p-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+                
+                <div class="text-center md:text-left border-r border-gray-100 last:border-0">
+                    <div class="text-sm text-brand-grayText font-medium mb-1">Total Value Locked</div>
+                    <div class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">$482.5M</div>
+                </div>
+
+                <div class="text-center md:text-left border-r border-gray-100 last:border-0">
+                    <div class="text-sm text-brand-grayText font-medium mb-1">Current APY</div>
+                    <div class="text-3xl md:text-4xl font-bold text-brand-purple tracking-tight">8.4%</div>
+                </div>
+
+                <div class="text-center md:text-left border-r border-gray-100 last:border-0">
+                    <div class="text-sm text-brand-grayText font-medium mb-1">Treasury Backing</div>
+                    <div class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">102.5%</div>
+                </div>
+
+                <div class="text-center md:text-left">
+                    <div class="text-sm text-brand-grayText font-medium mb-1">Holders</div>
+                    <div class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">42,891</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="product" class="max-w-[1440px] mx-auto px-6 md:px-12 mt-32 mb-20 fade-up">
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
+                
+                <div>
+                    <div class="inline-block text-brand-purple font-bold tracking-widest uppercase text-xs mb-4">Introduction</div>
+                    <h2 class="text-4xl md:text-5xl font-medium text-brand-navy tracking-tight mb-6 leading-tight">
+                        What is <br> USD Bloom?
+                    </h2>
+                    <p class="text-lg text-brand-grayText leading-relaxed mb-8">
+                        Traditional stablecoins represent "dead capital"—they sit in your wallet doing nothing. <strong class="text-brand-navy font-semibold">USD Bloom</strong> changes the paradigm.
+                    </p>
+                    <p class="text-lg text-brand-grayText leading-relaxed mb-8">
+                        It is a yield-bearing stablecoin that autonomously deploys its underlying collateral into low-risk, delta-neutral DeFi strategies, passing the yield directly back to you via rebase.
+                    </p>
+                    
+                    <a href="#" class="group inline-flex items-center text-brand-purple font-semibold">
+                        Explore the Architecture
+                        <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+
+                <div class="relative h-[400px] bg-brand-surface rounded-[2rem] border border-brand-border p-8 overflow-hidden">
+                    <div class="absolute inset-0" style="background-image: radial-gradient(#d1cbf4 1px, transparent 1px); background-size: 30px 30px; opacity: 0.5;"></div>
+                    
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-brand-navy rounded-full flex items-center justify-center shadow-2xl z-10">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z"/>
+                        </svg>
+                    </div>
+
+                    <div class="absolute top-1/2 left-1/2 w-[280px] h-[280px] border border-brand-purple/20 rounded-full transform -translate-x-1/2 -translate-y-1/2 animate-spin" style="animation-duration: 10s;">
+                        <div class="absolute top-0 left-1/2 w-4 h-4 bg-brand-purple rounded-full transform -translate-x-1/2 -translate-y-1/2 shadow-glow"></div>
+                    </div>
+                    <div class="absolute top-1/2 left-1/2 w-[200px] h-[200px] border border-brand-purple/20 rounded-full transform -translate-x-1/2 -translate-y-1/2 animate-spin" style="animation-duration: 7s; animation-direction: reverse;">
+                        <div class="absolute bottom-0 left-1/2 w-3 h-3 bg-brand-purpleSoft rounded-full transform -translate-x-1/2 translate-y-1/2"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="max-w-[1440px] mx-auto px-6 md:px-12 mb-32 fade-up">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[380px]">
+                
+                <div class="nm-card md:col-span-2 bg-gradient-to-br from-[#e1def4] to-[#d0cbf2] rounded-[2.5rem] p-10 relative overflow-hidden flex flex-col justify-between group">
+                    <div class="z-10">
+                        <div class="feature-icon-box bg-white/50 backdrop-blur-md mb-6 text-brand-navy">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20" stroke-linecap="round"/></svg>
+                        </div>
+                        <h3 class="text-3xl font-medium text-brand-navy mb-4">Capital that grows</h3>
+                        <p class="text-brand-navy/70 max-w-sm leading-relaxed">
+                            Earn passive income as your stablecoins are deployed into high-performing DeFi protocols. Returns are auto-compounded daily.
+                        </p>
+                    </div>
+
+                    <div class="absolute bottom-[-10%] right-[-5%] w-[300px] h-[300px] opacity-80 transition-transform duration-700 group-hover:scale-105 group-hover:rotate-6">
+                        <div class="absolute bottom-10 right-10 w-40 h-40 rounded-full bg-gradient-to-tr from-[#6152d9] to-white shadow-2xl border-4 border-white/20"></div>
+                        <div class="absolute bottom-32 right-32 w-24 h-24 rounded-t-full bg-[#8b7ef8] blur-[2px] transform -rotate-12"></div>
+                    </div>
+                </div>
+
+                <div class="nm-card bg-brand-navyLight rounded-[2.5rem] p-10 relative overflow-hidden flex flex-col justify-between text-white group">
+                    <div class="z-10">
+                        <div class="feature-icon-box bg-white/10 backdrop-blur-md mb-6 text-white">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 01-2-2 2 2 0 012-2h12v4" stroke-linecap="round"/><path d="M4 6v12a2 2 0 002 2h14v-4" stroke-linecap="round"/><path d="M18 12a2 2 0 000 4h4v-4h-4z" stroke-linecap="round"/></svg>
+                        </div>
+                        <h3 class="text-3xl font-medium leading-tight mb-4">Always liquid,<br>always stable</h3>
+                        <p class="text-white/60 leading-relaxed">
+                            Stay fully dollar-pegged with instant access to your funds. No lockups.
+                        </p>
+                    </div>
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-purple rounded-bl-full opacity-20 transition-all group-hover:w-40 group-hover:h-40"></div>
+                </div>
+
+                <div class="nm-card bg-brand-navyLight rounded-[2.5rem] p-10 relative overflow-hidden flex flex-col justify-between text-white group">
+                    <div class="z-10">
+                        <div class="feature-icon-box bg-white/10 backdrop-blur-md mb-6 text-white">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3M3.364 6.364l.707.707M12 21v-1" stroke-linecap="round"/><path d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" stroke-linecap="round"/></svg>
+                        </div>
+                        <h3 class="text-3xl font-medium leading-tight mb-4">100%<br>Hands-free</h3>
+                        <p class="text-white/60 leading-relaxed">
+                            Strategies are managed by the protocol. Just hold USD Bloom and watch your balance grow.
+                        </p>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black/20 to-transparent"></div>
+                </div>
+
+                <div class="nm-card md:col-span-2 bg-white border border-brand-border rounded-[2.5rem] p-10 relative overflow-hidden flex flex-col justify-between group">
+                    <div class="z-10 relative">
+                        <div class="feature-icon-box bg-brand-lavender mb-6 text-brand-purple">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5l9-9l-9 9l2-5" stroke-linecap="round"/></svg>
+                        </div>
+                        <h3 class="text-3xl font-medium text-brand-navy mb-4">Gas-less Transfers</h3>
+                        <p class="text-brand-grayText max-w-sm leading-relaxed">
+                            USD Bloom supports meta-transactions (EIP-2612), allowing for gas-less approvals and transfers within supported wallets.
+                        </p>
+                    </div>
+                     <svg class="absolute top-0 right-0 h-full w-1/2 text-brand-lavender opacity-50" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M0 100 C 50 0 50 0 100 100" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                        <path d="M20 100 C 70 0 70 0 120 100" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                    </svg>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="max-w-[1440px] mx-auto px-6 md:px-12 mb-32 fade-up">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-medium text-brand-navy mb-4">Simple, Transparent Growth</h2>
+                <p class="text-brand-grayText">Get started with USD Bloom in three simple steps.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-brand-lavender via-brand-purple to-brand-lavender z-0"></div>
+
+                <div class="relative z-10 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-white rounded-full border-4 border-brand-lavender flex items-center justify-center mb-6 shadow-sm group-hover:border-brand-purple transition-colors duration-300">
+                        <span class="text-3xl font-bold text-brand-navy">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-2">Deposit Assets</h3>
+                    <p class="text-sm text-brand-grayText max-w-[200px]">Deposit USDC, USDT, or DAI into the Bloom Protocol.</p>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-white rounded-full border-4 border-brand-lavender flex items-center justify-center mb-6 shadow-sm group-hover:border-brand-purple transition-colors duration-300">
+                        <span class="text-3xl font-bold text-brand-navy">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-2">Mint USD Bloom</h3>
+                    <p class="text-sm text-brand-grayText max-w-[200px]">Receive 1:1 USD Bloom tokens instantly in your wallet.</p>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-white rounded-full border-4 border-brand-lavender flex items-center justify-center mb-6 shadow-sm group-hover:border-brand-purple transition-colors duration-300">
+                        <span class="text-3xl font-bold text-brand-navy">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-2">Earn Daily</h3>
+                    <p class="text-sm text-brand-grayText max-w-[200px]">Watch your balance increase automatically via rebase.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="yield" class="bg-brand-navy py-24 md:py-32 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTEgMWgydjJIMUMxeiIgZmlsbD0iIzIyMjIyMiIgZmlsbC1vcGFjaXR5PSIwLjEiLz48L3N2Zz4=')] opacity-20"></div>
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-purple rounded-full blur-[150px] opacity-20 pointer-events-none"></div>
+
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    
+                    <div class="fade-up">
+                        <h2 class="text-4xl md:text-5xl font-medium text-white tracking-tight mb-6">
+                            Consistent Yield.<br>
+                            <span class="text-brand-purpleSoft">Delta Neutral.</span>
+                        </h2>
+                        <p class="text-lg text-gray-400 leading-relaxed mb-8">
+                            Bloom Protocol generates yield through a diversified basket of strategies, primarily focusing on delta-neutral market making and over-collateralized lending.
+                        </p>
+                        
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 w-5 h-5 rounded-full bg-brand-purple flex items-center justify-center text-[10px] text-white">✓</div>
+                                <span class="text-gray-300">Treasury Bills (RWA) Exposure</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 w-5 h-5 rounded-full bg-brand-purple flex items-center justify-center text-[10px] text-white">✓</div>
+                                <span class="text-gray-300">Aave & Compound Lending</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 w-5 h-5 rounded-full bg-brand-purple flex items-center justify-center text-[10px] text-white">✓</div>
+                                <span class="text-gray-300">Curve Stability Pools</span>
+                            </li>
+                        </ul>
+
+                        <a href="#" class="text-white border-b border-brand-purple hover:text-brand-purpleSoft transition-colors">Read the Risk Disclosure</a>
+                    </div>
+
+                    <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8 fade-up reveal-delay-200">
+                        <h3 class="text-white text-xl font-medium mb-6">Profit Calculator</h3>
+                        
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm text-gray-400 mb-2">
+                                <span>Deposit Amount</span>
+                                <span>$10,000 USD</span>
+                            </div>
+                            <div class="w-full bg-white/10 rounded-full h-2">
+                                <div class="bg-brand-purple w-1/3 h-full rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 mb-8">
+                            <div class="bg-white/5 rounded-xl p-4 text-center">
+                                <div class="text-xs text-gray-400 mb-1">1 Year</div>
+                                <div class="text-lg font-bold text-white">$10,840</div>
+                                <div class="text-xs text-green-400">+$840</div>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-4 text-center border border-brand-purple/50 relative">
+                                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-purple text-[10px] px-2 py-0.5 rounded text-white">Projected</div>
+                                <div class="text-xs text-gray-400 mb-1">3 Years</div>
+                                <div class="text-lg font-bold text-white">$12,730</div>
+                                <div class="text-xs text-green-400">+$2,730</div>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-4 text-center">
+                                <div class="text-xs text-gray-400 mb-1">5 Years</div>
+                                <div class="text-lg font-bold text-white">$14,970</div>
+                                <div class="text-xs text-green-400">+$4,970</div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-center text-gray-500">Based on historical APY of 8.4%. Rates may vary.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="developers" class="max-w-[1440px] mx-auto px-6 md:px-12 py-32 fade-up">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <div class="order-2 lg:order-1">
+                    <div class="code-window transform hover:scale-[1.01] transition-transform duration-500">
+                        <div class="code-header">
+                            <div class="window-dot dot-red"></div>
+                            <div class="window-dot dot-yellow"></div>
+                            <div class="window-dot dot-green"></div>
+                            <div class="ml-4 text-xs text-gray-500">integration.js</div>
+                        </div>
+                        <div class="p-6 overflow-x-auto">
+<pre><code><span style="color: #c792ea">import</span> { BloomSDK } <span style="color: #c792ea">from</span> <span style="color: #c3e88d">'@bloom-fi/sdk'</span>;
+
+<span style="color: #89ddff">const</span> bloom = <span style="color: #89ddff">new</span> <span style="color: #ffcb6b">BloomSDK</span>({
+  network: <span style="color: #c3e88d">'mainnet'</span>,
+  apiKey: process.env.BLOOM_KEY
+});
+
+<span style="color: #546e7a">// Mint USD Bloom programmatically</span>
+<span style="color: #c792ea">async function</span> <span style="color: #82aaff">mintStable</span>(amount) {
+  <span style="color: #89ddff">const</span> tx = <span style="color: #c792ea">await</span> bloom.vault.<span style="color: #82aaff">deposit</span>({
+    token: <span style="color: #c3e88d">'USDC'</span>,
+    amount: amount
+  });
+  
+  <span style="color: #ffcb6b">console</span>.<span style="color: #82aaff">log</span>(<span style="color: #c3e88d">`Minted: ${tx.hash}`</span>);
+  <span style="color: #c792ea">return</span> tx;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <div class="inline-block text-brand-purple font-bold tracking-widest uppercase text-xs mb-4">Developers</div>
+                    <h2 class="text-4xl font-medium text-brand-navy mb-6">Built to be Composable</h2>
+                    <p class="text-lg text-brand-grayText leading-relaxed mb-8">
+                        USD Bloom is an ERC-20 token that integrates effortlessly with existing DeFi protocols. Build yield-aware applications with our comprehensive SDK and smart contracts.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="px-6 py-3 rounded-lg bg-gray-100 text-brand-navy font-medium hover:bg-gray-200 transition-colors">Read Documentation</a>
+                        <a href="#" class="px-6 py-3 rounded-lg border border-gray-200 text-brand-navy font-medium hover:border-brand-navy transition-colors">View on GitHub</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bg-brand-surface py-20 border-y border-brand-border">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12 text-center fade-up">
+                <h2 class="text-2xl font-medium text-brand-navy mb-10">Security is our Priority</h2>
+                
+                <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+                    <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
+                        <svg class="w-8 h-8 text-brand-navy" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                        <span class="text-xl font-bold text-brand-navy">CertiK</span>
+                    </div>
+                    <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
+                        <svg class="w-8 h-8 text-brand-navy" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        <span class="text-xl font-bold text-brand-navy">OpenZeppelin</span>
+                    </div>
+                    <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
+                        <svg class="w-8 h-8 text-brand-navy" fill="currentColor" viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-3.5h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+                        <span class="text-xl font-bold text-brand-navy">Trail of Bits</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-[900px] mx-auto px-6 md:px-12 py-32 fade-up">
+            <h2 class="text-3xl font-medium text-brand-navy text-center mb-16">Frequently Asked Questions</h2>
+
+            <div class="space-y-4">
+                <div class="border border-gray-200 rounded-2xl bg-white overflow-hidden accordion-item">
+                    <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleAccordion(this)">
+                        <span class="text-lg font-medium text-brand-navy">How is the yield generated?</span>
+                        <svg class="w-5 h-5 text-brand-grayText accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-brand-grayText">
+                            Yield comes from a diversified set of delta-neutral strategies, including lending interest from Aave/Compound and transaction fees from Curve liquidity pools. The protocol manages this automatically.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-2xl bg-white overflow-hidden accordion-item">
+                    <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleAccordion(this)">
+                        <span class="text-lg font-medium text-brand-navy">Is USD Bloom pegged 1:1 to the Dollar?</span>
+                        <svg class="w-5 h-5 text-brand-grayText accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-brand-grayText">
+                            Yes. The protocol allows for 1:1 redemption of USD Bloom for the underlying collateral (USDC/USDT) at any time, ensuring a hard peg.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-2xl bg-white overflow-hidden accordion-item">
+                    <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleAccordion(this)">
+                        <span class="text-lg font-medium text-brand-navy">What are the fees?</span>
+                        <svg class="w-5 h-5 text-brand-grayText accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-brand-grayText">
+                            There are zero deposit fees. A small performance fee of 10% is taken from the *yield generated* (not the principal) to support the DAO treasury and insurance fund.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-[1440px] mx-auto px-6 md:px-12 mb-20 fade-up">
+            <div class="bg-brand-navy rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-purple rounded-full blur-[120px] opacity-30"></div>
+                <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-purpleSoft rounded-full blur-[100px] opacity-20"></div>
+
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium text-white mb-8">
+                        Ready to make your<br>money work?
+                    </h2>
+                    <p class="text-xl text-white/60 mb-12 max-w-xl mx-auto">
+                        Join over 40,000 users growing their wealth with Bloom Protocol today.
+                    </p>
+                    <a href="#" class="pill-btn bg-white text-brand-navy text-lg font-semibold px-12 py-5 rounded-full shadow-2xl">
+                        Launch App
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="border-t border-brand-border pt-20 pb-10 bg-white">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+                
+                <div class="grid md:grid-cols-5 gap-12 mb-20">
+                    <div class="md:col-span-2">
+                        <a href="#" class="flex items-center gap-2 mb-6">
+                            <div class="text-brand-navy">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z"/></svg>
+                            </div>
+                            <span class="text-xl font-bold text-brand-navy tracking-tight">BloomFi</span>
+                        </a>
+                        <p class="text-brand-grayText max-w-sm mb-6">
+                            A programmable, utility-driven stable token designed for native value accrual and seamless integration into DeFi.
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-brand-grayText hover:text-brand-navy transition-colors"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+                            <a href="#" class="text-brand-grayText hover:text-brand-navy transition-colors"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-brand-navy mb-6">Protocol</h4>
+                        <ul class="space-y-4 text-sm text-brand-grayText">
+                            <li><a href="#" class="hover:text-brand-purple transition-colors">Markets</a></li>
+                            <li><a href="#" class="hover:text-brand-purple transition-colors">Prices</a></li>
+                            <li><a href="#" class="hover:text-brand-purple transition-colors">Docs</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-brand-navy mb-6">Governance</h4>
+                        <ul class="space-y-4 text-sm text-brand-grayText">
+                            <li><a href="#" class="hover:text-brand-purple transition-colors">DAO Dashboard</a></li>
+                            <li><a href="#" class="hover:text-brand-purple transition-colors">Voting</a></li>
+                            <li><a href="#" class="hover:text-brand-purple transition-colors">Forum</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-brand-navy mb-6">Legal</h4>
+                        <ul class="space-y-4 text-sm text-brand-grayText">
+                            <li><a href="#" class="hover:text-brand-purple transition-colors">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-brand-purple transition-colors">Terms of Use</a></li>
+                            <li><a href="#" class="hover:text-brand-purple transition-colors">Risk Disclosure</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-100 pt-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                    <p class="text-xs text-brand-grayText font-medium text-center md:text-left">
+                        Backed by the best companies<br>and visionary angels.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                         <div class="text-xs font-bold text-gray-400 uppercase tracking-widest border border-gray-300 px-2 py-1 rounded-sm">
+                            Fundamental<br><span class="text-[8px] block text-center">Labs</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-sm font-bold text-gray-400">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7L12 12L22 7L12 2ZM2 17L12 22L22 17V9.5L12 14.5L2 9.5V17Z"/></svg>
+                            KUCOIN
+                        </div>
+                        <div class="text-lg font-black text-gray-400 tracking-tighter">
+                            ||| NGC
+                        </div>
+                         <div class="flex items-center gap-1 text-sm font-bold text-gray-400">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20L12 4L22 20H2Z"/></svg>
+                            Matter Labs
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center text-[10px] text-gray-300 uppercase tracking-widest">
+                    &copy; 2026 BloomFi Protocol. All Rights Reserved.
+                </div>
+
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // 1. Sticky Header Logic (The "Fanboy" Blur Effect)
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Mobile Menu Logic
+        const mobileBtn = document.getElementById('mobile-btn');
+        const closeMobileBtn = document.getElementById('close-mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isOpen = !mobileMenu.classList.contains('translate-y-[-100%]');
+            if (isOpen) {
+                mobileMenu.classList.add('translate-y-[-100%]');
+                document.body.style.overflow = 'auto';
+            } else {
+                mobileMenu.classList.remove('translate-y-[-100%]');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        mobileBtn.addEventListener('click', toggleMenu);
+        closeMobileBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // 3. Accordion Logic
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            const content = button.nextElementSibling;
+            
+            // Close others
+            document.querySelectorAll('.accordion-item').forEach(other => {
+                if (other !== item) {
+                    other.classList.remove('accordion-open');
+                }
+            });
+
+            // Toggle current
+            item.classList.toggle('accordion-open');
+        }
+
+        // 4. Intersection Observer for Scroll Reveals
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.fade-up');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
