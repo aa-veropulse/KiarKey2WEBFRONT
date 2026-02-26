@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheBlock. Fund | Regulated Tokenized Investment</title>
+  <meta name="description" content="A tokenized private investment vault functioning as a regulated investment vehicle within the UAE.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              black: '#0a0a0a',
+              dark: '#171717',
+              gray: '#737373',
+              light: '#fafafa',
+              white: '#ffffff',
+              gold: '#ed6f1c',
+              goldDim: '#B39024',
+            }
+          },
+          letterSpacing: {
+            tighter: '-0.05em',
+            tight: '-0.02em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #fafafa;
+      color: #0a0a0a;
+      overflow-x: hidden;
+    }
+
+    /* Background Curves */
+    .bg-curves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .curve {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      box-shadow: -10px 10px 40px rgba(0, 0, 0, 0.02);
+      background-color: #ffffff;
+    }
+    .curve-1 { width: 150vw; height: 150vw; top: -20%; left: -40%; }
+    .curve-2 { width: 120vw; height: 120vw; top: -10%; left: -25%; }
+    .curve-3 { width: 90vw; height: 90vw; top: 5%; left: -10%; }
+
+    /* Typography */
+    .headline-text { line-height: 0.95; letter-spacing: -0.04em; }
+    
+    /* Scroll Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+
+    /* Image Hover */
+    .img-container { overflow: hidden; }
+    .img-container img { transition: transform 1.5s ease; }
+    .img-container:hover img { transform: scale(1.03); }
+
+    /* Mobile Menu Transitions */
+    #mobile-menu {
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateX(100%);
+    }
+    #mobile-menu.open {
+      transform: translateX(0);
+    }
+    body.menu-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased relative">
+
+  <div class="bg-curves">
+    <div class="curve curve-1"></div>
+    <div class="curve curve-2"></div>
+    <div class="curve curve-3"></div>
+  </div>
+
+  <header class="fixed top-0 left-0 w-full z-50 bg-brand-light/80 backdrop-blur-lg border-b border-black/5 transition-all duration-300">
+    <nav class="max-w-[1400px] mx-auto px-6 md:px-10 py-5 flex justify-between items-center text-sm font-medium text-brand-dark">
+      <a href="#overview" class="flex items-center gap-2 z-50 relative">
+        <img src="images/Logo-Dark-scaled.png" alt="TheBlock. Fund Logo" class="h-12 w-auto object-contain">
+      </a>
+      
+      <div class="hidden md:flex gap-8">
+        <a href="#overview" class="hover:text-brand-gold transition-colors">Overview</a>
+        <a href="#market" class="hover:text-brand-gold transition-colors">Market</a>
+        <a href="#offerings" class="hover:text-brand-gold transition-colors">Offerings</a>
+        <a href="#strategy" class="hover:text-brand-gold transition-colors">Strategy</a>
+        <a href="#tokenomics" class="hover:text-brand-gold transition-colors">Tokenomics</a>
+        <a href="#terms" class="hover:text-brand-gold transition-colors">Terms</a>
+        <a href="#timeline" class="hover:text-brand-gold transition-colors">Timeline</a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 z-50 relative w-8 h-8 justify-center items-center cursor-pointer" aria-label="Toggle Menu">
+        <span class="w-6 h-0.5 bg-brand-black transition-all duration-300 origin-center" id="line-1"></span>
+        <span class="w-6 h-0.5 bg-brand-black transition-all duration-300 origin-center" id="line-2"></span>
+      </button>
+    </nav>
+  </header>
+
+  <div id="mobile-menu" class="fixed inset-0 bg-brand-black z-40 flex flex-col justify-center items-center">
+    <div class="flex flex-col gap-6 text-center text-2xl font-medium tracking-tight text-white w-full px-6">
+      <a href="#overview" class="mobile-link hover:text-brand-gold transition-colors py-2 border-b border-white/10">Overview</a>
+      <a href="#market" class="mobile-link hover:text-brand-gold transition-colors py-2 border-b border-white/10">Market Opportunities</a>
+      <a href="#offerings" class="mobile-link hover:text-brand-gold transition-colors py-2 border-b border-white/10">Vault Offerings</a>
+      <a href="#strategy" class="mobile-link hover:text-brand-gold transition-colors py-2 border-b border-white/10">Strategy & Deployment</a>
+      <a href="#tokenomics" class="mobile-link hover:text-brand-gold transition-colors py-2 border-b border-white/10">Tokenomics</a>
+      <a href="#terms" class="mobile-link hover:text-brand-gold transition-colors py-2 border-b border-white/10">Vault Size & Terms</a>
+      <a href="#timeline" class="mobile-link hover:text-brand-gold transition-colors py-2">Project Timeline</a>
+      <a href="#contact" class="mobile-link mt-8 bg-brand-gold text-brand-black py-4 rounded-xl text-lg">Contact Us</a>
+    </div>
+  </div>
+
+  <section id="overview" class="min-h-screen flex items-center pt-32 pb-12 px-6 md:px-10 lg:px-20 max-w-[1400px] mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 w-full items-center">
+      
+      <div class="lg:col-span-7 z-10 reveal">
+        
+        <h1 class="headline-text text-5xl sm:text-6xl lg:text-[6.5rem] font-medium text-brand-black mb-6">
+          The future of<br>
+          private market<br>
+          liquidity.
+        </h1>
+        <p class="text-base sm:text-lg text-brand-gray font-medium leading-relaxed max-w-lg mb-8">
+          TheBlock. Fund is a tokenized private investment vault combining long-term exposure to Real-World Assets (RWAs) with pre-IPO access and fintech deal flow. Fully auditable, permissioned, and on-chain.
+        </p>
+        <div class="flex gap-4">
+          <a href="#offerings" class="bg-brand-black text-white px-6 py-3.5 rounded-lg font-medium hover:bg-brand-gold hover:text-brand-black transition-colors">Explore Vaults</a>
+          <a href="#contact" class="border border-brand-black/20 text-brand-black px-6 py-3.5 rounded-lg font-medium hover:bg-black/5 transition-colors">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col gap-6 z-10 reveal delay-200">
+        <div class="img-container w-full aspect-[3/4] bg-gray-100 object-cover shadow-2xl">
+          <img src="images/hero.jpg" 
+               alt="Abstract minimal data visualization representing tokenization" 
+               class="w-full h-full object-cover">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="market" class="py-24 bg-brand-black text-brand-light">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div class="reveal">
+          <h2 class="text-3xl md:text-4xl font-medium tracking-tight mb-6 text-white">Macro Opportunities & Market Needs</h2>
+          <p class="text-brand-gray mb-6 leading-relaxed">
+            Investors demand yield stability combined with growth upside. Traditional financial products force a choice between low yields or high risk. We bridge that gap.
+          </p>
+          <p class="text-brand-gray leading-relaxed">
+            Crypto-native investors are transitioning from DeFi to Real World Asset protocols, while family offices are co-investing in tokenized debt SPVs. Capital is focusing on NAV, compliance, and distributions.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 reveal delay-200">
+          <div class="border-l border-brand-gold/30 pl-6">
+            <div class="text-5xl font-semibold text-brand-gold mb-2 tracking-tighter">$18.9T</div>
+            <div class="text-sm font-medium text-brand-light">Projected tokenized asset market by 2033.</div>
+          </div>
+          <div class="border-l border-brand-gold/30 pl-6">
+            <div class="text-5xl font-semibold text-brand-gold mb-2 tracking-tighter">&gt;$12B</div>
+            <div class="text-sm font-medium text-brand-light">Global AUM in tokenized RWAs (Real Estate, T-Bills, SME Credit).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="offerings" class="py-24 px-6 md:px-10 lg:px-20 max-w-[1400px] mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <h2 class="text-4xl md:text-5xl font-medium tracking-tight mb-4 text-brand-black">Two Pathways to Scale</h2>
+      <p class="text-brand-gray">Catering to different risk profiles, offering quarterly distributions and programmable efficiency.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-[#fceade] p-10 rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-black/5 hover:border-brand-gold/50 transition-colors reveal delay-100 visible">
+        <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-brand-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 class="text-2xl font-semibold mb-2 text-brand-black">Fixed Yield Vault</h3>
+        <div class="text-4xl font-bold text-brand-gold tracking-tight mb-6">7% <span class="text-lg text-brand-gray font-normal tracking-normal">/ Annually</span></div>
+        <ul class="space-y-4 text-brand-gray mb-8">
+          <li class="flex items-start gap-3"><span class="text-brand-gold mt-1">✦</span> Annual return</li>
+          <li class="flex items-start gap-3"><span class="text-brand-gold mt-1">✦</span> Quarterly payouts strictly in USDC.</li>
+          <li class="flex items-start gap-3"><span class="text-brand-gold mt-1">✦</span> Passive, low-risk investment profile.</li>
+        </ul>
+      </div>
+
+      <div class="bg-[#403a35] p-10 rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.1)] border border-brand-dark hover:border-brand-gold/50 transition-colors reveal delay-200">
+        <div class="w-12 h-12 bg-brand-dark rounded-full flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        </div>
+        <h3 class="text-2xl font-semibold mb-2 text-white">Flexible Growth Vault</h3>
+        <div class="text-4xl font-bold text-brand-gold tracking-tight mb-6">20%+ <span class="text-lg text-white font-normal tracking-normal">/ Target</span></div>
+        <ul class="space-y-4 text-white mb-8">
+          <li class="flex items-start gap-3"><span class="text-white mt-1">✦</span> High-growth, project-based payouts.</li>
+          <li class="flex items-start gap-3"><span class="text-white mt-1">✦</span> Investor maintains active choice in deployment.</li>
+          <li class="flex items-start gap-3"><span class="text-white mt-1">✦</span> Medium-high risk profile with substantial upside.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="strategy" class="py-24 px-6 md:px-10 lg:px-20 max-w-[1400px] mx-auto">
+    <div class="mb-16 reveal">
+      <h2 class="text-3xl font-medium tracking-tight text-brand-black mb-4">Thesis & Strategy</h2>
+      <p class="text-brand-gray max-w-3xl">Tokenized access to cash-yielding RWAs and high-growth pre-IPO opportunities will dominate private markets by providing liquidity, compliance, and transparency.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(200px,_auto)]">
+      
+      <div class="md:col-span-2 bg-white rounded-3xl p-8 border border-black/5 shadow-sm reveal">
+        <div class="text-brand-gold text-xs font-bold uppercase tracking-widest mb-4">Vertical 01</div>
+        <h3 class="text-2xl font-semibold mb-3">Real-World Assets (RWAs)</h3>
+        <p class="text-brand-gray">Delivering stable yields through direct exposure to tokenized debt, Real Estate Investment Trusts (REITs), royalties, commodities and etc.</p>
+      </div>
+
+      <div class="md:col-span-1 bg-brand-light rounded-3xl p-8 border border-black/5 shadow-sm reveal delay-100">
+        <div class="text-brand-gold text-xs font-bold uppercase tracking-widest mb-4">Vertical 02</div>
+        <h3 class="text-2xl font-semibold mb-3">Pre-IPO</h3>
+        <p class="text-brand-gray text-sm">Early access to high-potential startups utilizing equity and tokenized instruments.</p>
+      </div>
+
+      <div class="md:col-span-3 bg-brand-black text-white rounded-3xl p-8 border border-brand-dark shadow-xl reveal delay-300 flex flex-col justify-center">
+  <div class="text-brand-gold text-xs font-bold uppercase tracking-widest mb-4">Deployment & Liquidity</div>
+  <h3 class="text-2xl font-semibold mb-3">Equity, SAFEs, SAFTs, & SPVs</h3>
+  <p class="text-brand-gray">Funds are strategically deployed across multiple vehicle types. Liquidity is effectively managed through quarterly NAV resets and scheduled distributions.</p>
+</div>
+
+    </div>
+  </section>
+
+  <section id="tokenomics" class="py-24 bg-brand-dark text-brand-light mt-12">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-20">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24 border-b border-white/10 pb-24">
+        <div class="reveal">
+          <h2 class="text-3xl font-medium tracking-tight mb-8 text-white">Competitive Differentiators</h2>
+          <ul class="space-y-6">
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-brand-gold rounded-full mt-2 shrink-0"></div>
+              <div>
+                <strong class="text-white block mb-1">Blockchain-Powered & Smart Contracts</strong>
+                <span class="text-brand-gray text-sm">Secure, scalable infrastructure with transparent, on-chain governance incentives.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-brand-gold rounded-full mt-2 shrink-0"></div>
+              <div>
+                <strong class="text-white block mb-1">Dual Exposure & Market Access</strong>
+                <span class="text-brand-gray text-sm">Mixing stable RWA yields with pre-IPO growth, providing direct, first-hand access to startups.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-brand-gold rounded-full mt-2 shrink-0"></div>
+              <div>
+                <strong class="text-white block mb-1">Institutional Standards & Expertise</strong>
+                <span class="text-brand-gray text-sm">Audits, strict KYC/AML, secure custody, driven by a team with a proven track record.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="reveal delay-200">
+          <h2 class="text-3xl font-medium tracking-tight mb-8 text-white">Due Diligence Protocol</h2>
+          <div class="bg-brand-black border border-white/5 rounded-2xl p-8 space-y-6">
+            <div>
+              <div class="text-brand-gold text-xs font-mono mb-1">01. BUSINESS FIT</div>
+              <p class="text-sm text-brand-gray">Alignment with capital thesis, revenue models, and strict regulatory/licensing strategy.</p>
+            </div>
+            <div class="border-t border-white/5 pt-6">
+              <div class="text-brand-gold text-xs font-mono mb-1">02. TECHNOLOGY ASSESSMENT</div>
+              <p class="text-sm text-brand-gray">Reviewing token architecture, smart contract risks, scalability, and security dependencies (oracles, custody).</p>
+            </div>
+            <div class="border-t border-white/5 pt-6">
+              <div class="text-brand-gold text-xs font-mono mb-1">03. TRACTION & COMMUNITY</div>
+              <p class="text-sm text-brand-gray">Analyzing user growth, partnerships, and public sentiment via social platforms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 reveal">
+          <h2 class="text-4xl font-medium tracking-tight mb-6 text-white">Tokenization Structure</h2>
+          <p class="text-brand-gray text-sm mb-4 leading-relaxed">
+            Tokenization acts as a smarter, digital version of an investor share. Investors use USD or stablecoins to receive an EVM-based digital token.
+          </p>
+          <p class="text-brand-gray text-sm mb-8 leading-relaxed">
+            Operating on a secure, access-controlled permissioned ledger, profits are paid to LPs in USDC. Investors retain traditional capital protections with programmable efficiency, and do not need to manage crypto wallets if they choose not to. Lock-up is 12-24 months.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#111111] border border-[#222222] rounded-3xl p-8 font-mono text-sm reveal delay-200 shadow-2xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold/5 blur-[80px] rounded-full"></div>
+          
+          <div class="grid grid-cols-2 gap-y-8 gap-x-4 relative z-10">
+            <div>
+              <div class="text-brand-gray mb-1 text-xs">TOKEN_NAME</div>
+              <div class="text-white text-lg">TBC</div>
+            </div>
+            <div>
+              <div class="text-brand-gray mb-1 text-xs">TOKEN_TYPE</div>
+              <div class="text-white text-lg">Proof of Ownership</div>
+            </div>
+            <div>
+              <div class="text-brand-gray mb-1 text-xs">TOTAL_SUPPLY</div>
+              <div class="text-white text-lg">100,000,000 <span class="text-brand-gray text-xs ml-1">(Fixed)</span></div>
+            </div>
+            <div>
+              <div class="text-brand-gray mb-1 text-xs">PRICE_PER_TOKEN</div>
+              <div class="text-white text-lg">$1 USDC <span class="text-brand-gray text-xs ml-1">(= $1 NAV)</span></div>
+            </div>
+            <div class="col-span-2 border-t border-white/10 pt-6">
+              <div class="text-brand-gray mb-1 text-xs">DISTRIBUTION_MODEL</div>
+              <div class="text-brand-gold leading-relaxed">
+                Represents a share of fund NAV. Paid quarterly in USDC based on pro-rata token ownership.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms" class="py-24 px-6 md:px-10 lg:px-20 max-w-[1400px] mx-auto relative">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+      
+      <div class="lg:col-span-5 lg:sticky top-32 reveal">
+        <h2 class="text-4xl md:text-5xl font-medium tracking-tight mb-6 text-brand-black">Vault Mechanics & Terms</h2>
+        <div class="text-6xl font-bold text-brand-gold tracking-tighter mb-2">$100M</div>
+        <p class="text-brand-gray uppercase tracking-widest text-xs font-bold mb-10">Total Vault Size</p>
+        
+        <div class="space-y-6">
+          <div class="flex justify-between border-b border-black/10 pb-4">
+            <span class="text-brand-gray">Management Fee</span>
+            <span class="font-semibold text-brand-black">2%</span>
+          </div>
+          <div class="flex justify-between border-b border-black/10 pb-4">
+            <span class="text-brand-gray">Hurdle Rate</span>
+            <span class="font-semibold text-brand-black">7%</span>
+          </div>
+          <div class="flex justify-between border-b border-black/10 pb-4">
+            <span class="text-brand-gray">Carry (7% - 12% Return)</span>
+            <span class="font-semibold text-brand-black">20%</span>
+          </div>
+          <div class="flex justify-between border-b border-black/10 pb-4">
+            <span class="text-brand-gray">Carry (12%+ Return)</span>
+            <span class="font-semibold text-brand-black">30%</span>
+          </div>
+          <div class="flex justify-between border-b border-black/10 pb-4">
+            <span class="text-brand-gray">Lock-Up Period</span>
+            <span class="font-semibold text-brand-black">2 Years</span>
+          </div>
+          <div class="flex justify-between border-b border-black/10 pb-4">
+            <span class="text-brand-gray">Distributions</span>
+            <span class="font-semibold text-brand-black">Quarterly (NAV)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-10">
+        
+        <div class="bg-white p-10 rounded-3xl shadow-sm border border-black/5 reveal delay-100">
+          <h3 class="text-xl font-semibold mb-4">Target Returns & Pipeline Strategy</h3>
+          <p class="text-brand-gray mb-6 text-sm leading-relaxed">
+            The Vault targets a ~3x return over 4-5 years, translating to roughly a 20% annual return (IRR: 20-25% | MOIC: 2.5-3.0x).
+          </p>
+          <div class="bg-brand-light p-6 rounded-2xl">
+            <h4 class="text-sm font-bold text-brand-black uppercase tracking-wider mb-4">Current Sectors Evaluated</h4>
+            <ul class="space-y-3 text-sm text-brand-gray">
+              <li><span class="text-brand-gold mr-2">■</span> Real Estate Tokenization (fractional ownership platform)</li>
+              <li><span class="text-brand-gold mr-2">■</span> Tokenized Assets Baskets (ERC7621 utilization)</li>
+              <li><span class="text-brand-gold mr-2">■</span> Tokenized Yield Trading (Layer 1 blockchain)</li>
+              <li><span class="text-brand-gold mr-2">■</span> Tokenized Co-Living (fractional ownership of rental revenues)</li>
+            </ul>
+            <p class="text-xs text-brand-gray italic mt-4">* Note: Deal names are kept confidential pending an NDA.</p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-gold/20 to-brand-gold/5 p-10 rounded-3xl border border-brand-gold/30 relative overflow-hidden reveal delay-200">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-brand-gold/20 rounded-full blur-3xl"></div>
+          <div class="inline-flex items-center gap-2 bg-brand-gold text-brand-black rounded-full px-3 py-1 mb-6 text-xs font-bold uppercase tracking-wider shadow-sm">
+            VIP Eligibility
+          </div>
+          <h3 class="text-2xl font-semibold mb-3 text-brand-black">Early Investors' Benefits</h3>
+          <p class="text-brand-gray text-sm mb-6 max-w-md">
+            For investors who commit before the $10M milestone with a commitment of $1M+, we offer an exclusive tier of benefits.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm font-medium text-brand-dark">
+            <div class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Reduced Mgmt Fee (1.5%)</div>
+            <div class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Lower Carry bracket (15-20%)</div>
+            <div class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Priority SPV access</div>
+            <div class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Reduced lock-up period</div>
+            <div class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Early deal flow visibility</div>
+            <div class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Advisory Committee eligibility</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline" class="py-24 bg-white border-y border-black/5 relative">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 lg:px-20 relative">
+      <div class="text-center mb-16 reveal">
+        <h2 class="text-3xl font-medium tracking-tight mb-4 text-brand-black">Project Rollout</h2>
+      </div>
+
+      <div class="relative border-l-2 border-brand-light pl-8 space-y-12 ml-4">
+        
+        <div class="relative reveal">
+          <div class="absolute -left-[41px] top-1.5 w-5 h-5 bg-brand-gold rounded-full border-4 border-white shadow-sm"></div>
+          <div class="text-sm font-bold text-brand-gold tracking-widest mb-1">Q2 2026</div>
+          <h3 class="text-xl font-semibold text-brand-black mb-2">Legal & Diligence</h3>
+          <p class="text-brand-gray text-sm">Legal Finalization & Due Diligence process.</p>
+        </div>
+
+        <div class="relative reveal delay-100">
+          <div class="absolute -left-[41px] top-1.5 w-5 h-5 bg-brand-black rounded-full border-4 border-white shadow-sm"></div>
+          <div class="text-sm font-bold text-brand-gray tracking-widest mb-1">Q3 2026</div>
+          <h3 class="text-xl font-semibold text-brand-black mb-2">Platform Go-Live</h3>
+          <p class="text-brand-gray text-sm">Platform Token Setup & Smart Contract deployed and activated on mainnet.</p>
+        </div>
+
+        <div class="relative reveal delay-200">
+          <div class="absolute -left-[41px] top-1.5 w-5 h-5 bg-brand-black rounded-full border-4 border-white shadow-sm"></div>
+          <div class="text-sm font-bold text-brand-gray tracking-widest mb-1">Q4 2026</div>
+          <h3 class="text-xl font-semibold text-brand-black mb-2">First Close</h3>
+          <p class="text-brand-gray text-sm">Investor Commitments secured and First Close executed.</p>
+        </div>
+
+        <div class="relative reveal delay-300">
+          <div class="absolute -left-[41px] top-1.5 w-5 h-5 bg-brand-black rounded-full border-4 border-white shadow-sm"></div>
+          <div class="text-sm font-bold text-brand-gray tracking-widest mb-1">Q4 2026 - Q1 2027</div>
+          <h3 class="text-xl font-semibold text-brand-black mb-2">Deployment Phase</h3>
+          <p class="text-brand-gray text-sm">Capital deployment period begins across identified RWA and Pre-IPO verticals.</p>
+        </div>
+
+        <div class="relative reveal delay-[400ms]">
+          <div class="absolute -left-[41px] top-1.5 w-5 h-5 bg-brand-black rounded-full border-4 border-white shadow-sm"></div>
+          <div class="text-sm font-bold text-brand-gray tracking-widest mb-1">Q4 2028</div>
+          <h3 class="text-xl font-semibold text-brand-black mb-2">Full Deployment</h3>
+          <p class="text-brand-gray text-sm">Complete capital deployment achieved. Ongoing active management and distributions.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-24 px-6 md:px-10 lg:px-20 max-w-[1400px] mx-auto text-center">
+    <div class="max-w-3xl mx-auto bg-brand-light rounded-3xl p-10 md:p-16 border border-black/5 shadow-sm reveal">
+      <h2 class="text-3xl md:text-4xl font-medium tracking-tight mb-4 text-brand-black">Begin Your Journey</h2>
+      <p class="text-brand-gray mb-10">Follow these four simple steps to participate in TheBlock.Vault.</p>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 text-left">
+        <div class="bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+          <div class="text-brand-gold font-mono text-sm mb-2">01</div>
+          <div class="text-sm font-medium text-brand-black">Contact Team</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+          <div class="text-brand-gold font-mono text-sm mb-2">02</div>
+          <div class="text-sm font-medium text-brand-black">Complete KYC</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+          <div class="text-brand-gold font-mono text-sm mb-2">03</div>
+          <div class="text-sm font-medium text-brand-black">Select Pathway</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-black/5 shadow-sm">
+          <div class="text-brand-gold font-mono text-sm mb-2">04</div>
+          <div class="text-sm font-medium text-brand-black">Earn Returns</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-sm text-brand-dark">
+        <a href="mailto:hello@theblock.fund" class="flex items-center gap-2 hover:text-brand-gold transition-colors">
+          <svg class="w-5 h-5 text-brand-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          hello@theblock.fund
+        </a>
+        <a href="https://theblock.fund" target="_blank" class="flex items-center gap-2 hover:text-brand-gold transition-colors">
+          <svg class="w-5 h-5 text-brand-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          theblock.fund
+        </a>
+        <div class="flex items-center gap-2 text-left">
+          <svg class="w-5 h-5 text-brand-gray shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="max-w-[180px]">Convention Tower, Office 5.40, DWTC, Dubai</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-brand-black text-brand-gray py-12 px-6 md:px-10 lg:px-20 text-xs border-t border-brand-dark">
+    <div class="max-w-[1400px] mx-auto space-y-4">
+      <div class="flex items-center gap-2 text-white mb-6">
+        <img src="images/Logo-Light-scaled.png" alt="TheBlock. Logo" class="h-12 w-auto object-contain">
+      </div>
+      
+      <p><strong>Confidentiality & Purpose:</strong> This presentation is confidential, proprietary, and strictly for informational and discussion purposes. It does not represent an opportunity for investment, nor is it a public offering, prospectus, or advertisement of securities.</p>
+      
+      <p><strong>No Advice:</strong> The contents should not be treated as financial, legal, taxation, or investment advice. Investors should consult their own professional advisors.</p>
+      
+      <p><strong>Forward-Looking Statements:</strong> This document contains forward-looking statements (intentions, expectations, forecasts) that are subject to known and unknown risks. The Vault makes no guarantees that these plans or specific rates of return will be achieved.</p>
+      
+      <p><strong>Liability:</strong> The Vault and its associates expressly disclaim liability for any errors, omissions, or losses arising from the use of this presentation.</p>
+      
+      <div class="pt-8 mt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <span>&copy; 2026 TheBlock. Fund All rights reserved.</span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // 1. Mobile Menu Logic (Fixed & Robust)
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const body = document.body;
+      const line1 = document.getElementById('line-1');
+      const line2 = document.getElementById('line-2');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+      let isMenuOpen = false;
+
+      function toggleMenu() {
+        isMenuOpen = !isMenuOpen;
+        
+        if (isMenuOpen) {
+          mobileMenu.classList.add('open');
+          body.classList.add('menu-open');
+          // Animate hamburger to X
+          line1.style.transform = 'translateY(4px) rotate(45deg)';
+          line2.style.transform = 'translateY(-4px) rotate(-45deg)';
+        } else {
+          mobileMenu.classList.remove('open');
+          body.classList.remove('menu-open');
+          // Revert X to hamburger
+          line1.style.transform = 'translateY(0) rotate(0)';
+          line2.style.transform = 'translateY(0) rotate(0)';
+        }
+      }
+
+      menuBtn.addEventListener('click', toggleMenu);
+
+      // Close menu when a link is clicked
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (isMenuOpen) toggleMenu();
+        });
+      });
+
+      // 2. Scroll Reveal Animations
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Optional: revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { 
+        threshold: 0.1, 
+        rootMargin: '0px 0px -50px 0px' 
+      });
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        revealObserver.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>

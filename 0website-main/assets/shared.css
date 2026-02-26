@@ -1,0 +1,216 @@
+/* ============ THEME VARIABLES ============ */
+:root {
+  --bg: #f0f2f5;
+  --surface: #f0f2f5;
+  --card: #fff;
+  --sd: rgba(0,0,0,.06);
+  --sl: rgba(255,255,255,.9);
+  --heading: #111827;
+  --body: #4b5563;
+  --muted: #9ca3af;
+  --glass-bg: rgba(255,255,255,.78);
+  --glass-border: rgba(0,0,0,.06);
+  --border: rgba(0,0,0,.06);
+}
+.dark {
+  --bg: #0f1117;
+  --surface: #161921;
+  --card: #1a1d27;
+  --sd: rgba(0,0,0,.3);
+  --sl: rgba(255,255,255,.02);
+  --heading: #f0f2f5;
+  --body: #9ca3b0;
+  --muted: #5b6477;
+  --glass-bg: rgba(22,25,33,.88);
+  --glass-border: rgba(255,255,255,.06);
+  --border: rgba(255,255,255,.06);
+}
+/* ============ BASE ============ */
+body{background:var(--bg);color:var(--body);font-family:'Inter',system-ui,sans-serif;transition:background .3s,color .3s}
+::selection{background:rgba(139,92,246,.2);color:var(--heading)}
+.text-heading{color:var(--heading)!important}
+.text-body{color:var(--body)!important}
+.text-muted{color:var(--muted)!important}
+.logo-font{font-family:'Sora',sans-serif}
+[dir="rtl"] body,[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea,[dir="rtl"] button{font-family:'Vazirmatn','Inter',sans-serif}
+[dir="rtl"] .logo-font{font-family:'Sora',sans-serif}
+
+/* ============ CARDS ============ */
+.nm-raised{
+  background:var(--card);
+  box-shadow:0 1px 3px var(--sd),0 4px 16px rgba(0,0,0,.04);
+  border:1px solid var(--border);
+  border-radius:1rem;
+}
+.nm-concave{
+  background:var(--surface);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.05);
+  border:1px solid var(--border);
+  border-radius:1rem;
+}
+.nm-card{transition:transform .25s,box-shadow .25s}
+.nm-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.nm-flat{
+  background:var(--card);
+  border:1px solid rgba(139,92,246,.1);
+  border-radius:1rem;
+  transition:all .25s;
+}
+.nm-flat:hover{border-color:rgba(139,92,246,.25);box-shadow:0 4px 20px rgba(139,92,246,.06)}
+
+/* ============ BUTTONS ============ */
+.nm-btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;border-radius:.75rem;
+  background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;font-weight:600;font-size:.875rem;
+  box-shadow:0 2px 8px rgba(124,58,237,.25);
+  transition:all .2s;text-decoration:none;border:none;cursor:pointer;letter-spacing:.01em;
+}
+.nm-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,58,237,.35)}
+.nm-btn:active{transform:translateY(0);box-shadow:0 1px 4px rgba(124,58,237,.2)}
+.nm-btn-ghost{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;border-radius:.75rem;
+  background:var(--card);color:var(--heading);font-weight:600;font-size:.875rem;
+  box-shadow:0 1px 3px var(--sd);
+  transition:all .2s;text-decoration:none;border:1px solid var(--border);cursor:pointer;
+}
+.nm-btn-ghost:hover{color:#7c3aed;border-color:rgba(139,92,246,.3);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.nm-btn-ghost:active{transform:translateY(0)}
+
+/* ============ BADGE ============ */
+.nm-badge{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border-radius:2rem;
+  font-size:.75rem;font-weight:600;letter-spacing:.03em;color:#7c3aed;
+  background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.12);
+  width:fit-content;
+}
+
+/* ============ STAT NUMBER ============ */
+.nm-stat-number{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:700;color:var(--heading);letter-spacing:-.02em}
+
+/* ============ GLASS HEADER ============ */
+.glass-header{
+  background:var(--glass-bg);
+  backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);
+  border-bottom:1px solid var(--glass-border);
+  transition:background .3s;
+}
+
+/* ============ MOBILE NAV ============ */
+.mobile-nav{
+  background:var(--glass-bg);
+  backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);
+  border-top:1px solid var(--glass-border);
+}
+
+/* ============ CHECK ICON ============ */
+.check-icon{width:1.1rem;height:1.1rem;flex-shrink:0;color:#7c3aed;margin-top:.15rem}
+
+/* ============ FORM INPUTS ============ */
+.form-input{
+  width:100%;padding:.65rem .85rem;border-radius:.65rem;font-size:.875rem;color:var(--heading);
+  background:var(--surface);border:1px solid var(--border);
+  transition:border-color .2s,box-shadow .2s;outline:none;font-family:inherit;
+  -webkit-appearance:none;appearance:none;
+}
+.form-input:focus{border-color:rgba(139,92,246,.5);box-shadow:0 0 0 3px rgba(139,92,246,.1)}
+.form-input::placeholder{color:var(--muted)}
+select.form-input{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .75rem center;padding-right:2.25rem;cursor:pointer;
+}
+[dir="rtl"] select.form-input{background-position:left .75rem center;padding-right:.85rem;padding-left:2.25rem}
+select.form-input option{background:var(--card);color:var(--heading);padding:.5rem}
+
+/* ============ PRICING TAG ============ */
+.tag-free{display:inline-block;padding:.1rem .5rem;border-radius:.35rem;background:rgba(16,185,129,.1);color:#059669;font-size:.7rem;font-weight:700;margin-left:.35rem}
+[dir="rtl"] .tag-free{margin-left:0;margin-right:.35rem}
+
+/* ============ LOGO ANIMATION ============ */
+.logo-animated .logo-char{display:inline-block;transition:transform .3s,color .3s}
+.logo-animated:hover .logo-char{animation:logoWave .5s ease forwards}
+.logo-animated:hover .logo-char:nth-child(2){animation-delay:.03s}
+.logo-animated:hover .logo-char:nth-child(3){animation-delay:.06s}
+.logo-animated:hover .logo-char:nth-child(4){animation-delay:.09s}
+.logo-animated:hover .logo-char:nth-child(5){animation-delay:.12s}
+.logo-animated:hover .logo-char:nth-child(6){animation-delay:.15s}
+.logo-animated:hover .logo-char:nth-child(7){animation-delay:.18s}
+.logo-animated:hover .logo-char:nth-child(8){animation-delay:.21s}
+.logo-animated:hover .logo-char:nth-child(9){animation-delay:.24s}
+@keyframes logoWave{0%{transform:translateY(0)}40%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}.reveal-d4{transition-delay:.4s}.reveal-d5{transition-delay:.5s}
+
+/* ============ PORTFOLIO FRAME ============ */
+.portfolio-frame{position:relative;border-radius:1rem;overflow:hidden;aspect-ratio:16/10}
+.portfolio-frame iframe{width:200%;height:200%;transform:scale(.5);transform-origin:top left;border:0;pointer-events:none}
+.portfolio-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.4) 50%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.25rem;opacity:0;transition:opacity .35s}
+.portfolio-frame:hover .portfolio-overlay{opacity:1}
+
+/* ============ LOGO SHOWCASE ANIMATION ============ */
+.logo-showcase{position:relative}
+.logo-showcase .logo-glow{position:absolute;inset:0;border-radius:1.5rem;background:radial-gradient(circle at center,rgba(139,92,246,.12) 0%,transparent 70%);animation:logoGlow 3s ease-in-out infinite}
+@keyframes logoGlow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.logo-showcase-text{animation:logoFloat 4s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.logo-showcase-char{display:inline-block;animation:logoCharPulse 2.5s ease-in-out infinite}
+.logo-showcase-char:nth-child(1){animation-delay:0s}
+.logo-showcase-char:nth-child(2){animation-delay:.15s}
+.logo-showcase-char:nth-child(3){animation-delay:.3s}
+.logo-showcase-char:nth-child(4){animation-delay:.45s}
+.logo-showcase-char:nth-child(5){animation-delay:.6s}
+.logo-showcase-char:nth-child(6){animation-delay:.75s}
+.logo-showcase-char:nth-child(7){animation-delay:.9s}
+.logo-showcase-char:nth-child(8){animation-delay:1.05s}
+@keyframes logoCharPulse{0%,100%{transform:translateY(0);filter:brightness(1)}50%{transform:translateY(-4px);filter:brightness(1.2)}}
+
+/* ============ FEATURE ICON ============ */
+.feature-icon{
+  width:2.75rem;height:2.75rem;border-radius:.75rem;display:grid;place-items:center;flex-shrink:0;
+  background:rgba(139,92,246,.08);transition:all .3s;
+}
+.feature-icon svg{width:1.2rem;height:1.2rem;color:#7c3aed}
+.nm-card:hover .feature-icon{background:linear-gradient(135deg,#8b5cf6,#7c3aed);box-shadow:0 4px 12px rgba(124,58,237,.25)}
+.nm-card:hover .feature-icon svg{color:#fff}
+
+/* ============ PORTFOLIO LOGO HOVER ============ */
+.pf-logo{transition:transform .4s,box-shadow .4s}
+.pf-card:hover .pf-logo{transform:rotate(8deg) scale(1.1);box-shadow:0 0 24px rgba(139,92,246,.25)}
+
+/* ============ MODAL ============ */
+.modal-overlay{position:fixed;inset:0;z-index:70;display:none}
+.modal-overlay.open{display:block}
+.modal-overlay .modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+
+/* ============ MODAL CLOSE BUTTON ============ */
+.modal-close{
+  width:2rem;height:2rem;border-radius:.5rem;display:grid;place-items:center;cursor:pointer;
+  background:#ef4444;color:#fff;font-size:.8rem;font-weight:700;border:none;transition:all .2s;
+}
+.modal-close:hover{background:#dc2626;transform:scale(1.05)}
+.modal-close:active{transform:scale(.95)}
+
+/* ============ FORM SUCCESS ============ */
+.form-success-msg{display:none;text-align:center;padding:2rem}
+
+/* ============ HERO GRADIENT ORB ============ */
+.hero-orb{position:absolute;border-radius:50%;filter:blur(100px);background:radial-gradient(circle,rgba(139,92,246,.15),transparent 70%);pointer-events:none;animation:orbFloat 10s ease-in-out infinite}
+@keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(15px,-15px)}}
+
+/* ============ LANGUAGE DROPDOWN (mobile header) ============ */
+.lang-dropdown{position:relative}
+.lang-dropdown-menu{position:absolute;top:calc(100% + .5rem);right:0;min-width:8rem;z-index:60;opacity:0;visibility:hidden;transform:translateY(-4px);transition:all .2s}
+[dir="rtl"] .lang-dropdown-menu{right:auto;left:0}
+.lang-dropdown.open .lang-dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* ============ WHAT-IS INFO BLOCK ============ */
+.what-is-block{
+  background:linear-gradient(135deg,rgba(139,92,246,.04),rgba(139,92,246,.01));
+  border:1px solid rgba(139,92,246,.1);border-radius:1rem;
+  padding:1.25rem 1.5rem;
+}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:768px){.nm-stat-number{font-size:1.1rem}}

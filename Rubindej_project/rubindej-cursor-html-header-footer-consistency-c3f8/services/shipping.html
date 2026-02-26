@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حمل و نقل - روبین‌دژ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>tailwind.config={theme:{extend:{colors:{dark:{950:'#050505',900:'#0a0a0a',800:'#111',700:'#1a1a1a'}}}}}</script>
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; }
+        body.ltr { font-family: 'Inter', sans-serif; direction: ltr; }
+        html { scroll-behavior: smooth; }
+        .neo-up { background: linear-gradient(145deg, #1a1a1a, #0a0a0a); box-shadow: 8px 8px 20px #050505, -8px -8px 20px #1f1f1f; }
+        .neo-down { box-shadow: inset 4px 4px 10px #080808, inset -4px -4px 10px #1a1a1a; }
+        .neo-flat { box-shadow: 5px 5px 15px #080808, -5px -5px 15px #161616; }
+        .logo-filter { filter: brightness(0) invert(1); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #a0aec0; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-dark-950 text-gray-400 min-h-screen">
+    <!-- Header -->
+    <header class="fixed w-full z-50 top-0 px-4 sm:px-6 py-4">
+        <div class="max-w-6xl mx-auto neo-up rounded-2xl border border-gray-800/50 px-4 sm:px-6 py-3 sm:py-4">
+            <div class="flex items-center justify-between">
+                <a href="../index.html" class="flex items-center gap-2 sm:gap-3">
+                    <img src="../images/logo.png" alt="Rubindej" class="w-10 h-10 sm:w-12 sm:h-12 logo-filter object-contain">
+                    <span class="text-gray-200 text-base sm:text-lg font-semibold" data-translate-key="brand">روبین‌دژ</span>
+                </a>
+                
+                <nav class="hidden lg:flex items-center gap-4 xl:gap-6">
+                    <a href="../index.html" class="nav-link text-gray-400 hover:text-white transition text-sm" data-translate-key="nav_home">خانه</a>
+                    <div class="dropdown relative">
+                        <a href="../products.html" class="nav-link text-gray-400 hover:text-white transition text-sm flex items-center gap-1" data-translate-key="nav_products">محصولات <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full right-0 mt-2 w-64 neo-up rounded-xl border border-gray-800/50 overflow-hidden">
+                            <div class="p-2">
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider" data-translate-key="cat_minerals">مواد معدنی</p>
+                                <a href="../products/iron-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_iron">سنگ آهن</a>
+                                <a href="../products/chrome-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_chrome">سنگ کروم</a>
+                                <a href="../products/steam-coal.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_coal">زغال سنگ</a>
+                                <a href="../products/steel.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_steel">محصولات فولادی</a>
+                                <a href="../products/dri.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors">DRI / گندله</a>
+                                <a href="../products/mill-scale.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_mill">میل اسکیل</a>
+                                <div class="border-t border-gray-800/50 my-2"></div>
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider" data-translate-key="cat_agriculture">کشاورزی</p>
+                                <a href="../products/sulfur.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_sulfur">گوگرد</a>
+                                <a href="../products/urea.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_urea">اوره</a>
+                                <div class="border-t border-gray-800/50 my-2"></div>
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider" data-translate-key="cat_petroleum">فرآورده‌های نفتی</p>
+                                <a href="../products/bitumen.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_bitumen">قیر</a>
+                                <a href="../products/lpg.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors">LPG</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-300 hover:text-white transition text-sm flex items-center gap-1" data-translate-key="nav_services">خدمات <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full right-0 mt-2 w-48 neo-up rounded-xl border border-gray-800/50 overflow-hidden">
+                            <div class="p-2">
+                                <a href="shipping.html" class="block px-3 py-2 text-sm text-white bg-gray-800/50 rounded-lg" data-translate-key="s_shipping">حمل و نقل</a>
+                                <a href="credit.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="s_credit">راه‌حل‌های اعتباری</a>
+                                <a href="insurance.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="s_insurance">بیمه</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="../about.html" class="nav-link text-gray-400 hover:text-white transition text-sm" data-translate-key="nav_about">درباره ما</a>
+                    <a href="../contact.html" class="nav-link text-gray-400 hover:text-white transition text-sm" data-translate-key="nav_contact">تماس</a>
+                </nav>
+                
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="neo-down rounded-lg sm:rounded-xl p-1 flex bg-dark-900">
+                        <button onclick="setLang('fa')" id="btn-fa" class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium neo-up text-white flex items-center gap-1 sm:gap-2">
+                            <img src="https://flagcdn.com/w40/ir.png" class="w-4 sm:w-5 h-3 sm:h-3.5 rounded-sm">
+                            <span class="hidden sm:inline">فا</span>
+                        </button>
+                        <button onclick="setLang('en')" id="btn-en" class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-300 flex items-center gap-1 sm:gap-2">
+                            <img src="https://flagcdn.com/w40/gb.png" class="w-4 sm:w-5 h-3 sm:h-3.5 rounded-sm">
+                            <span class="hidden sm:inline">EN</span>
+                        </button>
+                    </div>
+                    <button id="menu-btn" class="lg:hidden neo-flat rounded-lg sm:rounded-xl p-2 sm:p-3 bg-dark-900">
+                        <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden px-4 sm:px-6 pt-4">
+            <div class="neo-up rounded-2xl border border-gray-800/50 p-4">
+                <nav class="flex flex-col gap-2">
+                    <a href="../index.html" class="neo-down rounded-lg px-4 py-3 text-gray-400 text-center bg-dark-900" data-translate-key="nav_home">خانه</a>
+                    <a href="../products.html" class="neo-down rounded-lg px-4 py-3 text-gray-400 text-center bg-dark-900" data-translate-key="nav_products">محصولات</a>
+                    <a href="shipping.html" class="neo-down rounded-lg px-4 py-3 text-gray-300 text-center bg-dark-900" data-translate-key="nav_services">خدمات</a>
+                    <a href="../about.html" class="neo-down rounded-lg px-4 py-3 text-gray-400 text-center bg-dark-900" data-translate-key="nav_about">درباره ما</a>
+                    <a href="../contact.html" class="neo-down rounded-lg px-4 py-3 text-gray-400 text-center bg-dark-900" data-translate-key="nav_contact">تماس</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative pt-24"><div class="relative bg-gradient-to-r from-blue-700 to-blue-600 py-10 md:py-14"><div class="absolute inset-0 bg-black/30"></div><div class="max-w-6xl mx-auto px-4 relative"><a href="../index.html#services" class="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6"><svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg><span data-translate-key="back">بازگشت</span></a><span class="bg-white/20 text-white text-xs px-3 py-1 rounded-full" data-translate-key="cat">خدمات</span><h1 class="text-4xl md:text-5xl text-white font-bold mt-4 mb-4" data-translate-key="title">حمل و نقل و لجستیک</h1><p class="text-white/80 text-lg max-w-2xl" data-translate-key="desc">بخش حمل و نقل ما جابجایی کالا را آسان می‌کند. لجستیک یکپارچه با تحویل به موقع به بیش از ۵۰ کشور.</p></div></div></section>
+
+    <section class="py-16 px-4"><div class="max-w-6xl mx-auto"><div class="grid lg:grid-cols-3 gap-8"><div class="lg:col-span-2"><div class="neo-up rounded-2xl p-6 border border-gray-800/50 mb-8"><h2 class="text-2xl font-bold text-gray-200 mb-6" data-translate-key="overview">مروری بر خدمات</h2><p class="text-gray-400 leading-relaxed mb-6" data-translate-key="p1">در روبین‌دژ، ما می‌دانیم که لجستیک کارآمد ستون فقرات تجارت موفق کالا است. بخش حمل و نقل اختصاصی ما شبکه جهانی جامعی را اداره می‌کند که تضمین می‌کند کالای شما بدون مشکل از مبدأ به مقصد منتقل شود.</p><p class="text-gray-400 leading-relaxed mb-6" data-translate-key="p2">با بیش از دو دهه تجربه در حمل کالاهای فله و تخصصی، ما روابط قوی با خطوط کشتیرانی، مقامات بندری و شرکای لجستیکی در سراسر جهان برقرار کرده‌ایم.</p><div class="aspect-video rounded-xl overflow-hidden mb-8"><img src="/images/Shiping.jpg" alt="Shipping" class="w-full h-full object-cover"></div><h3 class="text-xl font-bold text-gray-200 mb-4" data-translate-key="services">خدمات ما</h3><ul class="space-y-3 text-gray-400"><li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-900/50 flex items-center justify-center"><svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span data-translate-key="s1">حمل دریایی (فله و کانتینری)</span></li><li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-900/50 flex items-center justify-center"><svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span data-translate-key="s2">اجاره کشتی</span></li><li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-900/50 flex items-center justify-center"><svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span data-translate-key="s3">عملیات بندری و انبارداری</span></li><li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-900/50 flex items-center justify-center"><svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span data-translate-key="s4">ترخیص گمرکی</span></li></ul></div></div><div class="lg:col-span-1"><div class="neo-up rounded-2xl p-6 border border-gray-800/50 mb-8"><h3 class="text-xl font-bold text-gray-200 mb-6" data-translate-key="capabilities">توانمندی‌ها</h3><div class="space-y-4 mb-8"><div class="flex items-start gap-3 py-3 border-b border-gray-800/50"><svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-300" data-translate-key="c1">۵۰+ کشور مقصد</span></div><div class="flex items-start gap-3 py-3 border-b border-gray-800/50"><svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-300" data-translate-key="c2">ظرفیت ۱M+ تن سالانه</span></div><div class="flex items-start gap-3 py-3 border-b border-gray-800/50"><svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-300" data-translate-key="c3">رهگیری لحظه‌ای</span></div><div class="flex items-start gap-3 py-3"><svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-300" data-translate-key="c4">پشتیبانی ۲۴/۷</span></div></div><a href="../contact.html" class="block w-full neo-up rounded-xl px-6 py-4 text-center text-gray-200 font-semibold border border-gray-700/50 hover:text-white" data-translate-key="quote">دریافت قیمت حمل</a></div><div class="neo-up rounded-2xl p-6 border border-gray-800/50"><h3 class="text-xl font-bold text-gray-200 mb-6" data-translate-key="other">سایر خدمات</h3><div class="space-y-4"><a href="credit.html" class="flex items-center gap-4 p-3 neo-down rounded-xl hover:bg-gray-800/30 transition-colors group bg-dark-900"><div class="w-12 h-12 neo-flat rounded-lg flex items-center justify-center bg-dark-900"><svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div><div><h4 class="font-medium text-gray-200 group-hover:text-white" data-translate-key="credit">راه‌حل‌های اعتباری</h4><p class="text-sm text-gray-500" data-translate-key="credit_d">تأمین مالی تجاری</p></div></a><a href="insurance.html" class="flex items-center gap-4 p-3 neo-down rounded-xl hover:bg-gray-800/30 transition-colors group bg-dark-900"><div class="w-12 h-12 neo-flat rounded-lg flex items-center justify-center bg-dark-900"><svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><div><h4 class="font-medium text-gray-200 group-hover:text-white" data-translate-key="insurance">بیمه و پوشش ریسک</h4><p class="text-sm text-gray-500" data-translate-key="insurance_d">مدیریت ریسک</p></div></a></div></div></div></div></div></section>
+
+    <section class="py-16 px-4 bg-dark-900/50"><div class="max-w-4xl mx-auto text-center"><h2 class="text-2xl font-bold text-gray-200 mb-4" data-translate-key="cta_title">آماده ارسال کالا هستید؟</h2><p class="text-gray-500 mb-8" data-translate-key="cta_desc">با تیم لجستیک ما تماس بگیرید تا نرخ‌های رقابتی و راه‌حل‌های حمل متناسب با نیازهای شما را دریافت کنید.</p><div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="../contact.html" class="neo-up rounded-xl px-8 py-4 text-gray-200 font-semibold border border-gray-700/50 hover:text-white" data-translate-key="contact">تماس با ما</a><a href="../index.html#services" class="neo-down rounded-xl px-8 py-4 text-gray-500 font-medium hover:text-gray-300 bg-dark-900" data-translate-key="all_services">همه خدمات</a></div></div></section>
+
+    <footer class="py-12 sm:py-16 px-4 sm:px-6 border-t border-gray-800/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10 sm:mb-12">
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-2 sm:gap-3 mb-4">
+                        <img src="../images/logo.png" alt="Rubindej" class="w-10 h-10 logo-filter object-contain">
+                        <span class="text-gray-200 font-semibold text-base sm:text-lg" data-translate-key="brand">روبین‌دژ</span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed" data-translate-key="footer_desc">شرکت تجاری روبین‌دژ، پیشرو در صادرات مواد معدنی و محصولات صنعتی به بازارهای جهانی</p>
+                </div>
+                <div>
+                    <h4 class="text-gray-300 font-semibold mb-4 text-sm sm:text-base" data-translate-key="quick_links">دسترسی سریع</h4>
+                    <nav class="flex flex-col gap-2">
+                        <a href="../index.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="nav_home">خانه</a>
+                        <a href="../products.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="nav_products">محصولات</a>
+                        <a href="../about.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="nav_about">درباره ما</a>
+                        <a href="../contact.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="nav_contact">تماس</a>
+                    </nav>
+                </div>
+                <div>
+                    <h4 class="text-gray-300 font-semibold mb-4 text-sm sm:text-base" data-translate-key="products_footer">محصولات</h4>
+                    <nav class="flex flex-col gap-2">
+                        <a href="../products/iron-ore.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="p_iron">سنگ آهن</a>
+                        <a href="../products/steam-coal.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="p_coal">زغال سنگ</a>
+                        <a href="../products/steel.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="p_steel">فولاد</a>
+                        <a href="../products/bitumen.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="p_bitumen">قیر</a>
+                    </nav>
+                </div>
+                <div>
+                    <h4 class="text-gray-300 font-semibold mb-4 text-sm sm:text-base" data-translate-key="contact_footer">تماس با ما</h4>
+                    <div class="text-gray-500 text-sm space-y-2">
+                        <p>info@rubindej.com</p>
+                        <p data-translate-key="address">شهرک غرب- بلوار شریفی - کوچه رجب پور (توحید چهارم) - پ۵ - ساختمان ویرا - ط۵- واحد ۵۰۲</p>
+                    </div>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="text-gray-600 hover:text-gray-400 transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                        <a href="#" class="text-gray-600 hover:text-gray-400 transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+                        <a href="#" class="text-gray-600 hover:text-gray-400 transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800/50 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-gray-600 text-xs sm:text-sm" data-translate-key="copy">© ۱۴۰۴ روبین‌دژ. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const T = {
+            fa: {
+                brand: "روبین‌دژ", nav_home: "خانه", nav_products: "محصولات", nav_services: "خدمات", nav_about: "درباره ما", nav_contact: "تماس",
+                cat_minerals: "مواد معدنی", cat_agriculture: "کشاورزی", cat_petroleum: "فرآورده‌های نفتی",
+                p_iron: "سنگ آهن", p_chrome: "سنگ کروم", p_coal: "زغال سنگ", p_steel: "محصولات فولادی", p_mill: "میل اسکیل",
+                p_sulfur: "گوگرد", p_urea: "اوره", p_bitumen: "قیر",
+                s_shipping: "حمل و نقل", s_credit: "راه‌حل‌های اعتباری", s_insurance: "بیمه",
+                back: "بازگشت", cat: "خدمات", title: "حمل و نقل و لجستیک",
+                desc: "بخش حمل و نقل ما جابجایی کالا را آسان می‌کند. لجستیک یکپارچه با تحویل به موقع به بیش از ۵۰ کشور.",
+                overview: "مروری بر خدمات",
+                p1: "در روبین‌دژ، ما می‌دانیم که لجستیک کارآمد ستون فقرات تجارت موفق کالا است. بخش حمل و نقل اختصاصی ما شبکه جهانی جامعی را اداره می‌کند که تضمین می‌کند کالای شما بدون مشکل از مبدأ به مقصد منتقل شود.",
+                p2: "با بیش از دو دهه تجربه در حمل کالاهای فله و تخصصی، ما روابط قوی با خطوط کشتیرانی، مقامات بندری و شرکای لجستیکی در سراسر جهان برقرار کرده‌ایم.",
+                services: "خدمات ما", s1: "حمل دریایی (فله و کانتینری)", s2: "اجاره کشتی", s3: "عملیات بندری و انبارداری", s4: "ترخیص گمرکی",
+                capabilities: "توانمندی‌ها", c1: "۵۰+ کشور مقصد", c2: "ظرفیت ۱M+ تن سالانه", c3: "رهگیری لحظه‌ای", c4: "پشتیبانی ۲۴/۷",
+                quote: "دریافت قیمت حمل", other: "سایر خدمات",
+                credit: "راه‌حل‌های اعتباری", credit_d: "تأمین مالی تجاری",
+                insurance: "بیمه و پوشش ریسک", insurance_d: "مدیریت ریسک",
+                cta_title: "آماده ارسال کالا هستید؟",
+                cta_desc: "با تیم لجستیک ما تماس بگیرید تا نرخ‌های رقابتی و راه‌حل‌های حمل متناسب با نیازهای شما را دریافت کنید.",
+                contact: "تماس با ما", all_services: "همه خدمات",
+                quick_links: "دسترسی سریع", products_footer: "محصولات", contact_footer: "تماس با ما",
+                footer_desc: "شرکت تجاری روبین‌دژ، پیشرو در صادرات مواد معدنی و محصولات صنعتی به بازارهای جهانی",
+                address: "شهرک غرب- بلوار شریفی - کوچه رجب پور (توحید چهارم) - پ۵ - ساختمان ویرا - ط۵- واحد ۵۰۲", copy: "© ۱۴۰۴ روبین‌دژ. تمامی حقوق محفوظ است."
+            },
+            en: {
+                brand: "Rubindej", nav_home: "Home", nav_products: "Products", nav_services: "Services", nav_about: "About", nav_contact: "Contact",
+                cat_minerals: "Minerals", cat_agriculture: "Agriculture", cat_petroleum: "Petroleum",
+                p_iron: "Iron Ore", p_chrome: "Chrome Ore", p_coal: "Steam Coal", p_steel: "Steel Products", p_mill: "Mill Scale",
+                p_sulfur: "Sulfur", p_urea: "Urea", p_bitumen: "Bitumen",
+                s_shipping: "Shipping", s_credit: "Credit Solutions", s_insurance: "Insurance",
+                back: "Back", cat: "Services", title: "Shipping & Logistics",
+                desc: "Our shipping department makes movement of cargo easy. Seamless logistics ensuring timely delivery to 50+ countries.",
+                overview: "Service Overview",
+                p1: "At Rubindej, we understand that efficient logistics is the backbone of successful commodity trading. Our dedicated shipping department operates a comprehensive global network that ensures your cargo moves seamlessly from origin to destination.",
+                p2: "With over two decades of experience in handling bulk commodities and specialized cargo, we have built strong relationships with shipping lines, port authorities, and logistics partners worldwide.",
+                services: "Our Services", s1: "Ocean Freight (Bulk & Container)", s2: "Vessel Chartering", s3: "Port Handling & Storage", s4: "Customs Clearance",
+                capabilities: "Capabilities", c1: "50+ Countries Served", c2: "1M+ Tons Annual Capacity", c3: "Real-time Tracking", c4: "24/7 Support",
+                quote: "Get Shipping Quote", other: "Other Services",
+                credit: "Credit Solutions", credit_d: "Trade financing",
+                insurance: "Insurance & Hedging", insurance_d: "Risk management",
+                cta_title: "Ready to Ship?",
+                cta_desc: "Contact our logistics team for competitive rates and shipping solutions tailored to your needs.",
+                contact: "Contact Us", all_services: "All Services",
+                quick_links: "Quick Links", products_footer: "Products", contact_footer: "Contact Us",
+                footer_desc: "Rubindej Trading Company, leading exporter of minerals and industrial products to global markets",
+                address: "Gharb City - Sharifi Blvd - Rajab Pour Alley (Tohid IV) - P5 - Vera Building - 5th Floor - Unit", copy: "© 2026 Rubindej. All rights reserved."
+            }
+        };
+
+        let lang = localStorage.getItem('rubindej_lang') || 'fa';
+
+        function setLang(l) {
+            lang = l;
+            localStorage.setItem('rubindej_lang', l);
+            document.documentElement.lang = l;
+            document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr';
+            document.body.classList.toggle('ltr', l === 'en');
+            document.title = l === 'fa' ? 'حمل و نقل - روبین‌دژ' : 'Shipping - Rubindej';
+            const t = T[l];
+            document.querySelectorAll('[data-translate-key]').forEach(el => {
+                if(t[el.dataset.translateKey]) el.textContent = t[el.dataset.translateKey];
+            });
+            document.getElementById('btn-fa').className = l === 'fa' ? 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium neo-up text-white flex items-center gap-1 sm:gap-2' : 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-300 flex items-center gap-1 sm:gap-2';
+            document.getElementById('btn-en').className = l === 'en' ? 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium neo-up text-white flex items-center gap-1 sm:gap-2' : 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-300 flex items-center gap-1 sm:gap-2';
+        }
+
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        setLang(lang);
+    </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urea - SMDD Investments | Trading & Investment Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#080d19' },
+                        gold: { 400: '#d4af37', 500: '#c9a227', 600: '#b8941f' },
+                        cream: { 50: '#fdfcfa', 100: '#f8f6f1', 200: '#f0ece3' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass-nav { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); }
+        .gradient-text { background: linear-gradient(135deg, #d4af37 0%, #f0d875 50%, #d4af37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .line-animation { position: relative; }
+        .line-animation::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #d4af37, #f0d875); transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .line-animation:hover::after { width: 100%; }
+        .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .mobile-menu.open { transform: translateX(0); }
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-cream-50 text-slate-800 antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 py-4 md:py-5 glass-nav" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="../index.html" class="flex items-center gap-2 sm:gap-3 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-br from-gold-400 to-gold-600 rounded-lg flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-500 shadow-lg">
+                        <span class="text-white font-serif font-bold text-base sm:text-lg">S</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg sm:text-xl tracking-wide text-white font-semibold">SMDD</span>
+                        <span class="text-[9px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.2em] text-gold-400 uppercase -mt-1">Investments</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-10">
+                    <a href="../index.html" class="text-white/80 text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1">Home</a>
+                    <a href="../about.html" class="text-white/80 text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1">About</a>
+                    <div class="dropdown relative">
+                        <a href="../index.html#products" class="text-white text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1 flex items-center gap-1">Products <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-slate-800 rounded-xl shadow-2xl border border-slate-700 overflow-hidden">
+                            <div class="p-2">
+                                <a href="iron-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Iron Ore</a>
+                                <a href="steam-coal.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Steam Coal</a>
+                                <a href="steel.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Steel Products</a>
+                                <a href="bitumen.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Bitumen</a>
+                                <a href="urea.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Urea</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="../properties.html" class="text-white/80 text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1">Property Investment</a>
+                    <a href="../contact.html" class="text-white/80 text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1">Contact</a>
+                </div>
+
+                <button class="md:hidden text-white p-2 -mr-2" id="mobile-toggle" aria-label="Toggle Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 md:hidden pointer-events-none">
+        <div class="absolute inset-0 bg-slate-900/80 opacity-0 transition-opacity duration-300" id="mobile-overlay"></div>
+        <div class="mobile-menu absolute right-0 top-0 h-full w-72 bg-slate-900 shadow-2xl pointer-events-auto" id="mobile-menu">
+            <div class="p-6 pt-20 flex flex-col space-y-5">
+                <a href="../index.html" class="text-white/80 text-lg py-2 border-b border-slate-800">Home</a>
+                <a href="../about.html" class="text-white/80 text-lg py-2 border-b border-slate-800">About</a>
+                <div class="border-b border-slate-800 pb-4">
+                    <p class="text-gold-400 text-sm uppercase tracking-wider mb-3">Products</p>
+                    <a href="iron-ore.html" class="block text-white/70 py-1 pl-3">Iron Ore</a>
+                    <a href="steam-coal.html" class="block text-white/70 py-1 pl-3">Steam Coal</a>
+                    <a href="steel.html" class="block text-white/70 py-1 pl-3">Steel Products</a>
+                    <a href="bitumen.html" class="block text-white/70 py-1 pl-3">Bitumen</a>
+                    <a href="urea.html" class="block text-white/70 py-1 pl-3">Urea</a>
+                </div>
+                <a href="../properties.html" class="text-white/80 text-lg py-2 border-b border-slate-800">Property Investment</a>
+                <a href="../contact.html" class="text-white/80 text-lg py-2 border-b border-slate-800">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-16 bg-gradient-to-r from-green-700 to-green-500">
+        <div class="relative py-12 md:py-16">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <a href="../index.html#products" class="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    Back to Products
+                </a>
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-white/20 text-white text-xs uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">Agriculture</span>
+                </div>
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6">Urea</h1>
+                <p class="text-white/80 text-lg md:text-xl max-w-2xl">Premium grade urea fertilizer for agricultural and industrial applications with high nitrogen content.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-16 md:py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-3xl p-8 md:p-10 shadow-sm mb-8">
+                        <h2 class="font-serif text-3xl text-slate-900 mb-6">Product Overview</h2>
+                        <p class="text-gray-600 leading-relaxed mb-6">Urea is one of the most widely used nitrogen fertilizers in agriculture, known for its high nitrogen content and cost-effectiveness. SMDD Investments supplies premium quality urea that meets international standards for both agricultural and industrial applications.</p>
+                        <p class="text-gray-600 leading-relaxed mb-6">Our urea products are sourced from reputable manufacturers and undergo strict quality control to ensure consistent nitrogen content, minimal biuret levels, and proper moisture content for optimal storage and application.</p>
+                        
+                        <div class="aspect-video rounded-2xl overflow-hidden mb-8">
+                            <img src="/Unimise/Urea.jpeg" alt="Urea Fertilizer Agriculture" class="w-full h-full object-cover">
+                        </div>
+
+                        <h3 class="font-serif text-2xl text-slate-900 mb-4">Key Features</h3>
+                        <ul class="space-y-3 text-gray-600 mb-8">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span>High nitrogen content (46% N) for efficient plant nutrition</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span>Low biuret content (&lt;1%) safe for foliar application</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span>Available in prilled and granular forms</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span>Excellent solubility for fertigation systems</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-gold-500/20 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span>Bulk and bagged packaging options available</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Applications -->
+                    <div class="bg-white rounded-3xl p-8 md:p-10 shadow-sm">
+                        <h2 class="font-serif text-3xl text-slate-900 mb-6">Applications</h2>
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-gold-500/20 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+                                </div>
+                                <h4 class="font-medium text-slate-900 mb-2">Agriculture</h4>
+                                <p class="text-gray-500 text-sm">Primary nitrogen fertilizer for crops, vegetables, and plantation agriculture.</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-gold-500/20 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                </div>
+                                <h4 class="font-medium text-slate-900 mb-2">Industrial Use</h4>
+                                <p class="text-gray-500 text-sm">Raw material for resins, adhesives, and chemical manufacturing.</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-gold-500/20 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                                </div>
+                                <h4 class="font-medium text-slate-900 mb-2">Vehicle Emissions</h4>
+                                <p class="text-gray-500 text-sm">AdBlue/DEF production for diesel exhaust fluid systems.</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-gold-500/20 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                </div>
+                                <h4 class="font-medium text-slate-900 mb-2">Feed Additives</h4>
+                                <p class="text-gray-500 text-sm">Non-protein nitrogen source in animal feed formulations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Specifications Card -->
+                    <div class="bg-slate-900 rounded-3xl p-8 text-white mb-8">
+                        <h3 class="font-serif text-2xl mb-6">Specifications</h3>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                                <span class="text-gray-400">Nitrogen Content</span>
+                                <span class="font-medium">46% min</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                                <span class="text-gray-400">Biuret</span>
+                                <span class="font-medium">&lt; 1%</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                                <span class="text-gray-400">Moisture</span>
+                                <span class="font-medium">&lt; 0.5%</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                                <span class="text-gray-400">Form</span>
+                                <span class="font-medium">Prilled / Granular</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                                <span class="text-gray-400">Particle Size</span>
+                                <span class="font-medium">1-4mm</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3">
+                                <span class="text-gray-400">Packaging</span>
+                                <span class="font-medium">50kg / Bulk</span>
+                            </div>
+                        </div>
+                        <a href="../contact.html" class="block w-full px-6 py-4 bg-gradient-to-r from-gold-500 to-gold-600 text-white text-center font-medium rounded-xl hover:from-gold-400 hover:to-gold-500 transition-all shadow-lg">
+                            Request Quote
+                        </a>
+                    </div>
+
+                    <!-- Related Products -->
+                    <div class="bg-white rounded-3xl p-8 shadow-sm">
+                        <h3 class="font-serif text-xl text-slate-900 mb-6">Related Products</h3>
+                        <div class="space-y-4">
+                            <a href="iron-ore.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-cream-50 transition-colors group">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-slate-900 group-hover:text-gold-600 transition-colors">Iron Ore</h4>
+                                    <p class="text-sm text-gray-500">Premium grade Fe 62-65%</p>
+                                </div>
+                            </a>
+                            <a href="steam-coal.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-cream-50 transition-colors group">
+                                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-slate-900 group-hover:text-gold-600 transition-colors">Steam Coal</h4>
+                                    <p class="text-sm text-gray-500">High-quality thermal coal</p>
+                                </div>
+                            </a>
+                            <a href="bitumen.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-cream-50 transition-colors group">
+                                <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-slate-900 group-hover:text-gold-600 transition-colors">Bitumen</h4>
+                                    <p class="text-sm text-gray-500">Road construction grade</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-3xl md:text-4xl text-white mb-6">Ready to Place an Order?</h2>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto">Contact our team to discuss your urea requirements. We offer competitive pricing and flexible delivery options.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="../contact.html" class="px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-600 text-white font-medium rounded-lg hover:from-gold-400 hover:to-gold-500 transition-all shadow-lg inline-flex items-center justify-center gap-2">
+                    Contact Us
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="../index.html#products" class="px-8 py-4 border border-gray-600 text-white font-medium rounded-lg hover:bg-white/10 transition-all">
+                    View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-gray-400 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div class="sm:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-gold-400 to-gold-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-serif font-bold text-lg">S</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif text-xl tracking-wide text-white font-semibold">SMDD</span>
+                            <span class="text-[10px] tracking-[0.2em] text-gold-400 uppercase -mt-1">Investments</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 leading-relaxed mb-6 max-w-sm text-sm">A large-scale trading & investment house involved in raw material trading, property investment, trade finance, and logistics since 1990.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Products</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="iron-ore.html" class="text-gray-400 hover:text-gold-400 transition-colors">Iron Ore</a></li>
+                        <li><a href="steam-coal.html" class="text-gray-400 hover:text-gold-400 transition-colors">Steam Coal</a></li>
+                        <li><a href="steel.html" class="text-gray-400 hover:text-gold-400 transition-colors">Steel Products</a></li>
+                        <li><a href="bitumen.html" class="text-gray-400 hover:text-gold-400 transition-colors">Bitumen</a></li>
+                        <li><a href="urea.html" class="text-gold-400">Urea</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li>264 High Street, Beckenham, Kent, England, BR3 1DZ</li>
+                        <li>ops@smddinvestments.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center">
+                <p class="text-sm text-gray-500">© 2026 <span class="text-gold-400">SMDD Investments</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+        
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            mobileOverlay.classList.toggle('opacity-0');
+            mobileOverlay.classList.toggle('opacity-100');
+        });
+        
+        mobileOverlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.add('opacity-0');
+            mobileOverlay.classList.remove('opacity-100');
+        });
+    </script>
+</body>
+</html>

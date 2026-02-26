@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minmets - Premium Mining & Trading Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 950: '#0b1f3b', 900: '#123a63', 800: '#1e4f84', 700: '#2563eb', 600: '#3b82f6', 500: '#60a5fa', 400: '#93c5fd' }, accent: { 700: '#7c4a21', 600: '#8b5e34', 500: '#a47148', 400: '#c08a5c' },
+                        cream: { 50: '#fefdfb', 100: '#fdf9f3', 200: '#f5f0e8', 300: '#e8e0d4' },
+                        dark: { 900: '#0a0a0a', 800: '#1a1a1a', 700: '#2a2a2a' }
+                    },
+                    fontFamily: { display: ['Cormorant Garamond', 'serif'], sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        .text-gradient { background: linear-gradient(135deg, #2563eb 0%, #8b5e34 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .animate-marquee { animation: marquee 25s linear infinite; }
+        .product-card:hover .product-overlay { opacity: 1; }
+        .product-card:hover img { transform: scale(1.08); }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #2563eb; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body class="font-sans text-gray-600 bg-cream-50 antialiased">
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-primary-900/95 backdrop-blur-md transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3">
+                    <img src="/images/logo.png" alt="Minmets logo" class="h-14 md:h-16 w-auto">
+                </a>
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors">Home</a>
+                    <div class="dropdown relative">
+                        <a href="#products" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors flex items-center gap-1">Products <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-64 bg-primary-900 rounded-xl shadow-2xl border border-dark-700 overflow-hidden">
+                            <div class="p-2">
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider">Minerals</p>
+                                <a href="products/iron-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Iron Ore</a>
+                                <a href="products/chrome-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Chrome Ore</a>
+                                <a href="products/steam-coal.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Steam Coal</a>
+                                <a href="products/steel.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Steel Products</a>
+                                <a href="products/dri.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">DRI / Pellet</a>
+                                <a href="products/mill-scale.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Mill Scale / Slag</a>
+                                <div class="border-t border-dark-700 my-2"></div>
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider">Agriculture</p>
+                                <a href="products/sulfur.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Sulfur</a>
+                                <a href="products/urea.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Urea</a>
+                                <div class="border-t border-dark-700 my-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown relative">
+                        <a href="#services" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors flex items-center gap-1">Services <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-primary-900 rounded-xl shadow-2xl border border-dark-700 overflow-hidden">
+                            <div class="p-2">
+                                <a href="services/insurance.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Insurance & Hedging</a>
+                                <a href="services/shipping.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Shipping & Logistics</a>
+                                <a href="services/credit.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Credit Solutions</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#about" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors">About Us</a>
+                    <a href="#contact" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors">Contact</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="hidden md:inline-flex px-6 py-2.5 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-500 transition-colors shadow-lg shadow-primary-600/30">Get Quote</a>
+                    <button id="mobile-btn" class="lg:hidden p-2 text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden hidden bg-dark-900 border-t border-dark-700">
+            <nav class="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-2">
+                <a href="#home" class="text-white hover:text-primary-400 transition-colors py-2">Home</a>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Products - Minerals</p>
+                    <a href="products/iron-ore.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Iron Ore</a>
+                    <a href="products/chrome-ore.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Chrome Ore</a>
+                    <a href="products/steam-coal.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Steam Coal</a>
+                    <a href="products/steel.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Steel Products</a>
+                    <a href="products/dri.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">DRI / Pellet</a>
+                    <a href="products/mill-scale.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Mill Scale / Slag</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Products - Agriculture</p>
+                    <a href="products/sulfur.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Sulfur</a>
+                    <a href="products/urea.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Urea</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Services</p>
+                    <a href="services/insurance.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Insurance & Hedging</a>
+                    <a href="services/shipping.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Shipping & Logistics</a>
+                    <a href="services/credit.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Credit Solutions</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <a href="#about" class="block text-white hover:text-primary-400 transition-colors py-2">About Us</a>
+                    <a href="#contact" class="block text-white hover:text-primary-400 transition-colors py-2">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center bg-dark-900 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-800 to-primary-950"></div>
+        <div class="absolute top-20 left-10 w-72 h-72 bg-primary-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-primary-800/10 rounded-full blur-3xl"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 pt-40">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-primary-600/20 border border-primary-600/30 rounded-full px-4 py-2 mb-8">
+                        <span class="w-2 h-2 bg-primary-500 rounded-full animate-pulse"></span>
+                        <span class="text-primary-400 text-sm font-medium tracking-wider">MAIN OFFICE · HONG KONG</span>
+                    </div>
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.1] mb-8">Mining is Our <span class="text-gradient italic">Passion</span></h1>
+                    <p class="text-xl text-primary-400 font-medium mb-4">Together We Are Winners</p>
+                    <p class="text-gray-400 text-lg mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">A large-scale trading & investment house involved in ferrous & non-ferrous raw material trading, trade finance, ocean transportation, vessel ownership, logistics, property & mining investments.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="px-8 py-4 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-500 transition-all shadow-lg shadow-primary-600/30 inline-flex items-center justify-center gap-2 group">Get in Touch <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+                        <a href="#products" class="px-8 py-4 border border-gray-600 text-white font-medium rounded-lg hover:bg-white/10 transition-all">Explore Products</a>
+                    </div>
+                </div>
+                <div class="relative hidden lg:block">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-primary-900/80 backdrop-blur-sm rounded-2xl p-8 border border-dark-700 transform hover:-translate-y-2 transition-transform duration-300"><div class="font-display text-5xl text-primary-500 mb-2">50+</div><div class="text-gray-300">Countries Served</div></div>
+                        <div class="bg-primary-900/80 backdrop-blur-sm rounded-2xl p-8 border border-dark-700 transform hover:-translate-y-2 transition-transform duration-300 mt-8"><div class="font-display text-5xl text-primary-500 mb-2">1M+</div><div class="text-gray-300">Tons Per Year</div></div>
+                        <div class="bg-primary-900/80 backdrop-blur-sm rounded-2xl p-8 border border-dark-700 transform hover:-translate-y-2 transition-transform duration-300"><div class="font-display text-5xl text-primary-500 mb-2">2</div><div class="text-gray-300">Global Offices</div></div>
+                        <div class="bg-primary-900/80 backdrop-blur-sm rounded-2xl p-8 border border-dark-700 transform hover:-translate-y-2 transition-transform duration-300 mt-8"><div class="font-display text-5xl text-primary-500 mb-2">100+</div><div class="text-gray-300">Trusted Clients</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="py-6 bg-primary-600 overflow-hidden">
+        <div class="flex animate-marquee whitespace-nowrap">
+            <div class="flex items-center shrink-0">
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Iron Ore</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Steam Coal</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Chrome Ore</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Steel Products</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">DRI Pellet</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Sulfur</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Urea</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Mill Scale</span><span class="text-primary-300">✦</span>
+            </div>
+            <div class="flex items-center shrink-0">
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Iron Ore</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Steam Coal</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Chrome Ore</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Steel Products</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">DRI Pellet</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Sulfur</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Urea</span><span class="text-primary-300">✦</span>
+                <span class="text-white/80 text-sm tracking-widest uppercase mx-8">Mill Scale</span><span class="text-primary-300">✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-28 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20 fade-up">
+                <div class="inline-flex items-center gap-2 bg-primary-100 rounded-full px-4 py-2 mb-6"><span class="text-primary-600 text-sm font-medium tracking-wider uppercase">Our Products</span></div>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-dark-900 mb-6">Premium Raw Materials</h2>
+                <p class="text-gray-500 text-lg">Sourced from world-class mines, delivered with uncompromising standards across three continents.</p>
+            </div>
+            <!-- Minerals -->
+            <div class="mb-16 fade-up">
+                <h3 class="font-display text-2xl text-dark-900 mb-8 flex items-center gap-3"><span class="w-8 h-1 bg-primary-600 rounded-full"></span>Minerals</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <a href="products/iron-ore.html" class="product-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 block">
+                        <div class="aspect-[4/3] overflow-hidden relative"><img src="/images/Iron Ore.JPG" alt="Iron Ore" class="w-full h-full object-cover transition-transform duration-700"><div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6"><span class="text-white font-medium">View Details →</span></div></div>
+                        <div class="p-8"><div class="flex items-center gap-2 mb-3"><span class="w-2 h-2 rounded-full bg-primary-600"></span><span class="text-xs text-primary-600 uppercase tracking-wider font-medium">Minerals</span></div><h3 class="font-display text-2xl text-dark-900 mb-3">Iron Ore</h3><p class="text-gray-500 text-sm">Premium grade lump and fine hematite with Fe 62-65% content. Magnet ore available.</p></div>
+                    </a>
+                    <a href="products/steam-coal.html" class="product-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 block">
+                        <div class="aspect-[4/3] overflow-hidden relative"><img src="/images/Steam Coal.png" alt="Steam Coal" class="w-full h-full object-cover transition-transform duration-700"><div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6"><span class="text-white font-medium">View Details →</span></div></div>
+                        <div class="p-8"><div class="flex items-center gap-2 mb-3"><span class="w-2 h-2 rounded-full bg-primary-600"></span><span class="text-xs text-primary-600 uppercase tracking-wider font-medium">Energy</span></div><h3 class="font-display text-2xl text-dark-900 mb-3">Steam Coal / Coking Coal</h3><p class="text-gray-500 text-sm">High-quality thermal and coking coal for power generation and steel production.</p></div>
+                    </a>
+                    <a href="products/steel.html" class="product-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 block">
+                        <div class="aspect-[4/3] overflow-hidden relative"><img src="/images/Steel.JPG" alt="Steel" class="w-full h-full object-cover transition-transform duration-700"><div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6"><span class="text-white font-medium">View Details →</span></div></div>
+                        <div class="p-8"><div class="flex items-center gap-2 mb-3"><span class="w-2 h-2 rounded-full bg-primary-600"></span><span class="text-xs text-primary-600 uppercase tracking-wider font-medium">Steel</span></div><h3 class="font-display text-2xl text-dark-900 mb-3">HRC / CRC / Billet / Slab / Rebar</h3><p class="text-gray-500 text-sm">Complete range of steel products for construction and manufacturing industries.</p></div>
+                    </a>
+                    <a href="products/chrome-ore.html" class="product-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 block">
+                        <div class="aspect-[4/3] overflow-hidden relative"><img src="/images/Chrome.JPG" alt="Chrome Ore" class="w-full h-full object-cover transition-transform duration-700"><div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6"><span class="text-white font-medium">View Details →</span></div></div>
+                        <div class="p-8"><div class="flex items-center gap-2 mb-3"><span class="w-2 h-2 rounded-full bg-primary-600"></span><span class="text-xs text-primary-600 uppercase tracking-wider font-medium">Minerals</span></div><h3 class="font-display text-2xl text-dark-900 mb-3">Chrome Ore Lump</h3><p class="text-gray-500 text-sm">High chromium ore for stainless steel and ferrochrome production.</p></div>
+                    </a>
+                    <a href="products/dri.html" class="product-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 block">
+                        <div class="aspect-[4/3] overflow-hidden relative"><img src="/images/DRI.JPG" alt="DRI" class="w-full h-full object-cover transition-transform duration-700"><div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6"><span class="text-white font-medium">View Details →</span></div></div>
+                        <div class="p-8"><div class="flex items-center gap-2 mb-3"><span class="w-2 h-2 rounded-full bg-primary-600"></span><span class="text-xs text-primary-600 uppercase tracking-wider font-medium">Processing</span></div><h3 class="font-display text-2xl text-dark-900 mb-3">DRI / Pellet / Concentrate</h3><p class="text-gray-500 text-sm">Processed iron products for efficient steel manufacturing processes.</p></div>
+                    </a>
+                    <a href="products/mill-scale.html" class="product-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 block">
+                        <div class="aspect-[4/3] overflow-hidden relative"><img src="/images/mill-scale.jpg" alt="Mill Scale" class="w-full h-full object-cover transition-transform duration-700"><div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6"><span class="text-white font-medium">View Details →</span></div></div>
+                        <div class="p-8"><div class="flex items-center gap-2 mb-3"><span class="w-2 h-2 rounded-full bg-primary-600"></span><span class="text-xs text-primary-600 uppercase tracking-wider font-medium">By-Products</span></div><h3 class="font-display text-2xl text-dark-900 mb-3">Mill Scale / Slag</h3><p class="text-gray-500 text-sm">Industrial by-products for iron and steel recycling applications.</p></div>
+                    </a>
+                </div>
+            </div>
+            <!-- Agriculture -->
+            <div class="mb-16 fade-up">
+                <h3 class="font-display text-2xl text-dark-900 mb-8 flex items-center gap-3"><span class="w-8 h-1 bg-green-600 rounded-full"></span>Agriculture</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <a href="products/sulfur.html" class="product-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 block">
+                        <div class="aspect-[4/3] overflow-hidden relative"><img src="/images/Sulfur.JPG" alt="Sulfur" class="w-full h-full object-cover transition-transform duration-700"><div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6"><span class="text-white font-medium">View Details →</span></div></div>
+                        <div class="p-8"><div class="flex items-center gap-2 mb-3"><span class="w-2 h-2 rounded-full bg-green-600"></span><span class="text-xs text-green-600 uppercase tracking-wider font-medium">Agriculture</span></div><h3 class="font-display text-2xl text-dark-900 mb-3">Sulfur</h3><p class="text-gray-500 text-sm">High-purity elemental sulfur for fertilizer production and industrial applications.</p></div>
+                    </a>
+                    <a href="products/urea.html" class="product-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 block">
+                        <div class="aspect-[4/3] overflow-hidden relative"><img src="/images/Urea.JPG" alt="Urea" class="w-full h-full object-cover transition-transform duration-700"><div class="product-overlay absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6"><span class="text-white font-medium">View Details →</span></div></div>
+                        <div class="p-8"><div class="flex items-center gap-2 mb-3"><span class="w-2 h-2 rounded-full bg-green-600"></span><span class="text-xs text-green-600 uppercase tracking-wider font-medium">Agriculture</span></div><h3 class="font-display text-2xl text-dark-900 mb-3">Urea</h3><p class="text-gray-500 text-sm">Premium grade urea fertilizer for agricultural and industrial use.</p></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="services" class="py-28 bg-dark-900 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-3xl mx-auto mb-20 fade-up">
+                <div class="inline-flex items-center gap-2 bg-primary-600/20 rounded-full px-4 py-2 mb-6"><span class="text-primary-400 text-sm font-medium tracking-wider uppercase">Why Minmets</span></div>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6">Why Choose Us?</h2>
+                <p class="text-gray-400 text-lg">Reliable expertise delivering excellence in mining and raw materials trading.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <a href="services/credit.html" class="group bg-primary-900/50 backdrop-blur-sm rounded-3xl p-10 border border-dark-700 hover:border-primary-600/50 transition-all duration-500 block fade-up">
+                    <div class="w-20 h-20 mb-8 rounded-2xl bg-primary-600/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300"><svg class="w-10 h-10 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div>
+                    <h3 class="font-display text-2xl text-white mb-4">Experienced on Credit Solutions</h3>
+                    <p class="text-gray-400">Our expert team could ease the payment terms for you. Competitive financing tailored to your business needs and procurement cycle.</p>
+                </a>
+                <a href="services/shipping.html" class="group bg-primary-900/50 backdrop-blur-sm rounded-3xl p-10 border border-dark-700 hover:border-primary-600/50 transition-all duration-500 block fade-up">
+                    <div class="w-20 h-20 mb-8 rounded-2xl bg-primary-600/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300"><svg class="w-10 h-10 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                    <h3 class="font-display text-2xl text-white mb-4">Global Shipping Network</h3>
+                    <p class="text-gray-400">Our shipping department makes movement of cargo easy. Seamless logistics ensuring timely delivery to 50+ countries worldwide.</p>
+                </a>
+                <div class="group bg-primary-900/50 backdrop-blur-sm rounded-3xl p-10 border border-dark-700 hover:border-primary-600/50 transition-all duration-500 fade-up">
+                    <div class="w-20 h-20 mb-8 rounded-2xl bg-primary-600/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300"><svg class="w-10 h-10 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+                    <h3 class="font-display text-2xl text-white mb-4">First Hand Materials</h3>
+                    <p class="text-gray-400">Due to investments we have on different projects, we always have advantage on our pricing. Quality assured directly from source.</p>
+                </div>
+            </div>
+            <div class="mt-16 fade-up">
+                <a href="services/insurance.html" class="bg-gradient-to-r from-primary-600/20 to-accent-600/20 rounded-3xl p-10 border border-primary-600/30 block hover:border-primary-600/50 transition-all">
+                    <div class="flex flex-col lg:flex-row items-center gap-8">
+                        <div class="w-24 h-24 rounded-2xl bg-primary-600/30 flex items-center justify-center flex-shrink-0"><svg class="w-12 h-12 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+                        <div class="flex-1 text-center lg:text-left"><h3 class="font-display text-3xl text-white mb-3">Insurance & Hedging Services</h3><p class="text-gray-400 text-lg">Comprehensive insurance solutions and hedging strategies to protect your investments and manage risk in commodity trading.</p></div>
+                        <span class="px-8 py-4 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-500 transition-all inline-flex items-center gap-2">Learn More <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="py-28 bg-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 bg-primary-100 rounded-full px-4 py-2 mb-6"><span class="text-primary-600 text-sm font-medium tracking-wider uppercase">About Minmets</span></div>
+                    <h2 class="font-display text-4xl md:text-5xl text-dark-900 mb-8 leading-tight">Trusted Global<br><span class="text-gradient italic">Commodities Partner</span></h2>
+                    <div class="space-y-6 text-gray-600 leading-relaxed">
+                        <p><strong class="text-dark-900">Minmets</strong> is a privately owned commodities trading company with its main office in Hong Kong, supporting industrial and agricultural clients with reliable global sourcing and logistics.</p>
+                        <p>We are a large-scale trading and investment house active in ferrous and non-ferrous raw materials, trade finance, ocean transportation, vessel ownership, logistics, and selected property and mining investments across multiple regions.</p>
+                        <p>With offices in <strong class="text-dark-900">Hong Kong and Ningbo</strong>, our team focuses on transparent execution, stable supply, and long-term relationships with producers and buyers worldwide.</p>
+                    </div>
+                    <div class="mt-10 grid grid-cols-2 gap-6">
+                        <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center"><svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div><span class="text-dark-900 text-sm font-medium">ISO 9001 Certified</span></div>
+                        <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center"><svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div><span class="text-dark-900 text-sm font-medium">Global Network</span></div>
+                        <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center"><svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div><span class="text-dark-900 text-sm font-medium">Expert Team</span></div>
+                        <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center"><svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div><span class="text-dark-900 text-sm font-medium">Sustainable Practices</span></div>
+                    </div>
+                </div>
+                <div class="relative fade-up">
+                    <div class="relative"><img src="https://image-worker.cranko.cloud/placeholder/1200/700?text=Mining%20Operations&color=2563eb" alt="Mining Operations" class="rounded-3xl w-full shadow-2xl"><div class="absolute -bottom-6 -left-6 bg-accent-600 text-white p-8 rounded-2xl shadow-xl"><div class="font-display text-2xl mb-1">Main Office</div><div class="text-primary-100">Hong Kong</div></div></div>
+                    <div class="absolute -inset-4 border-2 border-primary-200 rounded-[2rem] -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="py-28 bg-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 bg-primary-100 rounded-full px-4 py-2 mb-6"><span class="text-primary-600 text-sm font-medium tracking-wider uppercase">Contact Us</span></div>
+                    <h2 class="font-display text-4xl md:text-5xl text-dark-900 mb-6">Let's Work Together</h2>
+                    <p class="text-gray-500 text-lg mb-10">Ready to discuss your raw material needs? Our team is here to provide tailored solutions for your business.</p>
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start gap-4"><div class="w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div><h4 class="font-medium text-dark-900 mb-1">Head Office (Hong Kong)</h4><p class="text-gray-500 text-sm">RM 1801, Easey Comm. Bldg., 253-261 Hennessy Road, Wanchai, HK</p></div></div>
+                        <div class="flex items-start gap-4"><div class="w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div><h4 class="font-medium text-dark-900 mb-1">Ningbo Office</h4><p class="text-gray-500 text-sm">Room 601, No. 12, Lane 162, Yuanding street, Dongliu street, Yinzhou District, Ningbo City, Zhejiang Province</p></div></div>
+                        <div class="flex items-start gap-4"><div class="w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div><h4 class="font-medium text-dark-900 mb-1">Email</h4><a href="mailto:ops@minmets.com" class="text-primary-700 hover:text-primary-600 text-sm font-medium">ops@minmets.com</a></div></div>
+                    </div>
+                </div>
+                <div class="fade-up">
+                    <div class="bg-white rounded-3xl p-4 shadow-lg h-full min-h-[520px]"><iframe title="Minmets Offices Map" class="w-full h-full min-h-[500px] rounded-2xl" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=RM%201801%2C%20Easey%20Comm.%20Bldg.%2C%20253-261%20Hennessy%20Road%2C%20Wanchai%2C%20HK%20and%20Room%20601%2C%20No.%2012%2C%20Lane%20162%2C%20Yuanding%20street%2C%20Dongliu%20street%2C%20Yinzhou%20District%2C%20Ningbo%20City%2C%20Zhejiang%20Province&output=embed"></iframe></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 pt-16 pb-8 border-t border-dark-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+                <div>
+                    <a href="#home" class="flex items-center gap-3 mb-6"><img src="/images/logo.png" alt="Minmets logo" class="h-14 w-auto"></a>
+                    <p class="text-gray-200 text-sm">A large-scale trading & investment house involved in raw material trading.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Services</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="services/insurance.html" class="text-gray-200 hover:text-white transition-colors">Insurance & Hedging</a></li>
+                        <li><a href="services/shipping.html" class="text-gray-200 hover:text-white transition-colors">Shipping & Logistics</a></li>
+                        <li><a href="services/credit.html" class="text-gray-200 hover:text-white transition-colors">Credit Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#about" class="text-gray-200 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#products" class="text-gray-200 hover:text-white transition-colors">Products</a></li>
+                        <li><a href="#contact" class="text-gray-200 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-200">
+                        <li>RM 1801, Easey Comm. Bldg., 253-261 Hennessy Road, Wanchai, HK</li>
+                        <li>Room 601, No. 12, Lane 162, Yuanding street, Dongliu street, Yinzhou District, Ningbo City, Zhejiang Province</li>
+                        <li><a href="mailto:ops@minmets.com" class="text-gray-100 hover:text-white transition-colors">ops@minmets.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-dark-700 pt-8 flex flex-col md:flex-row items-center justify-between gap-4"><p class="text-gray-300 text-sm">© Minmets. All rights reserved.</p><div class="flex gap-6 text-sm"><a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a><a href="#" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></div></div>
+        </div>
+    </footer>
+
+
+    <!-- Scroll to Top -->
+    <button id="scroll-top" class="fixed bottom-8 right-8 w-12 h-12 bg-primary-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-500 transition-all opacity-0 invisible z-50"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg></button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll to top button
+        const scrollTop = document.getElementById('scroll-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTop.classList.remove('opacity-0', 'invisible');
+                scrollTop.classList.add('opacity-100', 'visible');
+            } else {
+                scrollTop.classList.add('opacity-0', 'invisible');
+                scrollTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        scrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offset = 80;
+                    const position = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: position, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>

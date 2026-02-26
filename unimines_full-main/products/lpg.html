@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPG - Unimines | Premium Mining & Trading Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 950: '#1a0a08', 900: '#3d1610', 800: '#5c221a', 700: '#7a2d22', 600: '#9b2c1e', 500: '#b8372a', 400: '#c95a4f' },
+                        cream: { 50: '#fefdfb', 100: '#fdf9f3', 200: '#f5f0e8', 300: '#e8e0d4' },
+                        dark: { 900: '#0a0a0a', 800: '#1a1a1a', 700: '#2a2a2a' }
+                    },
+                    fontFamily: { display: ['Cormorant Garamond', 'serif'], sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .text-gradient { background: linear-gradient(135deg, #9b2c1e 0%, #c95a4f 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #9b2c1e; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body class="font-sans text-gray-600 bg-cream-50 antialiased">
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-dark-900/95 backdrop-blur-md transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="../index.html" class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center transform -rotate-3">
+                        <span class="font-display text-2xl text-white font-bold">U</span>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl text-white tracking-wide">Unimines</span>
+                        <p class="text-xs text-gray-400 -mt-1">Since 1990</p>
+                    </div>
+                </a>
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="../index.html" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors">Home</a>
+                    <div class="dropdown relative">
+                        <a href="../index.html#products" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors flex items-center gap-1">Products <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-64 bg-dark-800 rounded-xl shadow-2xl border border-dark-700 overflow-hidden">
+                            <div class="p-2">
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider">Minerals</p>
+                                <a href="iron-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Iron Ore</a>
+                                <a href="chrome-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Chrome Ore</a>
+                                <a href="steam-coal.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Steam Coal</a>
+                                <a href="steel.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Steel Products</a>
+                                <a href="dri.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">DRI / Pellet</a>
+                                <a href="mill-scale.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Mill Scale / Slag</a>
+                                <div class="border-t border-dark-700 my-2"></div>
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider">Agriculture</p>
+                                <a href="sulfur.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Sulfur</a>
+                                <a href="urea.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Urea</a>
+                                <div class="border-t border-dark-700 my-2"></div>
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider">Petroleum</p>
+                                <a href="bitumen.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Bitumen</a>
+                                <a href="lpg.html" class="block px-3 py-2 text-sm text-primary-400 bg-primary-600/20 rounded-lg">LPG</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown relative">
+                        <a href="../index.html#services" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors flex items-center gap-1">Services <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-dark-800 rounded-xl shadow-2xl border border-dark-700 overflow-hidden">
+                            <div class="p-2">
+                                <a href="../services/insurance.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Insurance</a>
+                                <a href="../services/shipping.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Shipping</a>
+                                <a href="../services/credit.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Credit Solutions</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="../index.html#about" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors">About Us</a>
+                    <a href="../index.html#contact" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors">Contact</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="../index.html#contact" class="hidden md:inline-flex px-6 py-2.5 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-500 transition-colors shadow-lg shadow-primary-600/30">Get Quote</a>
+                    <button id="mobile-btn" class="lg:hidden p-2 text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-dark-900 border-t border-dark-700">
+            <nav class="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-2">
+                <a href="../index.html" class="text-white hover:text-primary-400 transition-colors py-2">Home</a>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Products - Minerals</p>
+                    <a href="iron-ore.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Iron Ore</a>
+                    <a href="chrome-ore.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Chrome Ore</a>
+                    <a href="steam-coal.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Steam Coal</a>
+                    <a href="steel.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Steel Products</a>
+                    <a href="dri.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">DRI / Pellet</a>
+                    <a href="mill-scale.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Mill Scale / Slag</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Products - Agriculture</p>
+                    <a href="sulfur.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Sulfur</a>
+                    <a href="urea.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Urea</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Products - Petroleum</p>
+                    <a href="bitumen.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Bitumen</a>
+                    <a href="lpg.html" class="block text-primary-400 py-1 pl-3">LPG</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Services</p>
+                    <a href="../services/insurance.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Insurance</a>
+                    <a href="../services/shipping.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Shipping</a>
+                    <a href="../services/credit.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Credit Solutions</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <a href="../index.html#about" class="block text-white hover:text-primary-400 transition-colors py-2">About Us</a>
+                    <a href="../index.html#contact" class="block text-white hover:text-primary-400 transition-colors py-2">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-20">
+        <div class="relative bg-gradient-to-r from-blue-500 to-cyan-500 py-10 md:py-14">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <a href="../index.html#products" class="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    Back to Products
+                </a>
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-white/20 text-white text-xs uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">Petroleum</span>
+                </div>
+                <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6">LPG</h1>
+                <p class="text-white/80 text-lg md:text-xl max-w-2xl">Liquefied petroleum gas for domestic, commercial, and industrial energy needs with reliable supply.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-16 md:py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-3xl p-8 md:p-10 shadow-sm mb-8">
+                        <h2 class="font-display text-3xl text-dark-900 mb-6">Product Overview</h2>
+                        <p class="text-gray-600 leading-relaxed mb-6">Liquefied Petroleum Gas (LPG) is a clean, efficient, and portable energy source used worldwide for heating, cooking, and as an automotive fuel. Composed primarily of propane and butane, LPG offers a cleaner burning alternative to other fossil fuels.</p>
+                        <p class="text-gray-600 leading-relaxed mb-6">Unimines provides reliable LPG supply for domestic, commercial, and industrial applications. Our LPG meets strict quality standards with high purity levels and consistent composition to ensure optimal performance across all applications.</p>
+
+                        <div class="aspect-video rounded-2xl overflow-hidden mb-8">
+                            <img src="/images/LPG(1).jpg" alt="LPG Energy" class="w-full h-full object-cover">
+                        </div>
+
+                        <h3 class="font-display text-2xl text-dark-900 mb-4">Key Benefits</h3>
+                        <ul class="space-y-3 text-gray-600 mb-8">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span><strong>Clean Burning</strong> - Lower carbon emissions compared to coal and oil, reducing environmental impact</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span><strong>High Energy Density</strong> - Efficient fuel with excellent calorific value per unit volume</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span><strong>Portable & Versatile</strong> - Easy to transport and store, suitable for remote locations</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span><strong>Instant Heat</strong> - Immediate ignition and precise temperature control</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Applications -->
+                    <div class="bg-white rounded-3xl p-8 md:p-10 shadow-sm">
+                        <h2 class="font-display text-3xl text-dark-900 mb-6">Applications</h2>
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+                                </div>
+                                <h4 class="font-medium text-dark-900 mb-2">Domestic Cooking</h4>
+                                <p class="text-gray-500 text-sm">Primary cooking fuel for millions of households worldwide.</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                </div>
+                                <h4 class="font-medium text-dark-900 mb-2">Industrial Heating</h4>
+                                <p class="text-gray-500 text-sm">Process heating, drying, and manufacturing applications.</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                </div>
+                                <h4 class="font-medium text-dark-900 mb-2">Automotive Fuel</h4>
+                                <p class="text-gray-500 text-sm">Clean alternative fuel for vehicles (Autogas).</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                </div>
+                                <h4 class="font-medium text-dark-900 mb-2">Petrochemical Feedstock</h4>
+                                <p class="text-gray-500 text-sm">Raw material for plastics and chemical production.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Specifications Card -->
+                    <div class="bg-dark-900 rounded-3xl p-8 text-white mb-8 ">
+                        <h3 class="font-display text-2xl mb-6">Specifications</h3>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex justify-between items-center py-3 border-b border-dark-700">
+                                <span class="text-gray-400">Composition</span>
+                                <span class="font-medium">Propane/Butane Mix</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-dark-700">
+                                <span class="text-gray-400">Purity</span>
+                                <span class="font-medium">&gt; 95%</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-dark-700">
+                                <span class="text-gray-400">Sulfur Content</span>
+                                <span class="font-medium">&lt; 50 ppm</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-dark-700">
+                                <span class="text-gray-400">Calorific Value</span>
+                                <span class="font-medium">46-50 MJ/kg</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-dark-700">
+                                <span class="text-gray-400">Vapor Pressure</span>
+                                <span class="font-medium">6-12 bar @ 37.8°C</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3">
+                                <span class="text-gray-400">Origin</span>
+                                <span class="font-medium">Middle East, CIS</span>
+                            </div>
+                        </div>
+                        <a href="../index.html#contact" class="block w-full px-6 py-4 bg-primary-600 text-white text-center font-medium rounded-xl hover:bg-primary-500 transition-colors shadow-lg shadow-primary-600/30">
+                            Request Quote
+                        </a>
+                    </div>
+
+                    <!-- Related Products -->
+                    <div class="bg-white rounded-3xl p-8 shadow-sm">
+                        <h3 class="font-display text-xl text-dark-900 mb-6">Related Products</h3>
+                        <div class="space-y-4">
+                            <a href="bitumen.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-cream-50 transition-colors group">
+                                <div class="w-12 h-12 bg-stone-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-dark-900 group-hover:text-primary-600 transition-colors">Bitumen</h4>
+                                    <p class="text-sm text-gray-500">Petroleum product</p>
+                                </div>
+                            </a>
+                            <a href="sulfur.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-cream-50 transition-colors group">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-dark-900 group-hover:text-primary-600 transition-colors">Sulfur</h4>
+                                    <p class="text-sm text-gray-500">Industrial chemical</p>
+                                </div>
+                            </a>
+                            <a href="steam-coal.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-cream-50 transition-colors group">
+                                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-dark-900 group-hover:text-primary-600 transition-colors">Steam Coal</h4>
+                                    <p class="text-sm text-gray-500">Energy source</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-3xl md:text-4xl text-white mb-6">Ready to Place an Order?</h2>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto">Contact our team to discuss your LPG requirements. We offer competitive pricing and reliable global supply.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="../index.html#contact" class="px-8 py-4 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-500 transition-all shadow-lg shadow-primary-600/30 inline-flex items-center justify-center gap-2">
+                    Contact Us
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="../index.html#products" class="px-8 py-4 border border-gray-600 text-white font-medium rounded-lg hover:bg-white/10 transition-all">
+                    View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 pt-16 pb-8 border-t border-dark-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+                <div>
+                    <a href="../index.html" class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center transform -rotate-3">
+                            <span class="font-display text-2xl text-white font-bold">U</span>
+                        </div>
+                        <span class="font-display text-2xl text-white tracking-wide">Unimines</span>
+                    </a>
+                    <p class="text-gray-400 text-sm">A large-scale trading & investment house involved in raw material trading since 1990.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Products</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="iron-ore.html" class="text-gray-400 hover:text-primary-400 transition-colors">Iron Ore</a></li>
+                        <li><a href="steam-coal.html" class="text-gray-400 hover:text-primary-400 transition-colors">Steam Coal</a></li>
+                        <li><a href="bitumen.html" class="text-gray-400 hover:text-primary-400 transition-colors">Bitumen</a></li>
+                        <li><a href="lpg.html" class="text-primary-400">LPG</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="../index.html#about" class="text-gray-400 hover:text-primary-400 transition-colors">About Us</a></li>
+                        <li><a href="../index.html#services" class="text-gray-400 hover:text-primary-400 transition-colors">Services</a></li>
+                        <li><a href="../index.html#contact" class="text-gray-400 hover:text-primary-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li>253-261 Hennessy Road, Wanchai, Hong Kong</li>
+                        <li>+852 8192 8596</li>
+                        <li>info@unimines.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-dark-700 pt-8 text-center">
+                <p class="text-gray-500 text-sm">© 2026 Unimines. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>

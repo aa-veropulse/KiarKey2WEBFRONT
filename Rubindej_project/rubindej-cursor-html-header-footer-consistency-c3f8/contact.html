@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تماس با ما - روبین‌دژ</title>
+    <meta name="description" content="تماس با شرکت روبین‌دژ - پیشرو در تجارت مواد معدنی و مواد اولیه صنعتی">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { 950: '#050505', 900: '#0a0a0a', 800: '#111', 700: '#1a1a1a', 600: '#222' },
+                        accent: { 600: '#4a5568', 500: '#718096', 400: '#a0aec0' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; }
+        body.ltr { font-family: 'Inter', sans-serif; direction: ltr; }
+        html { scroll-behavior: smooth; }
+        .neo-up { background: linear-gradient(145deg, #1a1a1a, #0a0a0a); box-shadow: 8px 8px 20px #050505, -8px -8px 20px #1f1f1f; }
+        .neo-down { box-shadow: inset 4px 4px 10px #080808, inset -4px -4px 10px #1a1a1a; }
+        .neo-flat { box-shadow: 5px 5px 15px #080808, -5px -5px 15px #161616; }
+        .silver-text { background: linear-gradient(135deg, #e0e0e0, #888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .logo-filter { filter: brightness(0) invert(1); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #a0aec0; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-dark-950 text-gray-400 min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 top-0 px-4 sm:px-6 py-4">
+        <div class="max-w-6xl mx-auto neo-up rounded-2xl border border-gray-800/50 px-4 sm:px-6 py-3 sm:py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-2 sm:gap-3">
+                    <img src="images/logo.png" alt="Rubindej" class="w-10 h-10 sm:w-12 sm:h-12 logo-filter object-contain">
+                    <span class="text-gray-200 text-base sm:text-lg font-semibold" data-translate-key="brand">روبین‌دژ</span>
+                </a>
+                
+                <nav class="hidden lg:flex items-center gap-4 xl:gap-6">
+                    <a href="index.html" class="nav-link text-gray-400 hover:text-white transition text-sm" data-translate-key="nav_home">خانه</a>
+                    <div class="dropdown relative">
+                        <a href="products.html" class="nav-link text-gray-400 hover:text-white transition text-sm flex items-center gap-1" data-translate-key="nav_products">محصولات <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full right-0 mt-2 w-64 neo-up rounded-xl border border-gray-800/50 overflow-hidden">
+                            <div class="p-2">
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider" data-translate-key="cat_minerals">مواد معدنی</p>
+                                <a href="products/iron-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_iron">سنگ آهن</a>
+                                <a href="products/chrome-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_chrome">سنگ کروم</a>
+                                <a href="products/steam-coal.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_coal">زغال سنگ</a>
+                                <a href="products/steel.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_steel">محصولات فولادی</a>
+                                <a href="products/dri.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors">DRI / گندله</a>
+                                <a href="products/mill-scale.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_mill">میل اسکیل</a>
+                                <div class="border-t border-gray-800/50 my-2"></div>
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider" data-translate-key="cat_agriculture">کشاورزی</p>
+                                <a href="products/sulfur.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_sulfur">گوگرد</a>
+                                <a href="products/urea.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_urea">اوره</a>
+                                <div class="border-t border-gray-800/50 my-2"></div>
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider" data-translate-key="cat_petroleum">فرآورده‌های نفتی</p>
+                                <a href="products/bitumen.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="p_bitumen">قیر</a>
+                                <a href="products/lpg.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors">LPG</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown relative">
+                        <a href="#" class="nav-link text-gray-400 hover:text-white transition text-sm flex items-center gap-1" data-translate-key="nav_services">خدمات <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full right-0 mt-2 w-48 neo-up rounded-xl border border-gray-800/50 overflow-hidden">
+                            <div class="p-2">
+                                <a href="services/shipping.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="s_shipping">حمل و نقل</a>
+                                <a href="services/credit.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="s_credit">راه‌حل‌های اعتباری</a>
+                                <a href="services/insurance.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gray-800/50 hover:text-white rounded-lg transition-colors" data-translate-key="s_insurance">بیمه</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="about.html" class="nav-link text-gray-400 hover:text-white transition text-sm" data-translate-key="nav_about">درباره ما</a>
+                    <a href="contact.html" class="nav-link text-gray-300 hover:text-white transition text-sm" data-translate-key="nav_contact">تماس</a>
+                </nav>
+                
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="neo-down rounded-lg sm:rounded-xl p-1 flex bg-dark-900">
+                        <button onclick="setLang('fa')" id="btn-fa" class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium neo-up text-white flex items-center gap-1 sm:gap-2">
+                            <img src="https://flagcdn.com/w40/ir.png" class="w-4 sm:w-5 h-3 sm:h-3.5 rounded-sm">
+                            <span class="hidden sm:inline">فا</span>
+                        </button>
+                        <button onclick="setLang('en')" id="btn-en" class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-300 flex items-center gap-1 sm:gap-2">
+                            <img src="https://flagcdn.com/w40/gb.png" class="w-4 sm:w-5 h-3 sm:h-3.5 rounded-sm">
+                            <span class="hidden sm:inline">EN</span>
+                        </button>
+                    </div>
+                    <button id="menu-btn" class="lg:hidden neo-flat rounded-lg sm:rounded-xl p-2 sm:p-3 bg-dark-900">
+                        <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden px-4 sm:px-6 pt-4">
+            <div class="neo-up rounded-2xl border border-gray-800/50 p-4">
+                <nav class="flex flex-col gap-2">
+                    <a href="index.html" class="neo-down rounded-lg px-4 py-3 text-gray-400 text-center bg-dark-900" data-translate-key="nav_home">خانه</a>
+                    <a href="products.html" class="neo-down rounded-lg px-4 py-3 text-gray-400 text-center bg-dark-900" data-translate-key="nav_products">محصولات</a>
+                    <a href="services/shipping.html" class="neo-down rounded-lg px-4 py-3 text-gray-400 text-center bg-dark-900" data-translate-key="nav_services">خدمات</a>
+                    <a href="about.html" class="neo-down rounded-lg px-4 py-3 text-gray-400 text-center bg-dark-900" data-translate-key="nav_about">درباره ما</a>
+                    <a href="contact.html" class="neo-down rounded-lg px-4 py-3 text-gray-300 text-center bg-dark-900" data-translate-key="nav_contact">تماس</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <section class="pt-28 pb-16 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-gray-500 text-xs sm:text-sm uppercase tracking-widest" data-translate-key="label">تماس با ما</span>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold silver-text mt-3 sm:mt-4" data-translate-key="title">بیایید با هم کار کنیم</h1>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto" data-translate-key="subtitle">آماده بحث درباره نیازهای مواد اولیه شما هستید؟ تیم ما اینجاست تا راه‌حل‌های متناسب برای کسب‌وکار شما ارائه دهد.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 sm:gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-200 mb-8" data-translate-key="info_title">اطلاعات تماس</h2>
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 neo-up rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-200 mb-1" data-translate-key="office">دفتر تهران</h4>
+                                <p class="text-gray-500 text-sm" data-translate-key="address"> شهرک غرب- بلوار شریفی - کوچه رجب پور (توحید چهارم) - پ۵ - ساختمان ویرا - ط۵- واحد ۵۰۲</p>
+                            </div>
+                        </div>
+
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 neo-up rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-200 mb-1" data-translate-key="email_label">ایمیل</h4>
+                                <p class="text-gray-500 text-sm">info@rubindej.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map -->
+                    <div class="neo-up rounded-2xl overflow-hidden border border-gray-800/50">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.9627144424076!2d51.41738931525767!3d35.73212448018093!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e0114b33dc9a3%3A0x7c8f0b1234567890!2sValiasr%20Street%2C%20Tehran%2C%20Iran!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <form class="neo-up rounded-2xl p-6 sm:p-8 border border-gray-800/50">
+                        <h3 class="text-xl font-bold text-gray-200 mb-6" data-translate-key="form_title">ارسال پیام</h3>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2" data-translate-key="f_name">نام</label>
+                                <input type="text" class="w-full px-4 py-3 bg-dark-900 border border-gray-800 rounded-xl text-gray-200 focus:border-gray-600 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2" data-translate-key="f_family">نام خانوادگی</label>
+                                <input type="text" class="w-full px-4 py-3 bg-dark-900 border border-gray-800 rounded-xl text-gray-200 focus:border-gray-600 outline-none transition">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm text-gray-400 mb-2" data-translate-key="f_email">ایمیل</label>
+                            <input type="email" class="w-full px-4 py-3 bg-dark-900 border border-gray-800 rounded-xl text-gray-200 focus:border-gray-600 outline-none transition">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm text-gray-400 mb-2" data-translate-key="f_product">محصول مورد نظر</label>
+                            <select class="w-full px-4 py-3 bg-dark-900 border border-gray-800 rounded-xl text-gray-400 focus:border-gray-600 outline-none transition">
+                                <option value="" data-translate-key="f_select">انتخاب کنید</option>
+                                <option value="iron-ore">سنگ آهن</option>
+                                <option value="coal">زغال سنگ</option>
+                                <option value="steel">فولاد</option>
+                                <option value="bitumen">قیر</option>
+                                <option value="sulfur">گوگرد</option>
+                                <option value="urea">اوره</option>
+                                <option value="other">سایر</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm text-gray-400 mb-2" data-translate-key="f_message">پیام</label>
+                            <textarea rows="4" class="w-full px-4 py-3 bg-dark-900 border border-gray-800 rounded-xl text-gray-200 focus:border-gray-600 outline-none resize-none transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full neo-up rounded-xl px-6 py-4 text-gray-200 font-semibold border border-gray-700/50 hover:text-white transition" data-translate-key="f_submit">ارسال پیام</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 sm:py-16 px-4 sm:px-6 border-t border-gray-800/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10 sm:mb-12">
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-2 sm:gap-3 mb-4">
+                        <img src="images/logo.png" alt="Rubindej" class="w-10 h-10 logo-filter object-contain">
+                        <span class="text-gray-200 font-semibold text-base sm:text-lg" data-translate-key="brand">روبین‌دژ</span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed" data-translate-key="footer_desc">شرکت تجاری روبین‌دژ، پیشرو در صادرات مواد معدنی و محصولات صنعتی به بازارهای جهانی</p>
+                </div>
+                <div>
+                    <h4 class="text-gray-300 font-semibold mb-4 text-sm sm:text-base" data-translate-key="quick_links">دسترسی سریع</h4>
+                    <nav class="flex flex-col gap-2">
+                        <a href="index.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="nav_home">خانه</a>
+                        <a href="products.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="nav_products">محصولات</a>
+                        <a href="about.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="nav_about">درباره ما</a>
+                        <a href="contact.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="nav_contact">تماس</a>
+                    </nav>
+                </div>
+                <div>
+                    <h4 class="text-gray-300 font-semibold mb-4 text-sm sm:text-base" data-translate-key="products_footer">محصولات</h4>
+                    <nav class="flex flex-col gap-2">
+                        <a href="products/iron-ore.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="p_iron">سنگ آهن</a>
+                        <a href="products/steam-coal.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="p_coal">زغال سنگ</a>
+                        <a href="products/steel.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="p_steel">فولاد</a>
+                        <a href="products/bitumen.html" class="text-gray-500 hover:text-gray-300 transition text-sm" data-translate-key="p_bitumen">قیر</a>
+                    </nav>
+                </div>
+                <div>
+                    <h4 class="text-gray-300 font-semibold mb-4 text-sm sm:text-base" data-translate-key="contact_footer">تماس با ما</h4>
+                    <div class="text-gray-500 text-sm space-y-2">
+                        <p>info@rubindej.com</p>
+                        <p data-translate-key="address_short">شهرک غرب- بلوار شریفی - کوچه رجب پور (توحید چهارم) - پ۵ - ساختمان ویرا - ط۵- واحد ۵۰۲</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800/50 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-gray-600 text-xs sm:text-sm" data-translate-key="copy">© ۱۴۰۴ روبین‌دژ. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const T = {
+            fa: {
+                brand: "روبین‌دژ", nav_home: "خانه", nav_products: "محصولات", nav_services: "خدمات", nav_about: "درباره ما", nav_contact: "تماس",
+                cat_minerals: "مواد معدنی", cat_agriculture: "کشاورزی", cat_petroleum: "فرآورده‌های نفتی",
+                p_iron: "سنگ آهن", p_chrome: "سنگ کروم", p_coal: "زغال سنگ", p_steel: "محصولات فولادی", p_mill: "میل اسکیل",
+                p_sulfur: "گوگرد", p_urea: "اوره", p_bitumen: "قیر",
+                s_shipping: "حمل و نقل", s_credit: "راه‌حل‌های اعتباری", s_insurance: "بیمه",
+                label: "تماس با ما", title: "بیایید با هم کار کنیم",
+                subtitle: "آماده بحث درباره نیازهای مواد اولیه شما هستید؟ تیم ما اینجاست تا راه‌حل‌های متناسب برای کسب‌وکار شما ارائه دهد.",
+                info_title: "اطلاعات تماس", office: "دفتر تهران", address: "شهرک غرب- بلوار شریفی - کوچه رجب پور (توحید چهارم) - پ۵ - ساختمان ویرا - ط۵- واحد ",
+                phone_label: "تلفن", email_label: "ایمیل",
+                form_title: "ارسال پیام", f_name: "نام", f_family: "نام خانوادگی", f_email: "ایمیل",
+                f_product: "محصول مورد نظر", f_select: "انتخاب کنید", f_message: "پیام", f_submit: "ارسال پیام",
+                quick_links: "دسترسی سریع", products_footer: "محصولات", contact_footer: "تماس با ما",
+                footer_desc: "شرکت تجاری روبین‌دژ، پیشرو در صادرات مواد معدنی و محصولات صنعتی به بازارهای جهانی",
+                address_short: "شهرک غرب- بلوار شریفی - کوچه رجب پور (توحید چهارم) - پ۵ - ساختمان ویرا - ط۵- واحد ", copy: "© ۱۴۰۴ روبین‌دژ. تمامی حقوق محفوظ است."
+            },
+            en: {
+                brand: "Rubindej", nav_home: "Home", nav_products: "Products", nav_services: "Services", nav_about: "About", nav_contact: "Contact",
+                cat_minerals: "Minerals", cat_agriculture: "Agriculture", cat_petroleum: "Petroleum",
+                p_iron: "Iron Ore", p_chrome: "Chrome Ore", p_coal: "Steam Coal", p_steel: "Steel Products", p_mill: "Mill Scale",
+                p_sulfur: "Sulfur", p_urea: "Urea", p_bitumen: "Bitumen",
+                s_shipping: "Shipping", s_credit: "Credit Solutions", s_insurance: "Insurance",
+                label: "Contact Us", title: "Let's Work Together",
+                subtitle: "Ready to discuss your raw material needs? Our team is here to provide tailored solutions for your business.",
+                info_title: "Contact Information", office: "Tehran Office", address: "Gharb City - Sharifi Blvd - Rajab Pour Alley (Tohid IV) - P5 - Vera Building - 5th Floor - Unit",
+                phone_label: "Phone", email_label: "Email",
+                form_title: "Send Message", f_name: "First Name", f_family: "Last Name", f_email: "Email",
+                f_product: "Product Interest", f_select: "Select", f_message: "Message", f_submit: "Send Message",
+                quick_links: "Quick Links", products_footer: "Products", contact_footer: "Contact Us",
+                footer_desc: "Rubindej Trading Company, leading exporter of minerals and industrial products to global markets",
+                address_short: "Gharb City - Sharifi Blvd - Rajab Pour Alley (Tohid IV) - P5 - Vera Building - 5th Floor - Unit", copy: "© 2026 Rubindej. All rights reserved."
+            }
+        };
+
+        let lang = localStorage.getItem('rubindej_lang') || 'fa';
+
+        function setLang(l) {
+            lang = l;
+            localStorage.setItem('rubindej_lang', l);
+            document.documentElement.lang = l;
+            document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr';
+            document.body.classList.toggle('ltr', l === 'en');
+            document.title = l === 'fa' ? 'تماس با ما - روبین‌دژ' : 'Contact - Rubindej';
+            const t = T[l];
+            document.querySelectorAll('[data-translate-key]').forEach(el => {
+                if(t[el.dataset.translateKey]) el.textContent = t[el.dataset.translateKey];
+            });
+            document.getElementById('btn-fa').className = l === 'fa' ? 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium neo-up text-white flex items-center gap-1 sm:gap-2' : 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-300 flex items-center gap-1 sm:gap-2';
+            document.getElementById('btn-en').className = l === 'en' ? 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium neo-up text-white flex items-center gap-1 sm:gap-2' : 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-300 flex items-center gap-1 sm:gap-2';
+        }
+
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        setLang(lang);
+    </script>
+</body>
+</html>

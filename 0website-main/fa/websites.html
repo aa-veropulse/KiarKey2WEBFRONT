@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>وبسایت — پلن‌ها و قیمت‌ها — 0web.site</title>
+  <meta name="description" content="طراحی وبسایت‌های استاتیک سفارشی از 250 دلار. هاست رایگان، SSL، ضد DDoS و آپتایم 100٪ روی شبکه Edge." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Vazirmatn", "Inter", "sans-serif"],
+            logo: ["Unbounded", "sans-serif"],
+          },
+          colors: {
+            vio: {
+              50: "#f5f3ff",
+              100: "#ede9fe",
+              200: "#ddd6fe",
+              300: "#c4b5fd",
+              400: "#a78bfa",
+              500: "#8b5cf6",
+              600: "#7c3aed",
+              700: "#6d28d9",
+              800: "#5b21b6",
+              900: "#4c1d95",
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root{
+      --bg:#0b0f1a;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.08);
+      --txt:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.66);
+      --muted2:rgba(255,255,255,.5);
+      --border:rgba(139,92,246,.16);
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+    }
+    body{background: radial-gradient(1000px 600px at 50% -10%, rgba(139,92,246,.18), transparent 60%), #070a12; color:var(--txt); font-family: Vazirmatn, Inter, sans-serif;}
+    .text-heading{color:rgba(255,255,255,.92)}
+    .text-body{color:rgba(255,255,255,.78)}
+    .text-muted{color:rgba(255,255,255,.6)}
+    .logo-font{font-family: Unbounded, sans-serif}
+    .glass-header{
+      background:rgba(10,12,20,.55);
+      border-bottom:1px solid rgba(139,92,246,.10);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .nm-raised{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border:1px solid rgba(139,92,246,.12);
+      box-shadow: 0 14px 55px rgba(0,0,0,.35);
+    }
+    .nm-concave{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid rgba(139,92,246,.12);
+      box-shadow: inset 2px 2px 10px rgba(0,0,0,.25), inset -2px -2px 10px rgba(255,255,255,.04);
+    }
+    .nm-badge{
+      display:inline-flex;align-items:center;gap:.45rem;
+      padding:.35rem .75rem;border-radius:9999px;
+      background:rgba(139,92,246,.12);
+      border:1px solid rgba(139,92,246,.20);
+      font-size:.72rem;font-weight:800;letter-spacing:.06em;
+      color:rgba(255,255,255,.88);
+    }
+    .check-icon{width:1rem;height:1rem;flex-shrink:0;margin-top:.125rem;color:#8b5cf6;}
+    .exclude-icon{width:1rem;height:1rem;flex-shrink:0;margin-top:.125rem;color:#ef4444;}
+    .tag-free{
+      display:inline-flex;align-items:center;
+      font-size:.65rem;font-weight:800;padding:.12rem .5rem;border-radius:9999px;
+      background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.22);
+      white-space:nowrap;
+    }
+    .tag-excluded{
+      display:inline-flex;align-items:center;
+      font-size:.65rem;font-weight:800;padding:.12rem .5rem;border-radius:9999px;
+      background:rgba(239,68,68,.12);color:#ef4444;border:1px solid rgba(239,68,68,.22);
+      white-space:nowrap;
+    }
+    .nm-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+      padding:.8rem 1rem;border-radius:1rem;
+      background: linear-gradient(90deg, rgba(139,92,246,.95), rgba(124,58,237,.95));
+      color:white;font-weight:900;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 14px 40px rgba(139,92,246,.22);
+      transition: transform .12s, box-shadow .12s, filter .12s;
+      user-select:none;
+    }
+    .nm-btn:hover{transform: translateY(-1px); filter:saturate(1.08); box-shadow: 0 18px 60px rgba(139,92,246,.28);}
+    .nm-btn:active{transform: translateY(0px);}
+
+    /* Reveal (simple) */
+    .reveal{opacity:1; transform:none;}
+
+    /* Portfolio frames */
+    .portfolio-frame{position:relative;border-radius:22px;overflow:hidden;min-height:270px;}
+    .portfolio-frame iframe{width:100%;height:320px;border:0;filter:saturate(1.05) contrast(1.05);}
+    .portfolio-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.78) 85%);
+      display:flex;flex-direction:column;justify-content:flex-end;
+      padding:1.25rem;
+      opacity:1;
+    }
+
+    /* Modal */
+    #formModal{display:none;position:fixed;inset:0;z-index:80;align-items:center;justify-content:center;padding:1rem;}
+    #formModal.open{display:flex;}
+    #formModal .modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+    .modal-inner{
+      position:relative;z-index:81;width:100%;max-width:34rem;
+      max-height:92vh;overflow:auto;border-radius:1.5rem;
+      animation: modalIn .22s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes modalIn{from{opacity:0;transform:scale(.92) translateY(18px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+    /* Red close button */
+    .close-red{
+      width:40px;height:40px;border-radius:14px;
+      display:grid;place-items:center;
+      background:rgba(239,68,68,.10);
+      border:1px solid rgba(239,68,68,.25);
+      color:#ef4444;
+      transition:transform .15s, background .15s, box-shadow .15s;
+      font-size:18px;line-height:1;
+    }
+    .close-red:hover{transform:scale(1.03);background:rgba(239,68,68,.16);box-shadow:0 0 0 4px rgba(239,68,68,.10);}
+    .close-red:active{transform:scale(.99);}
+
+    /* Beautiful form inputs + themed selects */
+    .fi-wrap{position:relative;}
+    .fi-label{
+      display:block;font-size:.7rem;font-weight:900;
+      letter-spacing:.12em;text-transform:uppercase;
+      margin-bottom:.45rem;opacity:.85
+    }
+    .fi{
+      width:100%;
+      padding:.78rem 1rem;
+      border-radius:1rem;
+      border:1.5px solid rgba(139,92,246,.18);
+      background:rgba(255,255,255,.06);
+      color:rgba(255,255,255,.9);
+      outline:none;
+      transition:border-color .2s, box-shadow .2s, background .2s;
+      box-shadow: inset 2px 2px 10px rgba(0,0,0,.35), inset -1px -1px 6px rgba(255,255,255,.05);
+      appearance:none;-webkit-appearance:none;
+    }
+    .fi::placeholder{opacity:.55}
+    .fi:focus{
+      border-color:rgba(139,92,246,.55);
+      box-shadow:0 0 0 4px rgba(139,92,246,.22);
+      background:rgba(255,255,255,.08);
+    }
+    .select-wrap{position:relative;}
+    .select-wrap::after{
+      content:"";
+      position:absolute;
+      left:14px;
+      top:50%;
+      width:18px;height:18px;
+      transform:translateY(-50%);
+      pointer-events:none;
+      opacity:.95;
+      background-repeat:no-repeat;
+      background-position:center;
+      background-size:18px 18px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238b5cf6' stroke-width='2.4' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    }
+    select.fi{cursor:pointer;padding-left:3rem;}
+    textarea.fi{resize:vertical;min-height:110px;}
+
+    /* Mobile bottom nav */
+    .mobile-nav{
+      background:rgba(10,12,20,.70);
+      border-top:1px solid rgba(139,92,246,.10);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Language dropdown (mobile header) */
+    .lang-dropdown{position:relative}
+    .lang-dropdown-menu{
+      position:absolute;top:calc(100% + .5rem);left:0;
+      min-width:8.5rem;z-index:60;
+      opacity:0;visibility:hidden;transform:translateY(-4px);
+      transition:opacity .2s,visibility .2s,transform .2s;
+    }
+    .lang-dropdown.open .lang-dropdown-menu{
+      opacity:1;visibility:visible;transform:translateY(0);
+    }
+
+    /* Small helper */
+    .helper{font-size:.78rem;opacity:.72;margin-top:.35rem}
+
+    /* Numbers readability in FA */
+    .price-usd{display:block;direction:ltr;text-align:center;}
+    .price-toman{display:block;margin-top:.35rem;font-size:.95rem;color:rgba(255,255,255,.75);font-weight:800;text-align:center;}
+  </style>
+</head>
+
+<body class="min-h-screen pb-16 md:pb-0 relative">
+
+  <!-- HEADER -->
+  <header class="glass-header fixed top-0 left-0 right-0 z-50"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between"><a href="/fa/" class="logo-animated logo-font text-2xl font-bold" dir="ltr"><span class="logo-char logo-accent text-vio-500" style="text-shadow:0 0 20px rgba(139,92,246,.5)">0</span><span class="logo-char text-heading">w</span><span class="logo-char text-heading">e</span><span class="logo-char text-heading">b</span><span class="logo-char logo-accent text-vio-500" style="text-shadow:0 0 20px rgba(139,92,246,.5)">.</span><span class="logo-char text-heading">s</span><span class="logo-char text-heading">i</span><span class="logo-char text-heading">t</span><span class="logo-char text-heading">e</span></a><nav class="hidden md:flex items-center gap-1 text-sm"><a href="/fa/" class="px-3 py-2 rounded-xl text-body hover:text-vio-500 transition">خانه</a><a href="/fa/websites.html" class="px-3 py-2 rounded-xl text-vio-500 font-medium">وبسایت</a><a href="/fa/webapps.html" class="px-3 py-2 rounded-xl text-body hover:text-vio-500 transition">وب اپ</a><a href="/fa/logo-design.html" class="px-3 py-2 rounded-xl text-body hover:text-vio-500 transition">طراحی لوگو</a><a href="/fa/contact.html" class="px-3 py-2 rounded-xl text-body hover:text-vio-500 transition">تماس با ما</a><div class="relative group ml-2"><button class="px-3 py-2 rounded-xl text-sm text-muted hover:text-vio-500 transition flex items-center gap-1 border border-vio-500/10">🇮🇷 FA <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button><div class="absolute top-full left-0 mt-2 w-36 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50"><div class="nm-raised rounded-xl p-2"><a href="/en/websites.html" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-500">🇬🇧 English</a><a href="/fa/websites.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-vio-500">🇮🇷 فارسی</a><a href="/ru/websites.html" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-500">🇷🇺 Русский</a></div></div></div><button onclick="toggleTheme()" class="w-9 h-9 rounded-xl nm-concave grid place-items-center text-vio-400 ml-1 cursor-pointer"><span class="theme-icon text-base">🌙</span></button></nav><div class="flex md:hidden items-center gap-2"><button onclick="toggleTheme()" class="w-9 h-9 rounded-xl nm-concave grid place-items-center text-vio-400 cursor-pointer"><span class="theme-icon text-base">🌙</span></button><div class="lang-dropdown"><button onclick="toggleLangDropdown(this)" class="w-9 h-9 rounded-xl nm-concave grid place-items-center text-vio-400 cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg></button><div class="lang-dropdown-menu"><div class="nm-raised rounded-xl p-2"><a href="/en/websites.html" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-500">🇬🇧 English</a><a href="/fa/websites.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-vio-500">🇮🇷 فارسی</a><a href="/ru/websites.html" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-500">🇷🇺 Русский</a></div></div></div></div></div></header>
+
+  <!-- HERO -->
+  <section class="pt-28 pb-12 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto text-center max-w-3xl">
+      <div class="nm-badge mx-auto mb-6">وبسایت</div>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-heading mb-6">
+        زیبا، سریع،
+        <span class="logo-font bg-gradient-to-r from-vio-400 to-vio-600 bg-clip-text text-transparent">آماده سئو</span>
+      </h1>
+      <p class="text-body text-lg leading-relaxed max-w-2xl mx-auto">
+        هر وبسایت از صفر طراحی می‌شود و قالب آماده ندارد. بهینه‌سازی شده برای سرعت و سئو با SSL، ضد DDoS و آپتایم 100٪ روی شبکه Edge.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHAT IS -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 mb-12">
+    <div class="nm-raised rounded-[24px] p-6">
+      <h3 class="font-black text-heading text-base mb-2">وبسایت چیست؟</h3>
+      <p class="text-sm text-body leading-relaxed">
+        وبسایت یک سایت اطلاعاتی است که کسب و کار، نمونه کارها یا خدمات شما را به دنیا معرفی می کند. بازدیدکننده ها صفحات را می بینند، محتوا می خوانند و با شما تماس می گیرند. مثل ویترین دیجیتال شما، همیشه باز و همیشه در دسترس. بر خلاف وب اپ، وبسایت نیازی به حساب کاربری، دیتابیس یا بک اند پیچیده ندارد.
+      </p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
+    <div class="text-center mb-12 reveal">
+      <h2 class="text-3xl font-black text-heading">پلن خود را انتخاب کنید</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Single Page -->
+      <div class="nm-raised rounded-[24px] p-6 reveal flex flex-col">
+        <h3 class="text-xl font-black text-heading mb-1">تک صفحه ای</h3>
+        <p class="text-sm text-muted mb-4">لندینگ پیج، نمونه کار، سایت ساده کسب و کار.</p>
+
+        <!-- USD + TOMAN (next line) -->
+        <div class="text-3xl font-black text-heading mb-5 logo-font" data-usd="250">
+          <span class="price-usd">$250</span>
+          <span class="price-toman" data-price="toman">در حال محاسبه…</span>
+        </div>
+
+        <ul class="space-y-2.5 text-sm text-body mb-6 flex-1">
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> طراحی اختصاصی 1 صفحه</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> ریسپانسیو (موبایل و دسکتاپ)</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 1 سال هاست (به ارزش 35 دلار) <span class="tag-free">رایگان</span></li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 3 ماه پشتیبانی (به ارزش 100 دلار) <span class="tag-free">رایگان</span></li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> SSL رایگان و ضد DDoS و Edge CDN</li>
+        </ul>
+
+        <button onclick="openFormModal('Website','Single Page — $250')" class="nm-btn w-full justify-center">تماس با ما</button>
+      </div>
+
+      <!-- Multi Page -->
+      <div class="nm-raised rounded-[24px] p-6 border-2 border-vio-500/30 reveal flex flex-col relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-vio-500 to-vio-600 text-white text-xs font-black">محبوب ترین</div>
+
+        <h3 class="text-xl font-black text-heading mb-1 mt-2">چند صفحه ای</h3>
+        <p class="text-sm text-muted mb-4">تا 10 صفحه با سئو و CDN کامل.</p>
+
+        <div class="text-3xl font-black text-heading mb-5 logo-font" data-usd="850">
+          <span class="price-usd">$850</span>
+          <span class="price-toman" data-price="toman">در حال محاسبه…</span>
+        </div>
+
+        <ul class="space-y-2.5 text-sm text-body mb-6 flex-1">
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> طراحی اختصاصی تا 10 صفحه</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> سئو (به ارزش 300 دلار) <span class="tag-free">شامل</span></li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> CDN برای بارگذاری سریع تصاویر</li>
+          <li class="flex items-start gap-2">
+            <svg class="exclude-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 20 20"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l8 8M14 6l-8 8"/></svg>
+            <span class="text-muted"><a href="https://seotize.net" target="_blank" class="text-vio-400 underline">Seotize</a> <span class="tag-excluded">شامل نیست</span></span>
+          </li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 1 سال هاست + 3 ماه پشتیبانی <span class="tag-free">رایگان</span></li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> SSL رایگان و ضد DDoS و Edge CDN</li>
+        </ul>
+
+        <button onclick="openFormModal('Website','Multi Page — $850')" class="nm-btn w-full justify-center">تماس با ما</button>
+      </div>
+
+      <!-- Pro Website -->
+      <div class="nm-raised rounded-[24px] p-6 reveal flex flex-col">
+        <h3 class="text-xl font-black text-heading mb-1">وبسایت حرفه ای</h3>
+        <p class="text-sm text-muted mb-4">بیش از 10 صفحه. هدف رتبه گوگل 1 تا 5.</p>
+
+        <div class="text-3xl font-black text-heading mb-5 logo-font" data-usd="2500">
+          <span class="price-usd">$2,500</span>
+          <span class="price-toman" data-price="toman">در حال محاسبه…</span>
+        </div>
+
+        <ul class="space-y-2.5 text-sm text-body mb-6 flex-1">
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> بیش از 10 صفحه اختصاصی</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> هدف رتبه کلمات کلیدی 1 تا 5</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> <a href="https://seotize.net" target="_blank" class="text-vio-400 underline">Seotize</a> <span class="tag-free">شامل</span> <span class="text-muted text-xs">(150 دلار راه اندازی)</span></li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> استراتژی کامل رتبه بندی گوگل</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 1 سال هاست + 3 ماه پشتیبانی <span class="tag-free">رایگان</span></li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> SSL رایگان و ضد DDoS و Edge CDN</li>
+        </ul>
+
+        <button onclick="openFormModal('Website','Pro Website — $2,500')" class="nm-btn w-full justify-center">تماس با ما</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-20">
+    <div class="text-center mb-12 reveal">
+      <div class="nm-badge mx-auto mb-4">نمونه کارها</div>
+      <h2 class="text-3xl font-black text-heading">پروژه‌های وبسایت</h2>
+    </div>
+
+    <h3 class="text-xl font-black text-heading mb-6 flex items-center gap-3">
+      <span class="w-10 h-[2px] bg-vio-500"></span> وبسایت های استاتیک
+    </h3>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="reveal">
+        <div class="portfolio-frame nm-raised">
+          <iframe src="https://smddinvestments.com/" loading="lazy" sandbox="allow-scripts allow-same-origin" title="SMDD Investments"></iframe>
+          <div class="portfolio-overlay">
+            <span class="nm-badge !text-[9px] mb-2 w-fit">سرمایه گذاری</span>
+            <p class="text-white font-black text-lg">SMDD Investments</p>
+            <p class="text-slate-300 text-sm mb-3">وبسایت حرفه ای سرمایه گذاری با طراحی تیره و طلایی.</p>
+            <a href="https://smddinvestments.com/" target="_blank" rel="noopener" class="nm-btn text-sm !py-2 !px-4 w-fit">مشاهده سایت ←</a>
+          </div>
+        </div>
+        <p class="text-xs text-muted mt-2 text-center" dir="ltr">smddinvestments.com</p>
+      </div>
+
+      <div class="reveal">
+        <div class="portfolio-frame nm-raised">
+          <iframe src="https://www.rubindej.com/" loading="lazy" sandbox="allow-scripts allow-same-origin" title="Rubindej"></iframe>
+          <div class="portfolio-overlay">
+            <span class="nm-badge !text-[9px] mb-2 w-fit">تجارت کالا</span>
+            <p class="text-white font-black text-lg">Rubindej</p>
+            <p class="text-slate-300 text-sm mb-3">پلتفرم تجارت کالا با طراحی نئومورفیک و چندزبانه.</p>
+            <a href="https://www.rubindej.com/" target="_blank" rel="noopener" class="nm-btn text-sm !py-2 !px-4 w-fit">مشاهده سایت ←</a>
+          </div>
+        </div>
+        <p class="text-xs text-muted mt-2 text-center" dir="ltr">rubindej.com</p>
+      </div>
+
+      <div class="reveal">
+        <div class="portfolio-frame nm-raised">
+          <iframe src="https://cranko.org/" loading="lazy" sandbox="allow-scripts allow-same-origin" title="Cranko"></iframe>
+          <div class="portfolio-overlay">
+            <span class="nm-badge !text-[9px] mb-2 w-fit">تکنولوژی</span>
+            <p class="text-white font-black text-lg">Cranko Secure Cloud</p>
+            <p class="text-slate-300 text-sm mb-3">شرکت تکنولوژی غیرمتمرکز با طراحی نئومورفیک.</p>
+            <a href="https://cranko.org/" target="_blank" rel="noopener" class="nm-btn text-sm !py-2 !px-4 w-fit">مشاهده سایت ←</a>
+          </div>
+        </div>
+        <p class="text-xs text-muted mt-2 text-center" dir="ltr">cranko.org</p>
+      </div>
+
+      <div class="reveal">
+        <div class="portfolio-frame nm-raised">
+          <iframe src="https://a-sciences.com/" loading="lazy" sandbox="allow-scripts allow-same-origin" title="Rahyaft Sciences"></iframe>
+          <div class="portfolio-overlay">
+            <span class="nm-badge !text-[9px] mb-2 w-fit">علم و فناوری</span>
+            <p class="text-white font-black text-lg">Rahyaft Sciences</p>
+            <p class="text-slate-300 text-sm mb-3">وبسایت شرکتی پیشرفته با پشتیبانی دو زبانه.</p>
+            <a href="https://a-sciences.com/" target="_blank" rel="noopener" class="nm-btn text-sm !py-2 !px-4 w-fit">مشاهده سایت ←</a>
+          </div>
+        </div>
+        <p class="text-xs text-muted mt-2 text-center" dir="ltr">a-sciences.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL (self-contained) -->
+  <div id="formModal" aria-hidden="true">
+    <div class="modal-bg" onclick="closeFormModal()"></div>
+
+    <div class="modal-inner nm-raised p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-xl font-black text-heading" id="modalTitle">تماس با ما</h3>
+          <p class="text-xs text-muted mt-1">فرم را پر کنید، حداکثر تا 24 ساعت پاسخ می دهیم.</p>
+        </div>
+        <button class="close-red" onclick="closeFormModal()" aria-label="Close">✕</button>
+      </div>
+
+      <form id="modalForm" class="space-y-4" onsubmit="submitForm(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="fi-wrap">
+            <label class="fi-label" for="fi-name">نام *</label>
+            <input id="fi-name" name="fullName" required class="fi" placeholder="نام و نام خانوادگی" />
+          </div>
+          <div class="fi-wrap">
+            <label class="fi-label" for="fi-email">ایمیل *</label>
+            <input id="fi-email" name="email" required type="email" class="fi" placeholder="you@example.com" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="fi-wrap select-wrap">
+            <label class="fi-label" for="fi-type">نوع</label>
+            <select id="fi-type" name="websiteType" class="fi">
+              <option value="">انتخاب نوع</option>
+              <option value="Website">وبسایت</option>
+              <option value="Web App">وب اپ</option>
+              <option value="Logo Design">لوگو</option>
+            </select>
+            <div class="helper text-muted">برای انتخاب پکیج، نوع سرویس را مشخص کنید.</div>
+          </div>
+
+          <div class="fi-wrap select-wrap">
+            <label class="fi-label" for="fi-package">پکیج</label>
+            <select id="fi-package" name="package" class="fi">
+              <option value="">انتخاب...</option>
+            </select>
+            <div class="helper text-muted">با کلیک روی هر پلن، این بخش خودکار پر می شود.</div>
+          </div>
+        </div>
+
+        <div class="fi-wrap">
+          <label class="fi-label" for="fi-msg">پیام *</label>
+          <textarea id="fi-msg" name="message" required class="fi" placeholder="درباره پروژه خود توضیح دهید..."></textarea>
+        </div>
+
+        <div id="ts-container" class="flex justify-center min-h-[65px] items-center"></div>
+
+        <button type="submit" class="nm-btn w-full justify-center">
+          ارسال پیام
+          <span id="spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        </button>
+      </form>
+
+      <div id="formSuccess" class="hidden text-center py-4">
+        <div class="text-3xl mb-2">✅</div>
+        <p class="font-black text-heading">پیام ارسال شد</p>
+        <p class="text-muted text-sm mt-1">تا ۲۴ ساعت آینده پاسخ می دهیم.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-vio-500/[.10] py-12 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
+      <div class="col-span-2 lg:col-span-1">
+        <a href="/fa/" class="logo-font text-xl font-black inline-block mb-3" dir="ltr">
+          <span class="text-vio-500">0</span><span class="text-heading">web</span><span class="text-vio-500">.</span><span class="text-heading">site</span>
+        </a>
+        <p class="text-muted leading-relaxed">طراحی و توسعه حرفه ای وب. مسقط، عمان.</p>
+        <a href="mailto:info@0web.site" class="text-vio-400 text-xs hover:underline mt-2 inline-block" dir="ltr">info@0web.site</a>
+      </div>
+
+      <div>
+        <h4 class="font-black text-heading mb-3 text-xs tracking-[.15em] uppercase">خدمات</h4>
+        <ul class="space-y-2 text-muted">
+          <li><a href="/fa/websites.html" class="hover:text-vio-400 transition">وبسایت</a></li>
+          <li><a href="/fa/webapps.html" class="hover:text-vio-400 transition">وب اپ</a></li>
+          <li><a href="/fa/logo-design.html" class="hover:text-vio-400 transition">لوگو</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-black text-heading mb-3 text-xs tracking-[.15em] uppercase">شرکت</h4>
+        <ul class="space-y-2 text-muted">
+          <li><a href="/fa/contact.html" class="hover:text-vio-400 transition">تماس با ما</a></li>
+        </ul>
+        <p class="text-muted text-xs mt-3">خیابان دوحت الادب، الخویر<br />مسقط، عمان</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto border-t border-vio-500/[.10] mt-8 pt-6 text-center text-xs text-muted">
+      &copy; 2026 0web.site — تمامی حقوق محفوظ است.
+    </div>
+  </footer>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav fixed bottom-0 left-0 right-0 z-50 md:hidden">
+    <div class="flex items-center justify-around py-1.5" style="padding-bottom:max(6px,env(safe-area-inset-bottom))">
+      <a href="/fa/" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0h4"/></svg>
+        <span class="text-[10px] font-black">خانه</span>
+      </a>
+      <a href="/fa/websites.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-vio-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-black">سایت</span>
+      </a>
+      <a href="/fa/webapps.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+        <span class="text-[10px] font-black">اپ</span>
+      </a>
+      <a href="/fa/logo-design.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+        <span class="text-[10px] font-black">لوگو</span>
+      </a>
+      <a href="/fa/contact.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-black">تماس</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // --- Language dropdown (mobile) ---
+    function toggleLangDropdown(button){
+      const dd = button.closest(".lang-dropdown");
+      if(!dd) return;
+      dd.classList.toggle("open");
+    }
+    document.addEventListener("click", (e)=>{
+      if(e.target.closest(".lang-dropdown")) return;
+      document.querySelectorAll(".lang-dropdown.open").forEach((dd)=>{
+        dd.classList.remove("open");
+      });
+    });
+
+    // --- Modal open/close + prefill ---
+    const formModal = document.getElementById("formModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const fiType = document.getElementById("fi-type");
+    const fiPackage = document.getElementById("fi-package");
+
+    const PACKAGE_OPTIONS = {
+      "Website": [
+        { value: "Single Page — $250", label: "تک صفحه ای" },
+        { value: "Multi Page — $850", label: "چند صفحه ای" },
+        { value: "Pro Website — $2,500", label: "وبسایت حرفه ای" }
+      ],
+      "Web App": [
+        { value: "Custom Web App — $8K-$15K", label: "وب اپ اختصاصی" },
+        { value: "Enterprise", label: "سازمانی" }
+      ],
+      "Logo Design": [
+        { value: "Image Logo — $150", label: "لوگو تصویری" },
+        { value: "SVG Logo — $250", label: "لوگو SVG" },
+        { value: "Animated Logo — $500", label: "لوگو انیمیشن" }
+      ]
+    };
+
+    function fillPackageOptions(type){
+      fiPackage.innerHTML = `<option value="">انتخاب...</option>`;
+      if(!type || !PACKAGE_OPTIONS[type]) return;
+      for(const opt of PACKAGE_OPTIONS[type]){
+        const o = document.createElement("option");
+        o.value = opt.value;
+        o.textContent = opt.label;
+        fiPackage.appendChild(o);
+      }
+    }
+
+    fiType.addEventListener("change", ()=> fillPackageOptions(fiType.value));
+
+    function openFormModal(type, pkg){
+      // Reset form state
+      const modalForm = document.getElementById("modalForm");
+      if(modalForm){ modalForm.reset(); modalForm.classList.remove("hidden"); }
+      document.getElementById("formSuccess").classList.add("hidden");
+      const submitBtn = formModal ? formModal.querySelector("button[type='submit']") : null;
+      if(submitBtn) submitBtn.disabled = false;
+      document.getElementById("spinner")?.classList.add("hidden");
+
+      // Open
+      formModal.classList.add("open");
+      formModal.setAttribute("aria-hidden","false");
+
+      // Prefill type + package
+      if(type){
+        fiType.value = type;
+        fillPackageOptions(type);
+      }
+      if(pkg){
+        // if option exists, select it; otherwise add temporary option
+        const exists = Array.from(fiPackage.options).some(o => o.value === pkg);
+        if(!exists && pkg){
+          const tmp = document.createElement("option");
+          tmp.value = pkg;
+          tmp.textContent = pkg;
+          fiPackage.appendChild(tmp);
+        }
+        fiPackage.value = pkg;
+      }
+
+      // Title
+      modalTitle.textContent = "تماس با ما";
+
+      // Turnstile render/reset
+      ensureTurnstile();
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeFormModal(){
+      formModal.classList.remove("open");
+      formModal.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+      // reset success state
+      document.getElementById("formSuccess").classList.add("hidden");
+    }
+
+    // ESC close
+    document.addEventListener("keydown",(e)=>{
+      if(e.key === "Escape" && formModal.classList.contains("open")) closeFormModal();
+    });
+
+    // --- Turnstile (render once, never duplicate) ---
+    const TS_SITEKEY = "0x4AAAAAACfCZj-QpOGkijgu";
+    let tsWidgetId = null;
+    function ensureTurnstile(){
+      const el = document.getElementById("ts-container");
+      if(!el) return;
+
+      // If Turnstile script not ready yet, retry a bit
+      if(typeof window.turnstile === "undefined"){
+        setTimeout(ensureTurnstile, 250);
+        return;
+      }
+
+      if(tsWidgetId === null){
+        tsWidgetId = window.turnstile.render(el, {
+          sitekey: TS_SITEKEY,
+          theme: "dark"
+        });
+      }else{
+        try{ window.turnstile.reset(tsWidgetId); }catch(_){}
+      }
+    }
+
+    // --- Submit ---
+    function submitForm(e){
+      e.preventDefault();
+      const form = e.target;
+      const spinner = document.getElementById("spinner");
+      const submitBtn = form.querySelector("button[type='submit']");
+      spinner.classList.remove("hidden");
+      if(submitBtn) submitBtn.disabled = true;
+
+      const fd = new FormData(form);
+      const data = {};
+      fd.forEach((v,k)=>{ data[k]=v; });
+
+      fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+      .then(r=>{
+        spinner.classList.add("hidden");
+        if(submitBtn) submitBtn.disabled = false;
+        if(r.ok){
+          form.classList.add("hidden");
+          document.getElementById("formSuccess").classList.remove("hidden");
+        } else { throw new Error("server"); }
+      })
+      .catch(()=>{
+        spinner.classList.add("hidden");
+        if(submitBtn) submitBtn.disabled = false;
+        let err = form.querySelector(".form-error");
+        if(!err){ err = document.createElement("p"); err.className="form-error"; err.style.cssText="color:#ef4444;font-size:.85rem;margin-top:.5rem"; form.appendChild(err); }
+        err.textContent = "خطایی رخ داد. لطفاً دوباره تلاش کنید.";
+      });
+    }
+
+    // --- FX rate: fetch USD→IRR from your endpoint and convert to TOMAN ---
+    // IMPORTANT: Replace FX_ENDPOINT with your own API/worker that returns a number.
+    // Expected response examples:
+    //   { "usd_to_toman": 65000 }  OR { "rate": 65000 }  OR plain number: 65000
+    const FX_ENDPOINT = "https://usdtir.garpozmaster.workers.dev/";
+    const FALLBACK_USD_TO_TOMAN = 165000; // fallback if endpoint fails
+
+    function toFaDigits(str){
+      const map = {"0":"۰","1":"۱","2":"۲","3":"۳","4":"۴","5":"۵","6":"۶","7":"۷","8":"۸","9":"۹"};
+      return String(str).replace(/[0-9]/g, d => map[d]);
+    }
+    function formatToman(amount){
+      // show like "۴۱٫۱ میلیون تومان" / "۲٫۵ میلیارد تومان"
+      const n = Number(amount);
+      if(!isFinite(n) || n <= 0) return "—";
+      const abs = Math.abs(n);
+
+      if(abs >= 1_000_000_000){
+        const v = (abs / 1_000_000_000).toFixed(1).replace(/\.0$/, "");
+        return `${toFaDigits(v.replace(".", "٫"))} میلیارد تومان`;
+      }
+      if(abs >= 1_000_000){
+        const v = (abs / 1_000_000).toFixed(1).replace(/\.0$/, "");
+        return `${toFaDigits(v.replace(".", "٫"))} میلیون تومان`;
+      }
+      // below 1m, show with separators
+      const v = Math.round(abs).toLocaleString("en-US");
+      return `${toFaDigits(v)} تومان`;
+    }
+
+    async function getUsdToToman(){
+      try{
+        const res = await fetch(FX_ENDPOINT, { cache: "no-store" });
+        if(!res.ok) throw new Error("bad fx");
+        const ct = res.headers.get("content-type") || "";
+        if(ct.includes("application/json")){
+          const j = await res.json();
+          const r = j.usdtPrice ?? j.usd_to_toman ?? j.rate ?? j.usdToToman ?? (j.result&&j.result.meta&&j.result.meta.usdtPrice);
+          const num = Number(r);
+          if(!isFinite(num) || num <= 0) throw new Error("bad rate");
+          return num;
+        }else{
+          const t = await res.text();
+          const num = Number(t.trim());
+          if(!isFinite(num) || num <= 0) throw new Error("bad text rate");
+          return num;
+        }
+      }catch(_){
+        return FALLBACK_USD_TO_TOMAN;
+      }
+    }
+
+    async function convertAllPrices(){
+      const rate = await getUsdToToman();
+      document.querySelectorAll("[data-usd]").forEach(el=>{
+        const usd = Number(el.getAttribute("data-usd"));
+        const toman = Math.round(usd * rate);
+        const out = el.querySelector("[data-price='toman']");
+        if(out) out.textContent = formatToman(toman);
+      });
+    }
+    convertAllPrices();
+  </script>
+</body>
+</html>

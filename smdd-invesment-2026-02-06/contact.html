@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SMDD Investments - Trading & Investment Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#080d19',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c9a227',
+                            600: '#b8941f',
+                        },
+                        cream: {
+                            50: '#fdfcfa',
+                            100: '#f8f6f1',
+                            200: '#f0ece3',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-delay-100 { transition-delay: 100ms; }
+        .reveal-delay-200 { transition-delay: 200ms; }
+        .reveal-delay-300 { transition-delay: 300ms; }
+        .reveal-delay-400 { transition-delay: 400ms; }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #d4af37 0%, #f0d875 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .line-animation {
+            position: relative;
+        }
+        
+        .line-animation::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, #f0d875);
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .line-animation:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+        
+        .contact-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        }
+        
+        .contact-card:hover .contact-icon {
+            background: linear-gradient(135deg, #d4af37 0%, #f0d875 100%);
+            transform: scale(1.1);
+        }
+        
+        .contact-card:hover .contact-icon svg {
+            color: white;
+        }
+        
+        .contact-icon {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #1a2744);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-slate-800 antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 py-4 md:py-5 glass-nav" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-2 sm:gap-3 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-br from-gold-400 to-gold-600 rounded-lg flex items-center justify-center transform group-hover:rotate-6 transition-transform duration-500 shadow-lg">
+                        <span class="text-white font-serif font-bold text-base sm:text-lg">S</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg sm:text-xl tracking-wide text-white font-semibold">SMDD</span>
+                        <span class="text-[9px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.2em] text-gold-400 uppercase -mt-1">Investments</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-10">
+                    <a href="index.html" class="text-white/80 text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1">Home</a>
+                    <a href="about.html" class="text-white/80 text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1">About</a>
+                    <div class="dropdown relative">
+                        <a href="index.html#products" class="text-white/80 text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1 flex items-center gap-1">Products <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-slate-800 rounded-xl shadow-2xl border border-slate-700 overflow-hidden">
+                            <div class="p-2">
+                                <a href="products/iron-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Iron Ore</a>
+                                <a href="products/steam-coal.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Steam Coal</a>
+                                <a href="products/steel.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Steel Products</a>
+                                <a href="products/bitumen.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Bitumen</a>
+                                <a href="products/urea.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-gold-500/20 hover:text-white rounded-lg transition-colors">Urea</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="properties.html" class="text-white/80 text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1">Property Investment</a>
+                    <a href="contact.html" class="text-white text-sm tracking-wide hover:text-gold-400 transition-colors duration-300 line-animation pb-1">Contact</a>
+                </div>
+
+                <button class="md:hidden text-white p-2 -mr-2" id="mobile-toggle" aria-label="Toggle Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 md:hidden pointer-events-none">
+        <div class="absolute inset-0 bg-slate-900/80 opacity-0 transition-opacity duration-300" id="mobile-overlay"></div>
+        <div class="mobile-menu absolute right-0 top-0 h-full w-72 bg-slate-900 shadow-2xl pointer-events-auto" id="mobile-menu">
+            <div class="p-6 pt-20 flex flex-col space-y-5">
+                <a href="index.html" class="text-white/80 text-lg py-2 border-b border-slate-800">Home</a>
+                <a href="about.html" class="text-white/80 text-lg py-2 border-b border-slate-800">About</a>
+                <div class="border-b border-slate-800 pb-4">
+                    <p class="text-gold-400 text-sm uppercase tracking-wider mb-3">Products</p>
+                    <a href="products/iron-ore.html" class="block text-white/70 py-1 pl-3">Iron Ore</a>
+                    <a href="products/steam-coal.html" class="block text-white/70 py-1 pl-3">Steam Coal</a>
+                    <a href="products/steel.html" class="block text-white/70 py-1 pl-3">Steel Products</a>
+                    <a href="products/bitumen.html" class="block text-white/70 py-1 pl-3">Bitumen</a>
+                    <a href="products/urea.html" class="block text-white/70 py-1 pl-3">Urea</a>
+                </div>
+                <a href="properties.html" class="text-white/80 text-lg py-2 border-b border-slate-800">Property Investment</a>
+                <a href="contact.html" class="text-white text-lg font-medium py-2 border-b border-gold-500/50">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <header class="relative pt-28 sm:pt-32 pb-16 sm:pb-24 gradient-bg overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://image-worker.cranko.cloud/placeholder/1920/700?text=Contact+SMDD&color=1a365d" 
+                 alt="Contact" 
+                 class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-slate-900/80 to-slate-900"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2 text-gray-400 text-sm mb-4 reveal">
+                <a href="index.html" class="hover:text-gold-400 transition-colors">Home</a>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+                <span class="text-gold-400">Contact</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white mb-4 sm:mb-6 reveal reveal-delay-100">
+                Contact <span class="gradient-text italic">Us</span>
+            </h1>
+            <p class="text-gray-300 text-base sm:text-lg md:text-xl max-w-2xl reveal reveal-delay-200">Get in touch with our expert team for trading and investment inquiries</p>
+        </div>
+    </header>
+
+    <!-- Main Contact Section -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16">
+                <!-- Contact Info -->
+                <div class="reveal">
+                    <span class="text-gold-500 text-sm tracking-[0.2em] uppercase font-semibold mb-4 block">Get in Touch</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-slate-900 leading-tight mb-4 sm:mb-6">
+                        Let's Discuss Your Investment
+                    </h2>
+                    <p class="text-gray-600 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 font-light">
+                        Experience the difference of working with a trading and investment company that prioritizes your success. At SMDD Investments, we are committed to providing personalized guidance, transparent advice, and exceptional results for every client.
+                    </p>
+                    <p class="text-gray-600 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 font-light">
+                        Whether you're looking for raw material trading solutions, property investment opportunities, or seeking expert advice across our services, our team is ready to help you achieve your business goals.
+                    </p>
+
+                    <!-- Contact Cards -->
+                    <div class="space-y-4">
+                        <div class="contact-card bg-white p-5 sm:p-6 rounded-xl border border-gray-100 shadow-sm flex items-center gap-4 sm:gap-5">
+                            <div class="contact-icon w-12 h-12 sm:w-14 sm:h-14 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-gray-500 mb-1">Email</p>
+                                <a href="mailto:ops@smddinvestments.com" class="text-slate-800 font-medium hover:text-gold-500 transition-colors text-sm sm:text-base break-all">
+                                    ops@smddinvestments.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-card bg-white p-5 sm:p-6 rounded-xl border border-gray-100 shadow-sm flex items-center gap-4 sm:gap-5">
+                            <div class="contact-icon w-12 h-12 sm:w-14 sm:h-14 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-gray-500 mb-1">Office</p>
+                                <p class="text-slate-800 font-medium text-sm sm:text-base">264 High Street<br>Beckenham, Kent, England, BR3 1DZ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Our Location -->
+                <div class="reveal reveal-delay-200">
+                    <div class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl shadow-xl border border-gray-100">
+                        <span class="text-gold-500 text-sm tracking-[0.2em] uppercase font-semibold mb-4 block">Our Location</span>
+                        <h3 class="font-serif text-xl sm:text-2xl text-slate-900 mb-2">Visit Our Office</h3>
+                        <p class="text-gray-500 mb-4 sm:mb-6 text-sm sm:text-base">We welcome you to visit our office for a face-to-face consultation.</p>
+                        <p class="text-slate-800 font-medium mb-6 text-sm sm:text-base">264 High Street, Beckenham, Kent, England, BR3 1DZ</p>
+                        
+                        <div class="aspect-[4/3] overflow-hidden rounded-xl">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2493.123456789!2d-0.0256!3d51.4089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4876030e5e3a4b1f%3A0x1234567890abcdef!2s264%20High%20St%2C%20Beckenham%20BR3%201DZ%2C%20UK!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                class="w-full h-full">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 reveal">
+                <span class="text-gold-500 text-sm tracking-[0.2em] uppercase font-semibold mb-4 block">Common Questions</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-slate-900 mb-3 sm:mb-4">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-cream-50 p-5 sm:p-6 rounded-xl reveal">
+                    <h3 class="font-semibold text-slate-900 mb-2 text-sm sm:text-base">What is the minimum investment amount?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Investment amounts vary based on property type and location. We work with investors at all levels, typically starting from £250,000 for London properties.</p>
+                </div>
+                <div class="bg-cream-50 p-5 sm:p-6 rounded-xl reveal reveal-delay-100">
+                    <h3 class="font-semibold text-slate-900 mb-2 text-sm sm:text-base">Do you work with international investors?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Yes, we specialize in assisting international investors navigate the UK property market with comprehensive support including legal coordination and tax advice referrals.</p>
+                </div>
+                <div class="bg-cream-50 p-5 sm:p-6 rounded-xl reveal reveal-delay-200">
+                    <h3 class="font-semibold text-slate-900 mb-2 text-sm sm:text-base">What returns can I expect?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Returns vary based on property type and strategy. Our buy-to-let properties typically yield 5-8% annually, while off-plan investments can offer significant capital appreciation.</p>
+                </div>
+                <div class="bg-cream-50 p-5 sm:p-6 rounded-xl reveal reveal-delay-300">
+                    <h3 class="font-semibold text-slate-900 mb-2 text-sm sm:text-base">How long does the purchase process take?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">A typical property purchase in London takes 8-12 weeks from offer acceptance to completion. Our team manages every step for a smooth process.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-12 sm:py-16 lg:py-20 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-gold-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-white mb-3 sm:mb-4 reveal">Ready to Start Your Investment Journey?</h2>
+            <p class="text-gray-400 mb-6 sm:mb-8 reveal reveal-delay-100 text-sm sm:text-base">Schedule a free consultation with our expert team today.</p>
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center reveal reveal-delay-200">
+                <a href="properties.html" class="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-gold-500 to-gold-600 text-white font-medium rounded-lg hover:from-gold-400 hover:to-gold-500 transition-all duration-300 shadow-lg hover:shadow-gold-500/30 text-sm sm:text-base">
+                    Property Investment
+                </a>
+                <a href="about.html" class="px-6 sm:px-8 py-3 sm:py-4 border border-white/30 text-white font-medium rounded-lg hover:bg-white/10 transition-all duration-300 text-sm sm:text-base">
+                    Learn About Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-gray-400 pt-12 sm:pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-12">
+                <!-- Brand -->
+                <div class="sm:col-span-2">
+                    <div class="flex items-center gap-3 mb-4 sm:mb-6">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-br from-gold-400 to-gold-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-serif font-bold text-base sm:text-lg">S</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif text-lg sm:text-xl tracking-wide text-white font-semibold">SMDD</span>
+                            <span class="text-[9px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.2em] text-gold-400 uppercase -mt-1">Investments</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 leading-relaxed mb-4 sm:mb-6 max-w-sm text-sm sm:text-base">
+                        A large-scale trading & investment house involved in raw material trading, property investment, trade finance, and logistics since 1990.
+                    </p>
+                    <div class="space-y-2 text-sm">
+                        <p>
+                            <span class="text-gold-400">Email:</span> 
+                            <a href="mailto:ops@smddinvestments.com" class="hover:text-gold-400 transition-colors">ops@smddinvestments.com</a>
+                        </p>
+                        <p>
+                            <span class="text-gold-400">Address:</span> 
+                            <span>264 High Street, Beckenham, Kent, England, BR3 1DZ</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Access -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4 sm:mb-6">Quick Access</h4>
+                    <ul class="space-y-2 sm:space-y-3">
+                        <li><a href="index.html" class="hover:text-gold-400 transition-colors text-sm sm:text-base">Home</a></li>
+                        <li><a href="about.html" class="hover:text-gold-400 transition-colors text-sm sm:text-base">About</a></li>
+                        <li><a href="properties.html" class="hover:text-gold-400 transition-colors text-sm sm:text-base">Property Investment</a></li>
+                        <li><a href="contact.html" class="hover:text-gold-400 transition-colors text-sm sm:text-base">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4 sm:mb-6">Newsletter</h4>
+                    <p class="text-sm text-gray-500 mb-4">Subscribe for exclusive alerts and insights.</p>
+                    <form class="flex flex-col gap-3">
+                        <input type="email" placeholder="Your email" class="px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                        <button type="submit" class="px-4 py-3 bg-gold-500 text-white text-sm font-medium rounded-lg hover:bg-gold-400 transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-6 sm:pt-8 text-center">
+                <p class="text-xs sm:text-sm text-gray-500">
+                    © 2026 <span class="text-gold-400">SMDD Investments</span>. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-4', 'md:py-5');
+            } else {
+                navbar.classList.remove('py-3');
+                navbar.classList.add('py-4', 'md:py-5');
+            }
+        });
+
+        // Reveal on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+        
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+        
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            mobileOverlay.classList.toggle('opacity-0');
+            mobileOverlay.classList.toggle('opacity-100');
+        });
+        
+        mobileOverlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.add('opacity-0');
+            mobileOverlay.classList.remove('opacity-100');
+        });
+    </script>
+</body>
+</html>

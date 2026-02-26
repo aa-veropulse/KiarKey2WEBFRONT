@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping & Logistics - Minmets | Premium Mining & Trading Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 950: '#0b1f3b', 900: '#123a63', 800: '#1e4f84', 700: '#2563eb', 600: '#3b82f6', 500: '#60a5fa', 400: '#93c5fd' }, accent: { 700: '#7c4a21', 600: '#8b5e34', 500: '#a47148', 400: '#c08a5c' },
+                        cream: { 50: '#fefdfb', 100: '#fdf9f3', 200: '#f5f0e8', 300: '#e8e0d4' },
+                        dark: { 900: '#0a0a0a', 800: '#1a1a1a', 700: '#2a2a2a' }
+                    },
+                    fontFamily: { display: ['Cormorant Garamond', 'serif'], sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .text-gradient { background: linear-gradient(135deg, #2563eb 0%, #8b5e34 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #2563eb; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body class="font-sans text-gray-600 bg-cream-50 antialiased">
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-primary-900/95 backdrop-blur-md transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="../index.html" class="flex items-center gap-3">
+                    <img src="/images/logo.png" alt="Minmets logo" class="h-12 w-auto">
+                </a>
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="../index.html" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors">Home</a>
+                    <div class="dropdown relative">
+                        <a href="../index.html#products" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors flex items-center gap-1">Products <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-64 bg-dark-800 rounded-xl shadow-2xl border border-dark-700 overflow-hidden">
+                            <div class="p-2">
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider">Minerals</p>
+                                <a href="../products/iron-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Iron Ore</a>
+                                <a href="../products/chrome-ore.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Chrome Ore</a>
+                                <a href="../products/steam-coal.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Steam Coal</a>
+                                <a href="../products/steel.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Steel Products</a>
+                                <a href="../products/dri.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">DRI / Pellet</a>
+                                <a href="../products/mill-scale.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Mill Scale / Slag</a>
+                                <div class="border-t border-dark-700 my-2"></div>
+                                <p class="px-3 py-2 text-xs text-gray-500 uppercase tracking-wider">Agriculture</p>
+                                <a href="../products/sulfur.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Sulfur</a>
+                                <a href="../products/urea.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Urea</a>
+                                <div class="border-t border-dark-700 my-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown relative">
+                        <a href="../index.html#services" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors flex items-center gap-1">Services <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-dark-800 rounded-xl shadow-2xl border border-dark-700 overflow-hidden">
+                            <div class="p-2">
+                                <a href="insurance.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Insurance</a>
+                                <a href="shipping.html" class="block px-3 py-2 text-sm text-primary-400 bg-primary-600/20 rounded-lg">Shipping</a>
+                                <a href="credit.html" class="block px-3 py-2 text-sm text-gray-300 hover:bg-primary-600/20 hover:text-white rounded-lg transition-colors">Credit Solutions</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="../index.html#about" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors">About Us</a>
+                    <a href="../index.html#contact" class="nav-link relative text-sm text-white hover:text-primary-400 transition-colors">Contact</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="../index.html#contact" class="hidden md:inline-flex px-6 py-2.5 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-500 transition-colors shadow-lg shadow-primary-600/30">Get Quote</a>
+                    <button id="mobile-btn" class="lg:hidden p-2 text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-dark-900 border-t border-dark-700">
+            <nav class="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-2">
+                <a href="../index.html" class="text-white hover:text-primary-400 transition-colors py-2">Home</a>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Products - Minerals</p>
+                    <a href="../products/iron-ore.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Iron Ore</a>
+                    <a href="../products/chrome-ore.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Chrome Ore</a>
+                    <a href="../products/steam-coal.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Steam Coal</a>
+                    <a href="../products/steel.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Steel Products</a>
+                    <a href="../products/dri.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">DRI / Pellet</a>
+                    <a href="../products/mill-scale.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Mill Scale / Slag</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Products - Agriculture</p>
+                    <a href="../products/sulfur.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Sulfur</a>
+                    <a href="../products/urea.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Urea</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Services</p>
+                    <a href="insurance.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Insurance</a>
+                    <a href="shipping.html" class="block text-primary-400 py-1 pl-3">Shipping</a>
+                    <a href="credit.html" class="block text-gray-300 hover:text-primary-400 transition-colors py-1 pl-3">Credit Solutions</a>
+                </div>
+                <div class="border-t border-dark-700 pt-2">
+                    <a href="../index.html#about" class="block text-white hover:text-primary-400 transition-colors py-2">About Us</a>
+                    <a href="../index.html#contact" class="block text-white hover:text-primary-400 transition-colors py-2">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-20">
+        <div class="relative bg-gradient-to-r from-blue-600 to-blue-800 py-10 md:py-14">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <a href="../index.html#services" class="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    Back to Services
+                </a>
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-white/20 text-white text-xs uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">Service</span>
+                </div>
+                <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6">Shipping & Logistics</h1>
+                <p class="text-white/80 text-lg md:text-xl max-w-2xl">Our shipping department makes movement of cargo easy with a seamless logistics network ensuring timely delivery to 50+ countries worldwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-16 md:py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-3xl p-8 md:p-10 shadow-sm mb-8">
+                        <h2 class="font-display text-3xl text-dark-900 mb-6">Service Overview</h2>
+                        <p class="text-gray-600 leading-relaxed mb-6">At Minmets, we understand that efficient logistics is the backbone of successful commodity trading. Our dedicated shipping department operates a comprehensive global network that ensures your cargo moves seamlessly from origin to destination, regardless of location or cargo type.</p>
+                        <p class="text-gray-600 leading-relaxed mb-6">With deep expertise in handling bulk commodities and specialized cargo, we have built strong relationships with shipping lines, port authorities, and logistics partners worldwide. Our team of logistics experts manages every aspect of your shipment, from documentation to final delivery.</p>
+
+                        <div class="aspect-video rounded-2xl overflow-hidden mb-8">
+                            <img src="/images/Shiping.JPG" alt="Shipping & Logistics" class="w-full h-full object-cover">
+                        </div>
+
+                        <h3 class="font-display text-2xl text-dark-900 mb-4">Our Services</h3>
+                        <ul class="space-y-3 text-gray-600 mb-8">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span><strong>Ocean Freight (Bulk & Container)</strong> - Full range of maritime transport solutions for bulk commodities and containerized cargo</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span><strong>Vessel Chartering</strong> - Time charter and voyage charter arrangements with competitive rates and flexible terms</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span><strong>Port Handling & Storage</strong> - Comprehensive port services including stevedoring, storage, and cargo handling</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span>
+                                <span><strong>Customs Clearance</strong> - Expert handling of customs documentation and regulatory compliance</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Logistics Solutions -->
+                    <div class="bg-white rounded-3xl p-8 md:p-10 shadow-sm">
+                        <h2 class="font-display text-3xl text-dark-900 mb-6">Logistics Solutions</h2>
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <h4 class="font-medium text-dark-900 mb-2">Global Network</h4>
+                                <p class="text-gray-500 text-sm">Extensive network covering 50+ countries with long-term partnerships worldwide.</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                                </div>
+                                <h4 class="font-medium text-dark-900 mb-2">Multimodal Transport</h4>
+                                <p class="text-gray-500 text-sm">Seamless integration of sea, rail, and road transport for door-to-door delivery.</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                                </div>
+                                <h4 class="font-medium text-dark-900 mb-2">Real-time Tracking</h4>
+                                <p class="text-gray-500 text-sm">Advanced tracking systems providing visibility throughout the supply chain.</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-6">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                </div>
+                                <h4 class="font-medium text-dark-900 mb-2">Warehousing</h4>
+                                <p class="text-gray-500 text-sm">Strategic warehouse locations for efficient inventory management and distribution.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Capabilities Card -->
+                    <div class="bg-dark-900 rounded-3xl p-8 text-white mb-8 ">
+                        <h3 class="font-display text-2xl mb-6">Our Capabilities</h3>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-3 py-3 border-b border-dark-700">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-300">50+ Countries Served</span>
+                            </div>
+                            <div class="flex items-start gap-3 py-3 border-b border-dark-700">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-300">1M+ Tons Annual Capacity</span>
+                            </div>
+                            <div class="flex items-start gap-3 py-3 border-b border-dark-700">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-300">Vessel Ownership</span>
+                            </div>
+                            <div class="flex items-start gap-3 py-3 border-b border-dark-700">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-300">Real-time Tracking</span>
+                            </div>
+                            <div class="flex items-start gap-3 py-3">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-300">24/7 Operations Support</span>
+                            </div>
+                        </div>
+                        <a href="../index.html#contact" class="block w-full px-6 py-4 bg-primary-600 text-white text-center font-medium rounded-xl hover:bg-primary-500 transition-colors shadow-lg shadow-primary-600/30">
+                            Get Shipping Quote
+                        </a>
+                    </div>
+
+                    <!-- Other Services -->
+                    <div class="bg-white rounded-3xl p-8 shadow-sm">
+                        <h3 class="font-display text-xl text-dark-900 mb-6">Other Services</h3>
+                        <div class="space-y-4">
+                            <a href="insurance.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-cream-50 transition-colors group">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-dark-900 group-hover:text-primary-600 transition-colors">Insurance & Hedging</h4>
+                                    <p class="text-sm text-gray-500">Risk management</p>
+                                </div>
+                            </a>
+                            <a href="credit.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-cream-50 transition-colors group">
+                                <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-dark-900 group-hover:text-primary-600 transition-colors">Credit Solutions</h4>
+                                    <p class="text-sm text-gray-500">Trade financing</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-3xl md:text-4xl text-white mb-6">Ready to Ship Your Cargo?</h2>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto">Contact our logistics team today for competitive rates and reliable shipping solutions tailored to your needs.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="../index.html#contact" class="px-8 py-4 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-500 transition-all shadow-lg shadow-primary-600/30 inline-flex items-center justify-center gap-2">
+                    Contact Us
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="../index.html#services" class="px-8 py-4 border border-gray-600 text-white font-medium rounded-lg hover:bg-white/10 transition-all">
+                    View All Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 pt-16 pb-8 border-t border-dark-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+                <div>
+                    <a href="../index.html" class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center transform -rotate-3">
+                            <img src="/images/logo.png" alt="Minmets logo" class="h-12 w-auto">
+                        </div>
+                        <span class="font-display text-2xl text-white tracking-wide">Minmets</span>
+                    </a>
+                    <p class="text-gray-400 text-sm">A large-scale trading & investment house involved in raw material trading .</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Services</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="insurance.html" class="text-gray-400 hover:text-primary-400 transition-colors">Insurance & Hedging</a></li>
+                        <li><a href="shipping.html" class="text-primary-400">Shipping & Logistics</a></li>
+                        <li><a href="credit.html" class="text-gray-400 hover:text-primary-400 transition-colors">Credit Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="../index.html#about" class="text-gray-400 hover:text-primary-400 transition-colors">About Us</a></li>
+                        <li><a href="../index.html#products" class="text-gray-400 hover:text-primary-400 transition-colors">Products</a></li>
+                        <li><a href="../index.html#contact" class="text-gray-400 hover:text-primary-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li>RM 1801, Easey Comm. Bldg., 253-261 Hennessy Road, Wanchai, HK</li>
+                        <li>ops@minmets.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-dark-700 pt-8 text-center">
+                <p class="text-gray-500 text-sm">© Minmets. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>

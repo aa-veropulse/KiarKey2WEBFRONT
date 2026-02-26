@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>طراحی لوگو — هویت برند حرفه‌ای — 0web.site</title>
+<meta name="description" content="طراحی لوگو حرفه‌ای از ۱۵۰ دلار. لوگوی تصویری، وکتور SVG و لوگوی انیمیشن. چندین دور بازبینی، فایل‌های منبع شامل.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Poppins:wght@700;800;900&family=Orbitron:wght@700;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Vazirmatn','Inter','sans-serif'],logo:['Unbounded','sans-serif']},colors:{vio:{50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95'}}}}}</script>
+<link rel="stylesheet" href="/assets/shared.css">
+
+<style>
+/* ── Logo-specific styles (scoped, no conflict with shared.css) ── */
+
+/* SEOTIZE */
+.pf-seotize-wrap {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 900;
+  letter-spacing: -.5px; cursor: pointer; user-select: none;
+}
+.pf-seotize-wrap .bars { display: flex; align-items: flex-end; gap: 5px; height: 26px; }
+.pf-sbar { width: 6px; background: #2563eb; border-radius: 2px; transform-origin: bottom center; }
+.pf-sbar.s1 { height: 11px; opacity: .5;  }
+.pf-sbar.s2 { height: 18px; opacity: .78; }
+.pf-sbar.s3 { height: 26px; opacity: 1;   }
+
+/* NETCTL */
+.pf-netctl-wrap { display: flex; align-items: center; gap: 14px; cursor: pointer; user-select: none; }
+.pf-netctl-brand {
+  font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900;
+  letter-spacing: -.02em; color: rgba(255,255,255,.9);
+  filter: drop-shadow(0 0 14px rgba(34,211,238,.2)); line-height: 1;
+}
+.pf-netctl-brand .a { color: #22d3ee; text-shadow: 0 0 20px rgba(34,211,238,.65); }
+
+/* CRANKO */
+.pf-cranko-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.pf-cranko-hex  { transition: transform .4s ease; flex-shrink: 0; }
+.pf-cranko-wrap:hover .pf-cranko-hex { transform: rotate(20deg); }
+.pf-cranko-name {
+  font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 800;
+  letter-spacing: .06em; line-height: 1;
+}
+.pf-cranko-sub {
+  font-size: 8px; font-weight: 600; letter-spacing: .28em;
+  text-transform: uppercase; color: #6366f1; line-height: 1; margin-top: 3px;
+}
+
+/* PARTNERS ring */
+.pf-pring {
+  position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid #10b981; opacity: 0;
+  animation: pfRP 3s ease-in-out infinite;
+}
+@keyframes pfRP {
+  0%   { opacity: 0; transform: scale(1);   }
+  40%  { opacity: .5; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+.pf-partner-wrap { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+.pf-partner-icon {
+  width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg,#26a17b,#1e8767);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 900; color: white;
+  box-shadow: 0 4px 14px rgba(16,185,129,.4);
+  border: 2px solid #34d399; transition: transform .3s ease;
+}
+.pf-partner-wrap:hover .pf-partner-icon { transform: scale(1.08); }
+.pf-partner-main {
+  font-family: 'Poppins', sans-serif; font-size: 21px; font-weight: 900;
+  background: linear-gradient(135deg,#10b981,#34d399);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; line-height: 1;
+}
+.pf-partner-sub { font-size: 10px; font-weight: 600; color: #6b7280; letter-spacing: .05em; margin-top: 2px; }
+
+/* FA-only: toman price line */
+.price-usd   { display: block; direction: ltr; text-align: center; }
+.price-toman { display: block; margin-top: .35rem; font-size: .9rem; font-weight: 700;
+               opacity: .72; text-align: center; font-family: Vazirmatn, sans-serif; }
+</style>
+</head>
+<body class="min-h-screen pb-16 md:pb-0 relative">
+
+<header class="glass-header fixed top-0 left-0 right-0 z-50"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between"><a href="/fa/" class="logo-animated logo-font text-2xl font-bold" dir="ltr"><span class="logo-char logo-accent text-vio-500" style="text-shadow:0 0 20px rgba(139,92,246,.5)">0</span><span class="logo-char text-heading">w</span><span class="logo-char text-heading">e</span><span class="logo-char text-heading">b</span><span class="logo-char logo-accent text-vio-500" style="text-shadow:0 0 20px rgba(139,92,246,.5)">.</span><span class="logo-char text-heading">s</span><span class="logo-char text-heading">i</span><span class="logo-char text-heading">t</span><span class="logo-char text-heading">e</span></a><nav class="hidden md:flex items-center gap-1 text-sm"><a href="/fa/" class="px-3 py-2 rounded-xl text-body hover:text-vio-500 transition">خانه</a><a href="/fa/websites.html" class="px-3 py-2 rounded-xl text-body hover:text-vio-500 transition">وبسایت</a><a href="/fa/webapps.html" class="px-3 py-2 rounded-xl text-body hover:text-vio-500 transition">وب‌اپ</a><a href="/fa/logo-design.html" class="px-3 py-2 rounded-xl text-vio-500 font-medium">طراحی لوگو</a><a href="/fa/contact.html" class="px-3 py-2 rounded-xl text-body hover:text-vio-500 transition">تماس با ما</a><div class="relative group ml-2"><button class="px-3 py-2 rounded-xl text-sm text-muted hover:text-vio-500 transition flex items-center gap-1 border border-vio-500/10">🇮🇷 FA <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button><div class="absolute top-full left-0 mt-2 w-36 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50"><div class="nm-raised rounded-xl p-2"><a href="/en/logo-design.html" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-500">🇬🇧 English</a><a href="/fa/logo-design.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-vio-500">🇮🇷 فارسی</a><a href="/ru/logo-design.html" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-500">🇷🇺 Русский</a></div></div></div><button onclick="toggleTheme()" class="w-9 h-9 rounded-xl nm-concave grid place-items-center text-vio-400 ml-1 cursor-pointer"><span class="theme-icon text-base">🌙</span></button></nav><div class="flex md:hidden items-center gap-2"><button onclick="toggleTheme()" class="w-9 h-9 rounded-xl nm-concave grid place-items-center text-vio-400 cursor-pointer"><span class="theme-icon text-base">🌙</span></button><div class="lang-dropdown"><button onclick="toggleLangDropdown(this)" class="w-9 h-9 rounded-xl nm-concave grid place-items-center text-vio-400 cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg></button><div class="lang-dropdown-menu"><div class="nm-raised rounded-xl p-2"><a href="/en/logo-design.html" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-500">🇬🇧 English</a><a href="/fa/logo-design.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-vio-500">🇮🇷 فارسی</a><a href="/ru/logo-design.html" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-500">🇷🇺 Русский</a></div></div></div></div></div></header>
+
+<section class="pt-28 pb-12 px-4 md:px-8">
+  <div class="max-w-7xl mx-auto text-center max-w-3xl">
+    <div class="nm-badge mx-auto mb-6">هویت برند</div>
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-heading mb-6">طراحی <span class="logo-font bg-gradient-to-r from-vio-400 to-vio-600 bg-clip-text text-transparent">حرفه‌ای لوگو</span></h1>
+    <p class="text-body text-lg leading-relaxed max-w-2xl mx-auto">لوگوی شما چهره برندتان است. لوگوی تصویری، وکتور SVG مقیاس‌پذیر و لوگوی انیمیشن حرفه‌ای می‌سازیم. هر طرح کاملاً اختصاصی با چندین دور بازبینی و تمام فایل‌های منبع.</p>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
+  <div class="text-center mb-12 reveal"><h2 class="text-3xl font-bold text-heading">پلن خود را انتخاب کنید</h2></div>
+  <div class="grid md:grid-cols-3 gap-6">
+
+    <div class="nm-raised rounded-[24px] p-6 reveal flex flex-col">
+      <h3 class="text-xl font-bold text-heading mb-1">لوگو تصویری</h3><p class="text-sm text-muted mb-4">طراحی لوگو رستری باکیفیت.</p>
+      <div class="text-3xl font-bold text-heading mb-5 logo-font" data-usd="150">
+        <span class="price-usd">$150</span>
+        <span class="price-toman" data-price="toman">در حال محاسبه…</span>
+      </div>
+      <ul class="space-y-2.5 text-sm text-body mb-6 flex-1"><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> طراحی سفارشی</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> فرمت PNG + JPG</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> ۲ دور بازبینی</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> فایل منبع شامل</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> تحویل ۵ روز کاری</li></ul>
+      <button onclick="openFormModal('Logo Design','Image Logo — $150')" class="nm-btn w-full justify-center">شروع کنید</button>
+    </div>
+
+    <div class="nm-raised rounded-[24px] p-6 border-2 border-vio-500/30 reveal reveal-d1 flex flex-col relative">
+      <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-vio-500 to-vio-600 text-white text-xs font-bold">محبوب‌ترین</div>
+      <h3 class="text-xl font-bold text-heading mb-1 mt-2">لوگو SVG</h3><p class="text-sm text-muted mb-4">وکتور مقیاس‌پذیر برای وب و چاپ.</p>
+      <div class="text-3xl font-bold text-heading mb-5 logo-font" data-usd="250">
+        <span class="price-usd">$250</span>
+        <span class="price-toman" data-price="toman">در حال محاسبه…</span>
+      </div>
+      <ul class="space-y-2.5 text-sm text-body mb-6 flex-1"><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> طراحی وکتور سفارشی</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> فرمت SVG + PNG + JPG</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> ۳ دور بازبینی</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> کاملاً مقیاس‌پذیر</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> فایل‌های منبع (AI/SVG)</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> تحویل ۷ روز کاری</li></ul>
+      <button onclick="openFormModal('Logo Design','SVG Logo — $250')" class="nm-btn w-full justify-center">شروع کنید</button>
+    </div>
+
+    <div class="nm-raised rounded-[24px] p-6 reveal reveal-d2 flex flex-col">
+      <h3 class="text-xl font-bold text-heading mb-1">لوگو انیمیشن</h3><p class="text-sm text-muted mb-4">لوگوی انیمیشن حرفه‌ای برای وب و شبکه‌های اجتماعی.</p>
+      <div class="text-3xl font-bold text-heading mb-5 logo-font" data-usd="500">
+        <span class="price-usd">$500</span>
+        <span class="price-toman" data-price="toman">در حال محاسبه…</span>
+      </div>
+      <ul class="space-y-2.5 text-sm text-body mb-6 flex-1"><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> طراحی انیمیشن سفارشی</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> انیمیشن CSS/JS یا Lottie</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> SVG + PNG + JPG + فایل انیمیشن</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> ۴ دور بازبینی</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> بهینه‌شده برای وب + فایل‌های منبع</li><li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> تحویل ۱۰ روز کاری</li></ul>
+      <button onclick="openFormModal('Logo Design','Animated Logo — $500')" class="nm-btn w-full justify-center">شروع کنید</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ LOGO PROJECTS ═══════════════════ -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 mb-20">
+  <div class="text-center mb-12 reveal"><div class="nm-badge mx-auto mb-4">نمونه کارها</div><h2 class="text-3xl font-bold text-heading">پروژه‌های لوگو</h2></div>
+
+  <!-- 0web.site -->
+  <div class="nm-raised rounded-[28px] p-6 sm:p-8 mb-6 reveal">
+    <div class="grid lg:grid-cols-[1fr_2fr] gap-8 items-center">
+      <div class="nm-concave rounded-2xl p-8 flex items-center justify-center pf-card" dir="ltr" style="background:linear-gradient(135deg,rgba(139,92,246,.05),rgba(124,58,237,.05))">
+        <a class="logo-animated logo-font font-bold" style="font-size:2.6rem;text-decoration:none;letter-spacing:-.01em" dir="ltr">
+          <span class="logo-char logo-accent text-vio-500" style="text-shadow:0 0 28px rgba(139,92,246,.6)">0</span><span class="logo-char text-heading">w</span><span class="logo-char text-heading">e</span><span class="logo-char text-heading">b</span><span class="logo-char logo-accent text-vio-500" style="text-shadow:0 0 28px rgba(139,92,246,.6)">.</span><span class="logo-char text-heading">s</span><span class="logo-char text-heading">i</span><span class="logo-char text-heading">t</span><span class="logo-char text-heading">e</span>
+        </a>
+      </div>
+      <div>
+        <h3 class="text-2xl font-bold text-heading mb-2">0web.site</h3>
+        <p class="font-mono text-sm text-vio-500 mb-3" dir="ltr">0web.site</p>
+        <p class="text-body text-sm leading-relaxed">هویت برند خودمان — فونت Unbounded با نمادهای بنفش روی «0» و «.» و انیمیشن ورود پله‌به‌پله حروف. تمیز، مدرن و به‌یادماندنی. طراحی‌شده برای نمایش فناوری پیشرفته وب.</p>
+        <div class="flex gap-2 flex-wrap mt-3"><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-vio-500/10 text-vio-400">SVG</span><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-vio-500/10 text-vio-400">انیمیشن</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEOTIZE -->
+  <div class="nm-raised rounded-[28px] p-6 sm:p-8 mb-6 reveal">
+    <div class="grid lg:grid-cols-[1fr_2fr] gap-8 items-center">
+      <div class="nm-concave rounded-2xl p-8 flex items-center justify-center pf-card" dir="ltr" style="background:linear-gradient(135deg,rgba(37,99,235,.06),rgba(59,130,246,.06))">
+        <div id="pfSeoLogo" class="pf-seotize-wrap text-heading">
+          <div class="bars">
+            <div class="pf-sbar s1" id="pfSb1"></div>
+            <div class="pf-sbar s2" id="pfSb2"></div>
+            <div class="pf-sbar s3" id="pfSb3"></div>
+          </div>
+          SEOTIZE
+        </div>
+      </div>
+      <div>
+        <h3 class="text-2xl font-bold text-heading mb-2">SEOTIZE</h3>
+        <p class="font-mono text-sm text-vio-500 mb-3" dir="ltr">seotize.net</p>
+        <p class="text-body text-sm leading-relaxed">هویت برند پلتفرم سئوی مبتنی بر هوش مصنوعی. آیکون سه‌نواره با تعامل کاربر به‌سمت بالا پالس می‌زند — ارجاع مستقیم به صعود رتبه در نتایج جستجو. ساخته‌شده با GSAP برای انیمیشن روان. فونت Outfit 900.</p>
+        <div class="flex gap-2 flex-wrap mt-3"><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-blue-500/10 text-blue-400">SVG</span><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-blue-500/10 text-blue-400">انیمیشن</span><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-blue-500/10 text-blue-400">GSAP</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NETCTL -->
+  <div class="nm-raised rounded-[28px] p-6 sm:p-8 mb-6 reveal">
+    <div class="grid lg:grid-cols-[1fr_2fr] gap-8 items-center">
+      <div class="nm-concave rounded-2xl p-8 flex items-center justify-center pf-card" dir="ltr" style="background:linear-gradient(135deg,rgba(34,211,238,.04),rgba(6,182,212,.04))">
+        <div id="pfNcLogo" class="pf-netctl-wrap">
+          <svg id="pfNcSvg" width="72" height="72" viewBox="0 0 136 136" fill="none" overflow="visible" style="flex-shrink:0">
+            <defs>
+              <radialGradient id="pfnbg" cx="38%" cy="30%" r="72%"><stop stop-color="#122434"/><stop offset="1" stop-color="#060d14"/></radialGradient>
+              <radialGradient id="pfnglow" cx="50%" cy="50%" r="55%"><stop stop-color="#22d3ee" stop-opacity=".22"/><stop offset="70%" stop-color="#22d3ee" stop-opacity=".06"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+              <filter id="pfnf" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feColorMatrix in="b" values="1 0 0 0 .1  0 1 0 0 .8  0 0 1 0 .2  0 0 0 .75 0" result="g2"/><feMerge><feMergeNode in="g2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <clipPath id="pfnc"><circle cx="68" cy="68" r="52"/></clipPath>
+            </defs>
+            <circle cx="68" cy="68" r="56" fill="url(#pfnbg)" stroke="rgba(34,211,238,.24)" stroke-width="1.35"/>
+            <circle cx="68" cy="68" r="56" fill="url(#pfnglow)"/>
+            <g clip-path="url(#pfnc)" stroke="rgba(34,211,238,.10)" stroke-width="1" fill="none">
+              <ellipse cx="68" cy="68" rx="52" ry="10"/><ellipse cx="68" cy="68" rx="52" ry="20"/><ellipse cx="68" cy="68" rx="52" ry="15"/><ellipse cx="68" cy="68" rx="52" ry="30"/><ellipse cx="68" cy="68" rx="52" ry="44"/><ellipse cx="68" cy="68" rx="20" ry="52"/><ellipse cx="68" cy="68" rx="40" ry="52"/><line x1="68" y1="16" x2="68" y2="120"/>
+            </g>
+            <path id="pfNr1" d="M22 52 Q44 28 68 34 Q92 40 114 24" stroke="#22c55e" stroke-opacity=".70" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path id="pfNr2" d="M26 88 Q50 108 68 98 Q86 88 110 106" stroke="#22c55e" stroke-opacity=".26" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+            <path id="pfNr3" d="M32 68 Q50 58 68 62 Q86 66 104 56" stroke="#22c55e" stroke-opacity=".14" stroke-width="1.4" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>
+            <circle id="pfNtrav" cx="22" cy="52" r="2.6" fill="#22c55e" opacity="0" filter="url(#pfnf)"/>
+            <g filter="url(#pfnf)">
+              <circle cx="22"  cy="52"  r="3.5" fill="#22c55e" opacity=".8"/>
+              <circle cx="68"  cy="34"  r="5"   fill="#22c55e" opacity=".8"/>
+              <circle cx="114" cy="24"  r="3.5" fill="#22c55e" opacity=".8"/>
+              <circle cx="26"  cy="88"  r="3"   fill="#22c55e" opacity=".6"/>
+              <circle cx="110" cy="106" r="3"   fill="#22c55e" opacity=".6"/>
+            </g>
+            <circle cx="68" cy="68" r="14" fill="rgba(34,211,238,.06)"/>
+            <circle id="pfNcore"  cx="68" cy="68" r="4.2" fill="#22d3ee" opacity=".72"/>
+            <circle id="pfNpulse" cx="68" cy="68" r="4.2" fill="none" stroke="#22d3ee" stroke-width="1.7" opacity="0"/>
+          </svg>
+          <div class="pf-netctl-brand" id="pfNword"><span class="a">N</span>et<span class="a">C</span>tl</div>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-2xl font-bold text-heading mb-2">NetCTL</h3>
+        <p class="font-mono text-sm text-vio-500 mb-3" dir="ltr">netctl.net</p>
+        <p class="text-body text-sm leading-relaxed">برند سرویس تونلینگ SSH. کره زمینی تیره با خطوط طول و عرض جغرافیایی و مسیرهای شبکه سبزرنگ. با هر تعامل، نقطه‌ای روی مسیر اصلی حرکت می‌کند — تجسم واقعی مسیریابی ترافیک. فونت Orbitron 900 با نمادهای فیروزه‌ای.</p>
+        <div class="flex gap-2 flex-wrap mt-3"><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-400">SVG</span><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-400">انیمیشن</span><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-400">GSAP</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRANKO -->
+  <div class="nm-raised rounded-[28px] p-6 sm:p-8 mb-6 reveal">
+    <div class="grid lg:grid-cols-[1fr_2fr] gap-8 items-center">
+      <div class="nm-concave rounded-2xl p-8 flex items-center justify-center pf-card" dir="ltr" style="background:linear-gradient(135deg,rgba(99,102,241,.05),rgba(139,92,246,.05))">
+        <div class="pf-cranko-wrap">
+          <svg class="pf-cranko-hex" width="52" height="52" viewBox="0 0 40 40" fill="none">
+            <path d="M20 2L4 12v16l16 10 16-10V12L20 2z" fill="#6366f1"/>
+            <path d="M20 6L8 14v12l12 7.5 12-7.5V14L20 6z" fill="#1a1f2e"/>
+            <path d="M20 10l-8 5v10l8 5 8-5V15l-8-5z" fill="#6366f1"/>
+            <path d="M20 14l-4 2.5v5l4 2.5 4-2.5v-5l-4-2.5z" fill="#1a1f2e"/>
+          </svg>
+          <div>
+            <div class="pf-cranko-name text-heading">CRANKO</div>
+            <div class="pf-cranko-sub">Secure Cloud</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-2xl font-bold text-heading mb-2">Cranko Secure Cloud</h3>
+        <p class="font-mono text-sm text-vio-500 mb-3" dir="ltr">cranko.net</p>
+        <p class="text-body text-sm leading-relaxed">برند زیرساخت ابری غیرمتمرکز. چهار شش‌ضلعی تودرتو که بین رنگ ایندیگو و پرشده تیره تناوب دارند — استعاره بصری برای معماری امنیتی چندسطحی. آیکون با هاور ۲۰ درجه می‌چرخد. فونت Inter 800.</p>
+        <div class="flex gap-2 flex-wrap mt-3"><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-indigo-500/10 text-indigo-400">SVG</span><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-indigo-500/10 text-indigo-400">انیمیشن</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEOTIZE PARTNERS -->
+  <div class="nm-raised rounded-[28px] p-6 sm:p-8 reveal">
+    <div class="grid lg:grid-cols-[1fr_2fr] gap-8 items-center">
+      <div class="nm-concave rounded-2xl p-8 flex items-center justify-center pf-card" dir="ltr" style="background:linear-gradient(135deg,rgba(16,185,129,.05),rgba(52,211,153,.05))">
+        <div class="pf-partner-wrap">
+          <div style="position:relative;flex-shrink:0">
+            <div class="pf-partner-icon">₮</div>
+            <div class="pf-pring"></div>
+          </div>
+          <div>
+            <div class="pf-partner-main">SEOTIZE</div>
+            <div class="pf-partner-sub">Partners</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-2xl font-bold text-heading mb-2">SEOTIZE Partners</h3>
+        <p class="font-mono text-sm text-vio-500 mb-3" dir="ltr">seotize.com/partner</p>
+        <p class="text-body text-sm leading-relaxed">زیربرند برنامه «کسب درآمد از انجام تسک» در SEOTIZE. نماد USDT (₮) داخل یک دایره گرادیانت سبز با حلقه‌ای که پیوسته پالس می‌زند — بی‌درنگ پرداخت‌های کریپتو را منتقل می‌کند. فونت Poppins 900 گرادیانت با زیرنویس «Partners».</p>
+        <div class="flex gap-2 flex-wrap mt-3"><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-400">SVG</span><span class="px-2 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-400">انیمیشن</span></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div id="formModal" class="modal-overlay"><div class="modal-bg" onclick="closeFormModal()"></div><div class="fixed inset-4 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:max-w-lg sm:w-full z-[71]"><div class="nm-raised rounded-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto modal-content"><div class="flex justify-between items-center mb-6"><h3 class="text-xl font-bold text-heading">شروع کنید</h3><button onclick="closeFormModal()" class="modal-close" aria-label="Close">✕</button></div><form onsubmit="submitForm(event,this)" class="space-y-4" data-success="پیام ارسال شد!" data-success-msg="ظرف ۲۴ ساعت پاسخ خواهیم داد."><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label class="text-xs font-semibold text-muted uppercase tracking-wider mb-1 block">نام *</label><input type="text" name="fullName" required class="form-input" placeholder="نام و نام خانوادگی"></div><div><label class="text-xs font-semibold text-muted uppercase tracking-wider mb-1 block">ایمیل *</label><input type="email" name="email" required class="form-input" placeholder="you@example.com" dir="ltr"></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label class="text-xs font-semibold text-muted uppercase tracking-wider mb-1 block">نوع</label><select name="websiteType" class="form-input"><option value="">انتخاب...</option><option value="Website">وبسایت</option><option value="Web App">وب‌اپ</option><option value="Logo Design">طراحی لوگو</option></select></div><div><label class="text-xs font-semibold text-muted uppercase tracking-wider mb-1 block">پکیج</label><select name="package" class="form-input"><option value="">انتخاب...</option><optgroup label="وبسایت"><option value="Single Page — $250">تک صفحه‌ای — $250</option><option value="Multi Page — $1,000">چند صفحه‌ای — $1,000</option><option value="Pro Website — $2,500">حرفه‌ای — $2,500</option></optgroup><optgroup label="وب‌اپ"><option value="Custom Web App — $8K-$15K">وب‌اپ — $8K–$15K</option><option value="Enterprise">سازمانی</option></optgroup><optgroup label="طراحی لوگو"><option value="Image Logo — $150">لوگو تصویری — $150</option><option value="SVG Logo — $250">لوگو SVG — $250</option><option value="Animated Logo — $500">لوگو انیمیشن — $500</option></optgroup></select></div></div><div><label class="text-xs font-semibold text-muted uppercase tracking-wider mb-1 block">پیام *</label><textarea name="message" rows="3" required class="form-input resize-vertical" placeholder="درباره پروژه خود بگویید..."></textarea></div><div class="modal-turnstile flex justify-center"></div><button type="submit" class="nm-btn w-full justify-center !py-3">ارسال پیام <span class="form-spinner hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span></button></form></div></div></div>
+
+<footer class="border-t border-vio-500/[.06] py-12 px-4 md:px-8"><div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-3 gap-8 text-sm"><div class="col-span-2 lg:col-span-1"><a href="/fa/" class="logo-font text-xl font-bold inline-block mb-3" dir="ltr"><span class="text-vio-500">0</span><span class="text-heading">web</span><span class="text-vio-500">.</span><span class="text-heading">site</span></a><p class="text-muted leading-relaxed">طراحی و توسعه حرفه‌ای وب. مسقط، عمان.</p><a href="mailto:info@0web.site" class="text-vio-500 text-xs hover:underline mt-2 inline-block" dir="ltr">info@0web.site</a></div><div><h4 class="font-semibold text-heading mb-3 text-xs tracking-[.15em] uppercase">خدمات</h4><ul class="space-y-2 text-muted"><li><a href="/fa/websites.html" class="hover:text-vio-500 transition">وبسایت</a></li><li><a href="/fa/webapps.html" class="hover:text-vio-500 transition">وب‌اپ</a></li><li><a href="/fa/logo-design.html" class="hover:text-vio-500 transition">طراحی لوگو</a></li></ul></div><div><h4 class="font-semibold text-heading mb-3 text-xs tracking-[.15em] uppercase">شرکت</h4><ul class="space-y-2 text-muted"><li><a href="/fa/contact.html" class="hover:text-vio-500 transition">تماس با ما</a></li></ul><p class="text-muted text-xs mt-3">خیابان دوحت الادب، الخویر<br>مسقط، عمان</p></div></div><div class="max-w-7xl mx-auto border-t border-vio-500/[.06] mt-8 pt-6 text-center text-xs text-muted">&copy; 2026 0web.site — تمامی حقوق محفوظ است.</div></footer>
+
+<div class="mobile-nav fixed bottom-0 left-0 right-0 z-50 md:hidden"><div class="flex items-center justify-around py-1.5" style="padding-bottom:max(6px,env(safe-area-inset-bottom))"><a href="/fa/" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0h4"/></svg><span class="text-[10px] font-medium">خانه</span></a><a href="/fa/websites.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span class="text-[10px] font-medium">سایت</span></a><a href="/fa/webapps.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg><span class="text-[10px] font-medium">اپ</span></a><a href="/fa/logo-design.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-vio-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg><span class="text-[10px] font-medium">لوگو</span></a><a href="/fa/contact.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span class="text-[10px] font-medium">تماس</span></a></div></div>
+
+<script src="/assets/shared.js"></script>
+
+<script>
+/* ── FA only: USD → Toman conversion ── */
+(function () {
+  var FX_ENDPOINT = '/api/fx/usd-to-toman';
+  var FALLBACK = 165000;
+  function toFa(s) {
+    return String(s).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
+  }
+  function fmt(n) {
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return '—';
+    if (n >= 1e9) return toFa((n / 1e9).toFixed(1).replace(/\.0$/, '').replace('.', '\u066B')) + ' میلیارد تومان';
+    if (n >= 1e6) return toFa((n / 1e6).toFixed(1).replace(/\.0$/, '').replace('.', '\u066B')) + ' میلیون تومان';
+    return toFa(Math.round(n).toLocaleString('en-US')) + ' تومان';
+  }
+  async function run() {
+    var rate = FALLBACK;
+    try {
+      var res = await fetch(FX_ENDPOINT, { cache: 'no-store' });
+      if (res.ok) {
+        var ct = res.headers.get('content-type') || '';
+        var v = ct.includes('json') ? (await res.json()) : Number((await res.text()).trim());
+        var n = typeof v === 'object' ? Number(v.usd_to_toman != null ? v.usd_to_toman : v.rate != null ? v.rate : v.usdToToman) : Number(v);
+        if (isFinite(n) && n > 0) rate = n;
+      }
+    } catch (_) {}
+    document.querySelectorAll('[data-usd]').forEach(function (el) {
+      var out = el.querySelector('[data-price="toman"]');
+      if (out) out.textContent = fmt(Math.round(Number(el.getAttribute('data-usd')) * rate));
+    });
+  }
+  run();
+})();
+
+/* ── GSAP logo animations ── */
+(function () {
+  /* SEOTIZE bars */
+  var sb = [document.getElementById('pfSb1'), document.getElementById('pfSb2'), document.getElementById('pfSb3')];
+  function animSeo() {
+    if (!window.gsap) return;
+    gsap.fromTo(sb, { scaleY: 0.3 }, { scaleY: 1, duration: 0.4, stagger: 0.1, ease: 'back.out(1.7)', overwrite: true });
+  }
+  var sEl = document.getElementById('pfSeoLogo');
+  if (sEl) { sEl.addEventListener('mouseenter', animSeo); sEl.addEventListener('click', animSeo); }
+  setTimeout(animSeo, 500);
+
+  /* NETCTL globe + traveler */
+  function prep(el) {
+    if (!el) return;
+    try { var l = el.getTotalLength(); el.style.strokeDasharray = l; el.style.strokeDashoffset = l; } catch (e) {}
+  }
+  function traveler() {
+    var p = document.getElementById('pfNr1'), d = document.getElementById('pfNtrav');
+    if (!p || !d || !window.gsap) return;
+    var len; try { len = p.getTotalLength(); } catch (e) { return; }
+    gsap.killTweensOf(d);
+    gsap.set(d, { opacity: 0 });
+    gsap.to(d, { opacity: 0.9, duration: 0.18, ease: 'power2.out' });
+    var o = { t: 0 };
+    gsap.to(o, { t: 1, duration: 1.25, ease: 'power1.inOut',
+      onUpdate: function () { try { var pt = p.getPointAtLength(len * o.t); d.setAttribute('cx', pt.x); d.setAttribute('cy', pt.y); } catch (e) {} },
+      onComplete: function () { gsap.to(d, { opacity: 0, duration: 0.25 }); }
+    });
+  }
+  function playNc() {
+    if (!window.gsap) return;
+    var svg = document.getElementById('pfNcSvg'), word = document.getElementById('pfNword');
+    var r1 = document.getElementById('pfNr1'), r2 = document.getElementById('pfNr2'), r3 = document.getElementById('pfNr3');
+    var core = document.getElementById('pfNcore'), pulse = document.getElementById('pfNpulse');
+    [r1, r2, r3].forEach(prep);
+    gsap.fromTo(svg, { scale: 0.84, opacity: 0.5, rotate: -8, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, rotate: 0, duration: 0.8, ease: 'back.out(1.5)' });
+    gsap.fromTo(word, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.55, delay: 0.18, ease: 'power3.out' });
+    gsap.to([r3, r2, r1], { strokeDashoffset: 0, duration: 1.05, stagger: 0.14, delay: 0.20, ease: 'power2.out' });
+    gsap.fromTo(pulse, { attr: { r: 4.2 }, opacity: 0.85 }, { attr: { r: 28 }, opacity: 0, duration: 1.05, delay: 0.36, ease: 'power2.out' });
+    gsap.to(core, { opacity: 0.98, scale: 1.22, transformOrigin: '50% 50%', duration: 0.28, yoyo: true, repeat: 1, delay: 0.58, ease: 'power2.inOut' });
+    gsap.to(svg, { rotate: 1.4, duration: 2.05, yoyo: true, repeat: 1, ease: 'sine.inOut', delay: 0.28, transformOrigin: '50% 50%' });
+    traveler();
+  }
+  var ncEl = document.getElementById('pfNcLogo');
+  if (ncEl) { ncEl.addEventListener('mouseenter', playNc); ncEl.addEventListener('click', playNc); }
+  setTimeout(playNc, 600);
+})();
+</script>
+</body>
+</html>

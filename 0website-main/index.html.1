@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0web.site — Professional Web Design, Development & SEO Services</title>
+<meta name="description" content="Professional website design, backend development, SEO optimization, and logo design. Static sites from $250, backends from $8,000. Free hosting, SSL, anti-DDoS, 100% uptime. Muscat, Oman.">
+<meta name="keywords" content="web design, website development, SEO optimization, logo design, static website, ecommerce, anti-DDoS, free SSL, edge computing">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://0web.site/">
+<link rel="alternate" hreflang="en" href="https://0web.site/">
+<link rel="alternate" hreflang="fa" href="https://0web.site/fa/">
+<link rel="alternate" hreflang="ru" href="https://0web.site/ru/">
+<link rel="alternate" hreflang="x-default" href="https://0web.site/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="0web.site — Professional Web Design & Development">
+<meta property="og:description" content="Custom website design, SEO, and branding. Free hosting, SSL, anti-DDoS. Static sites from $250.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0web.site/">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],logo:['Unbounded','sans-serif']},colors:{vio:{50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95'}}}}}</script>
+<link rel="stylesheet" href="/assets/shared.css">
+</head>
+<body class="min-h-screen pb-16 md:pb-0 relative">
+
+<!-- HEADER -->
+<header class="glass-header fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+    <a href="/" class="logo-animated logo-font text-2xl font-bold" aria-label="0web.site">
+      <span class="logo-char logo-accent text-vio-600">0</span><span class="logo-char text-heading">w</span><span class="logo-char text-heading">e</span><span class="logo-char text-heading">b</span><span class="logo-char logo-accent text-vio-600">.</span><span class="logo-char text-heading">s</span><span class="logo-char text-heading">i</span><span class="logo-char text-heading">t</span><span class="logo-char text-heading">e</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-1 text-sm">
+      <a href="/" class="px-3 py-2 rounded-lg text-vio-600 font-medium">Home</a>
+      <a href="/en/websites.html" class="px-3 py-2 rounded-lg text-body hover:text-vio-600 transition">Websites</a>
+      <a href="/en/webapps.html" class="px-3 py-2 rounded-lg text-body hover:text-vio-600 transition">Web Apps</a>
+      <a href="/en/logo-design.html" class="px-3 py-2 rounded-lg text-body hover:text-vio-600 transition">Logo</a>
+      <a href="/en/contact.html" class="px-3 py-2 rounded-lg text-body hover:text-vio-600 transition">Contact</a>
+      <div class="relative group ml-2">
+        <button class="px-3 py-2 rounded-lg text-sm text-muted hover:text-vio-600 transition flex items-center gap-1 border border-transparent hover:border-vio-500/10">EN <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="absolute top-full right-0 mt-2 w-36 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+          <div class="nm-raised rounded-xl p-2"><a href="/" class="block px-3 py-2 rounded-lg text-sm font-semibold text-vio-600">English</a><a href="/fa/" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-600">فارسی</a><a href="/ru/" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-600">Русский</a></div>
+        </div>
+      </div>
+      <button onclick="toggleTheme()" class="w-9 h-9 rounded-lg border border-transparent hover:border-vio-500/10 grid place-items-center text-muted hover:text-vio-600 ml-1 cursor-pointer transition" aria-label="Toggle theme"><span class="theme-icon text-base">🌙</span></button>
+    </nav>
+    <div class="flex md:hidden items-center gap-2">
+      <button onclick="toggleTheme()" class="w-9 h-9 rounded-lg border border-transparent grid place-items-center text-muted cursor-pointer"><span class="theme-icon text-base">🌙</span></button>
+      <div class="lang-dropdown">
+        <button onclick="toggleLangDropdown(this)" class="w-9 h-9 rounded-lg border border-transparent grid place-items-center text-muted cursor-pointer" aria-label="Language"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg></button>
+        <div class="lang-dropdown-menu">
+          <div class="nm-raised rounded-xl p-2"><a href="/" class="block px-3 py-2 rounded-lg text-sm font-semibold text-vio-600">English</a><a href="/fa/" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-600">فارسی</a><a href="/ru/" class="block px-3 py-2 rounded-lg text-sm text-body hover:text-vio-600">Русский</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative min-h-[90vh] flex items-center pt-24 pb-16 px-4 md:px-8 overflow-hidden">
+  <div class="hero-orb w-[500px] h-[500px] -top-32 -right-32 opacity-50"></div>
+  <div class="hero-orb w-72 h-72 bottom-10 left-0 opacity-30" style="animation-delay:-4s"></div>
+  <div class="max-w-7xl mx-auto w-full relative z-10">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="nm-badge mx-auto mb-6"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Web Design Agency — Muscat, Oman</div>
+      <h1 class="text-4xl md:text-5xl lg:text-[3.5rem] font-black leading-[1.1] tracking-tight text-heading mb-6">
+        We design &amp; build <span class="logo-font bg-gradient-to-r from-vio-500 to-vio-700 bg-clip-text text-transparent">digital products</span> that drive results.
+      </h1>
+      <p class="text-body text-lg leading-relaxed mb-8 max-w-2xl mx-auto">From websites to full-stack web applications and brand identities — every project is custom-built from scratch with <strong class="text-vio-600 font-semibold">free hosting</strong>, <strong class="text-vio-600 font-semibold">SSL</strong>, <strong class="text-vio-600 font-semibold">anti-DDoS</strong>, and <strong class="text-vio-600 font-semibold">100% uptime</strong>.</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#services" class="nm-btn">Explore Services <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7-7-7"/></svg></a>
+        <a href="/en/contact.html" class="nm-btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-16 max-w-3xl mx-auto">
+      <div class="nm-raised rounded-xl text-center p-4 reveal"><div class="nm-stat-number">50+</div><div class="text-xs text-muted mt-1">Projects Delivered</div></div>
+      <div class="nm-raised rounded-xl text-center p-4 reveal reveal-d1"><div class="nm-stat-number">100%</div><div class="text-xs text-muted mt-1">Uptime Guarantee</div></div>
+      <div class="nm-raised rounded-xl text-center p-4 reveal reveal-d2"><div class="nm-stat-number text-vio-600">Free</div><div class="text-xs text-muted mt-1">SSL &amp; Anti-DDoS</div></div>
+      <div class="nm-raised rounded-xl text-center p-4 reveal reveal-d3"><div class="nm-stat-number">Edge</div><div class="text-xs text-muted mt-1">Compute Hosting</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 mt-12">
+  <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+    <div class="nm-badge mx-auto mb-4">Our Services</div>
+    <h2 class="text-3xl sm:text-4xl font-bold text-heading tracking-tight">Everything You Need Online</h2>
+    <p class="text-body mt-4">From a single landing page to a full-stack e-commerce platform — we design, develop, optimize, and host it all.</p>
+  </div>
+
+  <!-- Websites -->
+  <div class="nm-raised rounded-2xl p-6 sm:p-8 lg:p-10 mb-6 reveal">
+    <div class="grid lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <div class="nm-badge mb-4">Websites</div>
+        <h3 class="text-2xl sm:text-3xl font-bold text-heading mb-4">Beautiful, Fast, SEO-Ready Websites</h3>
+        <p class="text-body leading-relaxed mb-6">Every website is custom-designed from scratch — no templates. We hand-code each page for maximum performance, accessibility, and search engine visibility. Your site deploys on our global edge network with automatic SSL, anti-DDoS protection, and guaranteed 100% uptime.</p>
+        <ul class="space-y-3 text-sm text-body mb-6">
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Global edge compute hosting with 100% uptime SLA</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Free SSL certificate &amp; anti-DDoS protection</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> SEO optimization &amp; <a href="https://seotize.net" target="_blank" class="text-vio-600 underline">Seotize</a> keyword ranking</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 1 year free hosting + 3 months free support</li>
+        </ul>
+        <div class="flex items-baseline gap-3 mb-6">
+          <span class="text-3xl font-bold text-heading">From $250</span>
+          <span class="text-sm text-muted">Single page</span>
+        </div>
+        <a href="/en/websites.html" class="nm-btn">View Plans &amp; Pricing <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="hidden lg:grid grid-cols-3 gap-3">
+        <div class="nm-raised nm-card rounded-xl p-4 text-center"><div class="feature-icon mx-auto mb-2"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div><p class="text-xs font-semibold text-heading">Free SSL</p></div>
+        <div class="nm-raised nm-card rounded-xl p-4 text-center"><div class="feature-icon mx-auto mb-2"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><p class="text-xs font-semibold text-heading">Anti-DDoS</p></div>
+        <div class="nm-raised nm-card rounded-xl p-4 text-center"><div class="feature-icon mx-auto mb-2"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><p class="text-xs font-semibold text-heading">Edge CDN</p></div>
+        <div class="nm-raised nm-card rounded-xl p-4 text-center"><div class="feature-icon mx-auto mb-2"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div><p class="text-xs font-semibold text-heading">SEO Ready</p></div>
+        <div class="nm-raised nm-card rounded-xl p-4 text-center"><div class="feature-icon mx-auto mb-2"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div><p class="text-xs font-semibold text-heading">Responsive</p></div>
+        <div class="nm-raised nm-card rounded-xl p-4 text-center"><div class="feature-icon mx-auto mb-2"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><p class="text-xs font-semibold text-heading">100% Uptime</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Web Apps -->
+  <div class="nm-raised rounded-2xl p-6 sm:p-8 lg:p-10 mb-6 reveal">
+    <div class="grid lg:grid-cols-2 gap-8 items-center">
+      <div class="order-2 lg:order-1 hidden lg:block">
+        <div class="space-y-3">
+          <div class="nm-raised rounded-xl p-4 flex items-center gap-3"><div class="feature-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg></div><div><p class="text-sm font-semibold text-heading">E-Commerce</p><p class="text-xs text-muted">Cart, checkout, payments</p></div></div>
+          <div class="nm-raised rounded-xl p-4 flex items-center gap-3"><div class="feature-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div><div><p class="text-sm font-semibold text-heading">Restaurant Systems</p><p class="text-xs text-muted">Menus, orders, reservations</p></div></div>
+          <div class="nm-raised rounded-xl p-4 flex items-center gap-3"><div class="feature-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div><div><p class="text-sm font-semibold text-heading">Admin Panels</p><p class="text-xs text-muted">Dashboard, analytics, CMS</p></div></div>
+          <div class="nm-raised rounded-xl p-4 flex items-center gap-3"><div class="feature-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div><p class="text-sm font-semibold text-heading">Enterprise</p><p class="text-xs text-muted">Custom architecture</p></div></div>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <div class="nm-badge mb-4">Web Apps</div>
+        <h3 class="text-2xl sm:text-3xl font-bold text-heading mb-4">Full-Stack Web Applications</h3>
+        <p class="text-body leading-relaxed mb-6">Online shops, cafe ordering systems, booking platforms, and custom web applications. Built on serverless Cloudflare Workers architecture for global performance, automatic scaling, and zero server management.</p>
+        <ul class="space-y-3 text-sm text-body mb-6">
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Serverless backend with Cloudflare Workers</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Auth, sessions, cart, checkout, payments</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Admin panel &amp; database setup included</li>
+          <li class="flex items-start gap-2"><svg class="check-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Hosting &amp; deployment included</li>
+        </ul>
+        <div class="flex items-baseline gap-3 mb-6">
+          <span class="text-3xl font-bold text-heading">$8,000 — $15,000</span>
+        </div>
+        <a href="/en/webapps.html" class="nm-btn">View Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo Design -->
+  <div class="nm-raised rounded-2xl p-6 sm:p-8 lg:p-10 reveal">
+    <div class="grid lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <div class="nm-badge mb-4">Brand Identity</div>
+        <h3 class="text-2xl sm:text-3xl font-bold text-heading mb-4">Professional Logo Design</h3>
+        <p class="text-body leading-relaxed mb-6">Your logo is the face of your brand. We create image logos, scalable SVG vectors, and premium animated logos with motion design. Every deliverable comes with multiple concepts, revisions, and final exports in all needed formats.</p>
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="nm-concave rounded-xl p-4 text-center"><div class="text-2xl mb-2">🖼️</div><p class="text-sm font-bold text-heading">Image</p><p class="text-xs text-muted">From $150</p></div>
+          <div class="nm-concave rounded-xl p-4 text-center border border-vio-500/20"><div class="text-2xl mb-2">✨</div><p class="text-sm font-bold text-heading">SVG</p><p class="text-xs text-muted">From $250</p></div>
+          <div class="nm-concave rounded-xl p-4 text-center"><div class="text-2xl mb-2">🎬</div><p class="text-sm font-bold text-heading">Animated</p><p class="text-xs text-muted">From $500</p></div>
+        </div>
+        <a href="/en/logo-design.html" class="nm-btn">View Logo Plans <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="hidden lg:flex items-center justify-center">
+        <div class="logo-showcase nm-concave rounded-2xl p-10 relative overflow-hidden">
+          <div class="logo-glow"></div>
+          <div class="logo-showcase-text logo-font text-6xl font-bold text-center relative z-10">
+            <span class="logo-showcase-char text-vio-600" style="text-shadow:0 0 30px rgba(124,58,237,.4)">0</span><span class="logo-showcase-char text-heading opacity-80">w</span><span class="logo-showcase-char text-heading opacity-80">e</span><span class="logo-showcase-char text-heading opacity-80">b</span><span class="logo-showcase-char text-vio-600" style="text-shadow:0 0 30px rgba(124,58,237,.4)">.</span><span class="logo-showcase-char text-heading opacity-80">s</span><span class="logo-showcase-char text-heading opacity-80">i</span><span class="logo-showcase-char text-heading opacity-80">t</span><span class="logo-showcase-char text-heading opacity-80">e</span>
+          </div>
+          <p class="text-center text-xs text-muted mt-4 tracking-wider uppercase relative z-10">Animated Logo Example</p>
+          <div class="flex justify-center gap-2 mt-3 relative z-10">
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-vio-500/8 text-vio-600 font-medium border border-vio-500/10">SVG</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-vio-500/8 text-vio-600 font-medium border border-vio-500/10">CSS Animation</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-vio-500/8 text-vio-600 font-medium border border-vio-500/10">Unbounded Font</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 mt-24 reveal">
+  <div class="text-center max-w-2xl mx-auto mb-14">
+    <div class="nm-badge mx-auto mb-4">Why 0web.site</div>
+    <h2 class="text-3xl sm:text-4xl font-bold text-heading tracking-tight">Why Businesses Choose Us</h2>
+    <p class="text-body mt-4">We don't use templates or page builders. Every line of code is written by hand, every design is crafted from scratch, and every project is deployed on infrastructure built for speed, security, and reliability.</p>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="nm-raised nm-card rounded-2xl p-6 reveal">
+      <div class="feature-icon mb-4"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <h4 class="font-bold text-heading mb-2">Global Edge Network</h4>
+      <p class="text-sm text-muted leading-relaxed">Your site is served from 300+ data centers worldwide. Whether your visitors are in Oman, Europe, or Asia — pages load in milliseconds, not seconds.</p>
+    </div>
+    <div class="nm-raised nm-card rounded-2xl p-6 reveal reveal-d1">
+      <div class="feature-icon mb-4"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+      <h4 class="font-bold text-heading mb-2">Enterprise Security</h4>
+      <p class="text-sm text-muted leading-relaxed">Every project includes free SSL encryption and enterprise-grade DDoS protection. Your site and your visitors' data are always safe.</p>
+    </div>
+    <div class="nm-raised nm-card rounded-2xl p-6 reveal reveal-d2">
+      <div class="feature-icon mb-4"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
+      <h4 class="font-bold text-heading mb-2">100% Hand-Coded</h4>
+      <p class="text-sm text-muted leading-relaxed">No WordPress, no Wix, no templates. Every pixel is designed and every line of code is written specifically for your project. The result is faster, lighter, and uniquely yours.</p>
+    </div>
+    <div class="nm-raised nm-card rounded-2xl p-6 reveal reveal-d3">
+      <div class="feature-icon mb-4"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+      <h4 class="font-bold text-heading mb-2">Zero Downtime</h4>
+      <p class="text-sm text-muted leading-relaxed">Our edge infrastructure guarantees 100% uptime. Your website is always available — no maintenance windows, no server crashes, no excuses.</p>
+    </div>
+    <div class="nm-raised nm-card rounded-2xl p-6 reveal reveal-d4">
+      <div class="feature-icon mb-4"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+      <h4 class="font-bold text-heading mb-2">SEO From Day One</h4>
+      <p class="text-sm text-muted leading-relaxed">Every site is built with semantic HTML, optimized meta tags, structured data, fast load times, and mobile-first design — everything Google rewards with higher rankings.</p>
+    </div>
+    <div class="nm-raised nm-card rounded-2xl p-6 reveal reveal-d5">
+      <div class="feature-icon mb-4"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+      <h4 class="font-bold text-heading mb-2">Dedicated Support</h4>
+      <p class="text-sm text-muted leading-relaxed">Every project includes free post-launch support. We don't disappear after delivery — we're here to help you grow, fix issues, and iterate on your product.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 mt-24 mb-20 reveal">
+  <div class="nm-raised rounded-2xl p-8 sm:p-12 text-center relative overflow-hidden">
+    <div class="hero-orb w-64 h-64 -top-20 -right-20 opacity-30"></div>
+    <div class="relative z-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-heading mb-3">Ready to start your project?</h2>
+      <p class="text-body mb-6 max-w-lg mx-auto">Get in touch and we'll send you a detailed proposal within 24 hours. No commitment, no hidden fees.</p>
+      <a href="/en/contact.html" class="nm-btn text-base !py-3 !px-8">Contact Us <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-vio-500/[.06] py-12 px-4 md:px-8 relative z-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
+    <div class="col-span-2 lg:col-span-1">
+      <a href="/" class="logo-animated logo-font text-xl font-bold inline-block mb-3"><span class="logo-char logo-accent text-vio-600">0</span><span class="logo-char text-heading">web</span><span class="logo-char logo-accent text-vio-600">.</span><span class="logo-char text-heading">site</span></a>
+      <p class="text-muted leading-relaxed">Professional web design, development, and branding services. Muscat, Oman.</p>
+      <div class="mt-3"><a href="mailto:info@0web.site" class="text-vio-600 text-xs hover:underline">info@0web.site</a></div>
+    </div>
+    <div>
+      <h4 class="font-semibold text-heading mb-3 text-xs tracking-[.15em] uppercase">Services</h4>
+      <ul class="space-y-2 text-muted"><li><a href="/en/websites.html" class="hover:text-vio-600 transition">Websites</a></li><li><a href="/en/webapps.html" class="hover:text-vio-600 transition">Web Apps</a></li><li><a href="/en/logo-design.html" class="hover:text-vio-600 transition">Logo Design</a></li></ul>
+    </div>
+    <div>
+      <h4 class="font-semibold text-heading mb-3 text-xs tracking-[.15em] uppercase">Company</h4>
+      <ul class="space-y-2 text-muted"><li><a href="/en/contact.html" class="hover:text-vio-600 transition">Contact</a></li></ul>
+      <div class="mt-4"><p class="text-muted text-xs">Dohat Al Adab St, Al Khuwair</p><p class="text-muted text-xs">Muscat, Oman</p></div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto border-t border-vio-500/[.06] mt-8 pt-6 text-center text-xs text-muted">&copy; 2026 0web.site — All rights reserved.</div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mobile-nav fixed bottom-0 left-0 right-0 z-50 md:hidden">
+  <div class="flex items-center justify-around py-1.5" style="padding-bottom:max(6px,env(safe-area-inset-bottom))">
+    <a href="/" class="flex flex-col items-center gap-0.5 px-2 py-1 text-vio-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0h4"/></svg><span class="text-[10px] font-medium">Home</span></a>
+    <a href="/en/websites.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-600 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span class="text-[10px] font-medium">Sites</span></a>
+    <a href="/en/webapps.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-600 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg><span class="text-[10px] font-medium">Apps</span></a>
+    <a href="/en/logo-design.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-600 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg><span class="text-[10px] font-medium">Logo</span></a>
+    <a href="/en/contact.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-muted hover:text-vio-600 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span class="text-[10px] font-medium">Contact</span></a>
+  </div>
+</div>
+
+<script src="/assets/shared.js"></script>
+</body>
+</html>
